@@ -1,0 +1,2174 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Il Covo dei Creativi: Salva il Laboratorio delle Medie</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --sky-top: #38bdf8;
+      --sky-mid: #bae6fd;
+      --sky-bot: #fef9c3;
+      --cyan-vivid: #06b6d4;
+      --violet-vivid: #8b5cf6;
+      --yellow-sun: #facc15;
+      --emerald-vivid: #10b981;
+      --orange-coral: #f97316;
+      --pink-magenta: #ec4899;
+    }
+
+    body {
+      font-family: 'Nunito', sans-serif;
+      background: linear-gradient(160deg, #38bdf8 0%, #7dd3fc 42%, #e0f2fe 78%, #fef08a 100%);
+      color: #1e293b;
+      min-height: 100vh;
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    h1, h2, h3, .font-playful {
+      font-family: 'Fredoka', sans-serif;
+    }
+
+    /* Sfondo decorativo giocoso con nuvole e bolle tech */
+    .bg-pattern {
+      background-image:
+        radial-gradient(circle at 12% 15%, rgba(255, 255, 255, 0.55) 0%, transparent 18%),
+        radial-gradient(circle at 88% 12%, rgba(250, 204, 21, 0.35) 0%, transparent 22%),
+        radial-gradient(circle at 85% 85%, rgba(139, 92, 246, 0.16) 0%, transparent 25%),
+        radial-gradient(rgba(6, 182, 212, 0.14) 2px, transparent 2px);
+      background-size: 100% 100%, 100% 100%, 100% 100%, 28px 28px;
+    }
+
+    /* Card stile cartoon sci-fi luminoso */
+    .toon-card {
+      background: rgba(255, 255, 255, 0.96);
+      border: 4px solid #0284c7;
+      box-shadow: 0 10px 0 #0284c7, 0 18px 32px rgba(2, 132, 199, 0.22);
+    }
+
+    .toon-card-violet {
+      background: #ffffff;
+      border: 4px solid #7c3aed;
+      box-shadow: 0 8px 0 #7c3aed, 0 14px 26px rgba(124, 58, 237, 0.18);
+    }
+
+    .toon-btn {
+      transition: transform 0.14s ease, box-shadow 0.14s ease, filter 0.14s ease;
+    }
+    .toon-btn:hover:not(:disabled) {
+      transform: translateY(-2px);
+      filter: brightness(1.04);
+    }
+    .toon-btn:active:not(:disabled) {
+      transform: translateY(3px);
+    }
+
+    /* Animazioni SVG */
+    @keyframes spinSlow {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+    @keyframes spinReverse {
+      from { transform: rotate(360deg); }
+      to { transform: rotate(0deg); }
+    }
+    @keyframes floatToy {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-7px); }
+    }
+    @keyframes pulsePop {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.07); }
+    }
+    @keyframes smokeRise {
+      0% { transform: translateY(0) scale(0.7); opacity: 0.85; }
+      100% { transform: translateY(-38px) scale(1.5); opacity: 0; }
+    }
+    @keyframes scanBar {
+      0% { transform: translateY(0%); }
+      50% { transform: translateY(230%); }
+      100% { transform: translateY(0%); }
+    }
+    @keyframes tapeSlide {
+      0%, 100% { transform: translateX(0px); }
+      50% { transform: translateX(14px); }
+    }
+    @keyframes extruderScan {
+      0%, 100% { transform: translateX(0px) translateY(0px); }
+      50% { transform: translateX(46px) translateY(10px); }
+    }
+
+    .svg-spin-slow {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: spinSlow 9s linear infinite;
+    }
+    .svg-spin-rev {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: spinReverse 7s linear infinite;
+    }
+    .svg-float {
+      animation: floatToy 2.6s ease-in-out infinite;
+    }
+    .svg-pulse {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: pulsePop 1.6s ease-in-out infinite;
+    }
+    .svg-smoke-1 {
+      animation: smokeRise 2.2s ease-out infinite;
+    }
+    .svg-smoke-2 {
+      animation: smokeRise 2.2s ease-out 0.9s infinite;
+    }
+    .scanner-line {
+      animation: scanBar 2.8s ease-in-out infinite;
+    }
+    .svg-tape-slide {
+      animation: tapeSlide 2.2s ease-in-out infinite;
+    }
+    .svg-extruder-move {
+      animation: extruderScan 3s ease-in-out infinite;
+    }
+
+    /* Slider colorati per Settore 3 */
+    input[type="range"].toon-slider {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 100%;
+      height: 16px;
+      border-radius: 999px;
+      background: #e2e8f0;
+      border: 3px solid #cbd5e1;
+      outline: none;
+      cursor: pointer;
+    }
+    input[type="range"].slider-sun::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      background: #facc15;
+      border: 4px solid #b45309;
+      box-shadow: 0 3px 0 #b45309;
+      cursor: pointer;
+    }
+    input[type="range"].slider-wind::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      background: #06b6d4;
+      border: 4px solid #0e7490;
+      box-shadow: 0 3px 0 #0e7490;
+      cursor: pointer;
+    }
+    input[type="range"].slider-fuel::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      background: #f97316;
+      border: 4px solid #9a3412;
+      box-shadow: 0 3px 0 #9a3412;
+      cursor: pointer;
+    }
+    input[type="range"].slider-sun::-moz-range-thumb {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: #facc15;
+      border: 4px solid #b45309;
+      cursor: pointer;
+    }
+    input[type="range"].slider-wind::-moz-range-thumb {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: #06b6d4;
+      border: 4px solid #0e7490;
+      cursor: pointer;
+    }
+    input[type="range"].slider-fuel::-moz-range-thumb {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: #f97316;
+      border: 4px solid #9a3412;
+      cursor: pointer;
+    }
+
+    @media print {
+      * {
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+      }
+      body {
+        background: #ffffff !important;
+        margin: 0 !important;
+        padding: 0 !important;
+      }
+      #hud-header,
+      #screen-briefing,
+      #screen-game,
+      #confetti-canvas,
+      #screen-victory > :not(#certificate-card),
+      .no-print {
+        display: none !important;
+      }
+      #app {
+        max-width: 100% !important;
+        padding: 0 !important;
+        margin: 0 !important;
+      }
+      #screen-victory {
+        display: flex !important;
+        background: #ffffff !important;
+        border: none !important;
+        box-shadow: none !important;
+        padding: 16px !important;
+      }
+      #certificate-card {
+        display: flex !important;
+        width: 100% !important;
+        max-width: 100% !important;
+        box-shadow: none !important;
+        border: 4px solid #7c3aed !important;
+        page-break-inside: avoid;
+      }
+    }
+  </style>
+</head>
+<body class="bg-pattern antialiased selection:bg-yellow-300 selection:text-slate-900">
+
+  <!-- CANVAS CORIANDOLI CELEBRATIVI -->
+  <canvas id="confetti-canvas" class="fixed inset-0 pointer-events-none z-50"></canvas>
+
+  <!-- CONTENITORE PRINCIPALE -->
+  <div id="app" class="max-w-6xl mx-auto px-3 sm:px-6 py-4 sm:py-6 flex flex-col gap-5 relative z-10">
+
+    <!-- HUD SUPERIORE COLORATO (visibile durante la partita) -->
+    <header id="hud-header" class="hidden toon-card rounded-3xl p-3.5 sm:p-4 flex flex-col lg:flex-row items-center justify-between gap-4">
+      <!-- Mascotte + Nome Squadra -->
+      <div class="flex items-center justify-between w-full lg:w-auto gap-3">
+        <div class="flex items-center gap-3">
+          <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-cyan-400 to-blue-500 border-3 border-cyan-700 flex items-center justify-center shadow-md shrink-0">
+            <svg viewBox="0 0 64 64" class="w-12 h-12">
+              <line x1="32" y1="6" x2="32" y2="16" stroke="#1e293b" stroke-width="4" stroke-linecap="round"/>
+              <circle cx="32" cy="6" r="5" fill="#facc15" stroke="#1e293b" stroke-width="2.5"/>
+              <rect x="12" y="16" width="40" height="34" rx="12" fill="#e0f2fe" stroke="#1e293b" stroke-width="3.5"/>
+              <rect x="18" y="23" width="28" height="15" rx="6" fill="#0f172a"/>
+              <circle cx="25" cy="30.5" r="3.5" fill="#22d3ee"/>
+              <circle cx="39" cy="30.5" r="3.5" fill="#22d3ee"/>
+              <path d="M 25 43 Q 32 48 39 43" fill="none" stroke="#1e293b" stroke-width="3" stroke-linecap="round"/>
+              <circle cx="17" cy="39" r="3" fill="#f472b6" opacity="0.75"/>
+              <circle cx="47" cy="39" r="3" fill="#f472b6" opacity="0.75"/>
+            </svg>
+          </div>
+          <div>
+            <div class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-violet-100 text-violet-700 text-xs font-extrabold uppercase tracking-wide">
+              <span>🚀</span> SUPER-HUB MEGA-TECH • IN2025
+            </div>
+            <div id="hud-team-name" class="font-playful font-bold text-slate-900 text-base sm:text-xl leading-tight mt-0.5">
+              Squadra Junior Tech Ranger
+            </div>
+          </div>
+        </div>
+
+        <!-- Bottone Audio Mobile -->
+        <button onclick="toggleAudio()" id="btn-audio-mobile" class="lg:hidden toon-btn px-3.5 py-2.5 rounded-2xl bg-yellow-300 border-3 border-amber-600 text-xl font-bold shadow-sm cursor-pointer" title="Audio">
+          🔊
+        </button>
+      </div>
+
+      <!-- Barra Energia / Stabilità Arcobaleno -->
+      <div class="w-full lg:w-72 flex flex-col gap-1">
+        <div class="flex justify-between items-center text-xs sm:text-sm font-extrabold">
+          <span class="text-slate-700 flex items-center gap-1">⚡ Energia del Covo</span>
+          <span id="stability-text" class="font-playful text-base sm:text-lg text-orange-600">40%</span>
+        </div>
+        <div class="w-full h-5 bg-slate-200 rounded-full overflow-hidden border-3 border-slate-400 p-0.5 shadow-inner">
+          <div id="stability-bar" class="h-full rounded-full transition-all duration-700 bg-gradient-to-r from-orange-400 via-yellow-400 to-emerald-500" style="width: 40%;"></div>
+        </div>
+      </div>
+
+      <!-- 4 Medaglie Settori + Timer + Audio -->
+      <div class="flex items-center justify-between sm:justify-end gap-2.5 w-full lg:w-auto">
+        <div class="flex items-center gap-1.5" id="sector-pills">
+          <button onclick="selectSector(0)" data-sector="0" class="sector-pill toon-btn px-3 py-2 rounded-2xl text-xs sm:text-sm font-extrabold border-2 transition cursor-pointer">
+            🤖 <span class="hidden sm:inline">01</span>
+          </button>
+          <button onclick="selectSector(1)" data-sector="1" class="sector-pill toon-btn px-3 py-2 rounded-2xl text-xs sm:text-sm font-extrabold border-2 transition cursor-pointer">
+            🛡️ <span class="hidden sm:inline">02</span>
+          </button>
+          <button onclick="selectSector(2)" data-sector="2" class="sector-pill toon-btn px-3 py-2 rounded-2xl text-xs sm:text-sm font-extrabold border-2 transition cursor-pointer">
+            ☀️ <span class="hidden sm:inline">03</span>
+          </button>
+          <button onclick="selectSector(3)" data-sector="3" class="sector-pill toon-btn px-3 py-2 rounded-2xl text-xs sm:text-sm font-extrabold border-2 transition cursor-pointer">
+            🛠️ <span class="hidden sm:inline">04</span>
+          </button>
+        </div>
+
+        <!-- Cronometro -->
+        <div class="px-3.5 py-2 rounded-2xl bg-sky-100 border-2 border-sky-400 font-playful font-bold text-sky-900 text-sm sm:text-base shrink-0">
+          ⏱️ <span id="timer-display">00:00</span>
+        </div>
+
+        <!-- Bottone Audio Desktop -->
+        <button onclick="toggleAudio()" id="btn-audio-desktop" class="hidden lg:flex toon-btn px-3.5 py-2 rounded-2xl bg-yellow-300 hover:bg-yellow-200 border-2 border-amber-500 text-lg font-bold cursor-pointer" title="Attiva o disattiva suoni">
+          🔊
+        </button>
+      </div>
+    </header>
+
+    <!-- ========================================================= -->
+    <!-- SCHERMATA 1: BRIEFING INIZIALE COLORATO E ILLUSTRATO      -->
+    <!-- ========================================================= -->
+    <section id="screen-briefing" class="toon-card rounded-[2rem] p-5 sm:p-8 lg:p-10 flex flex-col items-center text-center gap-6">
+      <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-amber-300 border-2 border-amber-600 text-amber-950 text-xs sm:text-sm font-black uppercase tracking-wide shadow-sm svg-pulse">
+        <span>📣</span> Missione Speciale per la Classe Quinta Primaria!
+      </div>
+
+      <!-- GRANDE SCENA ILLUSTRATA SVG: SUPER-HUB MEGA-TECH CON ROBO-TECH & TECNOPROF -->
+      <div class="w-full max-w-3xl rounded-3xl bg-gradient-to-b from-sky-200 via-cyan-100 to-emerald-100 border-4 border-cyan-500 p-3 sm:p-4 shadow-inner overflow-hidden">
+        <svg viewBox="0 0 760 250" class="w-full h-auto max-h-60 mx-auto">
+          <rect x="20" y="18" width="720" height="190" rx="22" fill="#ffffff" fill-opacity="0.65" stroke="#38bdf8" stroke-width="3"/>
+
+          <!-- Ingranaggio Viola che gira -->
+          <g class="svg-spin-slow" transform="translate(115, 72)">
+            <circle cx="0" cy="0" r="26" fill="#c4b5fd" stroke="#7c3aed" stroke-width="4"/>
+            <circle cx="0" cy="0" r="10" fill="#ffffff" stroke="#7c3aed" stroke-width="3"/>
+            <rect x="-5" y="-34" width="10" height="10" rx="2" fill="#7c3aed"/>
+            <rect x="-5" y="24" width="10" height="10" rx="2" fill="#7c3aed"/>
+            <rect x="-34" y="-5" width="10" height="10" rx="2" fill="#7c3aed"/>
+            <rect x="24" y="-5" width="10" height="10" rx="2" fill="#7c3aed"/>
+          </g>
+
+          <!-- Ingranaggio Giallo che gira -->
+          <g class="svg-spin-rev" transform="translate(645, 76)">
+            <circle cx="0" cy="0" r="24" fill="#fef08a" stroke="#eab308" stroke-width="4"/>
+            <circle cx="0" cy="0" r="9" fill="#ffffff" stroke="#eab308" stroke-width="3"/>
+            <rect x="-4" y="-31" width="8" height="9" rx="2" fill="#eab308"/>
+            <rect x="-4" y="22" width="8" height="9" rx="2" fill="#eab308"/>
+            <rect x="-31" y="-4" width="9" height="8" rx="2" fill="#eab308"/>
+            <rect x="22" y="-4" width="9" height="8" rx="2" fill="#eab308"/>
+          </g>
+
+          <!-- Monitor Centrale "IN2025 LAB" -->
+          <rect x="275" y="34" width="210" height="115" rx="18" fill="#0f172a" stroke="#0284c7" stroke-width="5"/>
+          <rect x="289" y="47" width="182" height="88" rx="10" fill="#1e293b"/>
+          <text x="380" y="76" text-anchor="middle" fill="#38bdf8" font-family="Fredoka, sans-serif" font-weight="700" font-size="16">IL COVO DEI CREATIVI</text>
+          <text x="380" y="99" text-anchor="middle" fill="#facc15" font-family="Nunito, sans-serif" font-weight="800" font-size="14">4 SETTORI DA SALVARE!</text>
+          <rect x="308" y="110" width="30" height="14" rx="4" fill="#06b6d4"/>
+          <rect x="346" y="110" width="30" height="14" rx="4" fill="#8b5cf6"/>
+          <rect x="384" y="110" width="30" height="14" rx="4" fill="#10b981"/>
+          <rect x="422" y="110" width="30" height="14" rx="4" fill="#f97316"/>
+          <rect x="362" y="149" width="36" height="24" fill="#64748b"/>
+          <rect x="335" y="170" width="90" height="12" rx="6" fill="#0284c7"/>
+
+          <!-- MASCOTTE 1 (Sinistra): ROBO-TECH -->
+          <g class="svg-float" transform="translate(155, 88)">
+            <line x1="45" y1="0" x2="45" y2="16" stroke="#0f172a" stroke-width="4" stroke-linecap="round"/>
+            <circle cx="45" cy="0" r="7" fill="#facc15" stroke="#0f172a" stroke-width="3"/>
+            <rect x="12" y="16" width="66" height="50" rx="16" fill="#38bdf8" stroke="#0f172a" stroke-width="4"/>
+            <rect x="21" y="25" width="48" height="24" rx="9" fill="#0f172a"/>
+            <circle cx="34" cy="37" r="5" fill="#22d3ee"/>
+            <circle cx="56" cy="37" r="5" fill="#22d3ee"/>
+            <circle cx="36" cy="35" r="1.8" fill="#ffffff"/>
+            <circle cx="58" cy="35" r="1.8" fill="#ffffff"/>
+            <path d="M 36 56 Q 45 63 54 56" fill="none" stroke="#0f172a" stroke-width="3.5" stroke-linecap="round"/>
+            <rect x="20" y="70" width="50" height="42" rx="12" fill="#e0f2fe" stroke="#0f172a" stroke-width="4"/>
+            <circle cx="45" cy="91" r="10" fill="#10b981" stroke="#0f172a" stroke-width="3"/>
+            <path d="M 18 78 Q 2 68 8 54" fill="none" stroke="#0f172a" stroke-width="5" stroke-linecap="round"/>
+            <path d="M 72 78 Q 88 88 82 102" fill="none" stroke="#0f172a" stroke-width="5" stroke-linecap="round"/>
+            <rect x="2" y="118" width="86" height="20" rx="10" fill="#0284c7"/>
+            <text x="45" y="132" text-anchor="middle" fill="#ffffff" font-family="Fredoka, sans-serif" font-size="11" font-weight="700">ROBO-TECH</text>
+          </g>
+
+          <!-- MASCOTTE 2 (Destra): TECNOPROF -->
+          <g class="svg-float" style="animation-delay: 0.6s;" transform="translate(510, 84)">
+            <circle cx="24" cy="32" r="16" fill="#8b5cf6" stroke="#0f172a" stroke-width="3.5"/>
+            <circle cx="66" cy="32" r="16" fill="#8b5cf6" stroke="#0f172a" stroke-width="3.5"/>
+            <circle cx="45" cy="20" r="18" fill="#8b5cf6" stroke="#0f172a" stroke-width="3.5"/>
+            <circle cx="45" cy="40" r="23" fill="#fed7aa" stroke="#0f172a" stroke-width="3.5"/>
+            <circle cx="36" cy="39" r="7.5" fill="#ffffff" stroke="#ec4899" stroke-width="3"/>
+            <circle cx="54" cy="39" r="7.5" fill="#ffffff" stroke="#ec4899" stroke-width="3"/>
+            <line x1="43.5" y1="39" x2="46.5" y2="39" stroke="#ec4899" stroke-width="3"/>
+            <circle cx="36" cy="39" r="2.8" fill="#0f172a"/>
+            <circle cx="54" cy="39" r="2.8" fill="#0f172a"/>
+            <path d="M 38 51 Q 45 57 52 51" fill="none" stroke="#0f172a" stroke-width="3" stroke-linecap="round"/>
+            <path d="M 22 66 L 68 66 L 74 114 L 16 114 Z" fill="#ffffff" stroke="#0f172a" stroke-width="3.5" stroke-linejoin="round"/>
+            <line x1="45" y1="66" x2="45" y2="114" stroke="#cbd5e1" stroke-width="2.5"/>
+            <circle cx="80" cy="70" r="11" fill="#facc15" stroke="#0f172a" stroke-width="3"/>
+            <rect x="76" y="80" width="8" height="6" rx="2" fill="#64748b"/>
+            <rect x="6" y="118" width="78" height="20" rx="10" fill="#ec4899"/>
+            <text x="45" y="132" text-anchor="middle" fill="#ffffff" font-family="Fredoka, sans-serif" font-size="11" font-weight="700">TECNOPROF</text>
+          </g>
+
+          <!-- Pavimento Mega-Lab -->
+          <rect x="20" y="206" width="720" height="26" rx="13" fill="#10b981"/>
+        </svg>
+      </div>
+
+      <!-- Titolo e Descrizione -->
+      <div class="max-w-3xl space-y-2.5">
+        <h1 class="font-playful text-3xl sm:text-5xl font-bold text-slate-900 leading-tight">
+          IL COVO DEI CREATIVI:<br />
+          <span class="text-transparent bg-clip-text bg-gradient-to-r from-cyan-600 via-violet-600 to-pink-600">
+            Salva il Laboratorio del Futuro!
+          </span>
+        </h1>
+        <p class="text-slate-700 text-base sm:text-xl font-semibold leading-relaxed">
+          Ciao ragazzi di <span class="text-cyan-700 font-extrabold">Quinta</span>! Io sono <span class="text-sky-600 font-extrabold">Robo-Tech</span> e insieme a <span class="text-pink-600 font-extrabold">TecnoProf</span> vi aspettiamo nel <span class="text-violet-700 font-extrabold">Covo dei Creativi</span>, il laboratorio di Tecnologia delle Medie!
+        </p>
+        <p class="text-slate-600 text-sm sm:text-base font-medium">
+          Aiutateci a rimettere in moto i <strong class="text-slate-900">4 macchinari principali</strong> del Covo dei Creativi (programma <em>Indicazioni Nazionali 2025</em>) per portare l'energia al <strong class="text-emerald-600 font-extrabold">100%</strong> e vincere il vostro <strong class="text-violet-700 font-extrabold">Patentino di Junior Tech Ranger</strong>!
+        </p>
+      </div>
+
+      <!-- 4 Card Anteprima Colorate -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5 w-full max-w-4xl text-left">
+        <div class="p-4 rounded-2xl bg-cyan-50 border-3 border-cyan-400 shadow-sm">
+          <div class="text-3xl mb-1">🤖</div>
+          <div class="font-playful font-bold text-cyan-900 text-base">01. Coding & Bug</div>
+          <div class="text-xs sm:text-sm text-cyan-800 font-semibold mt-1">Guida il Robo-Carrello alla Cella Super-Carica!</div>
+        </div>
+        <div class="p-4 rounded-2xl bg-violet-50 border-3 border-violet-400 shadow-sm">
+          <div class="text-3xl mb-1">🛡️</div>
+          <div class="font-playful font-bold text-violet-900 text-base">02. Dati & AI</div>
+          <div class="text-xs sm:text-sm text-violet-800 font-semibold mt-1">Attiva lo Scudo-Firewall e smaschera le bufale AI!</div>
+        </div>
+        <div class="p-4 rounded-2xl bg-amber-50 border-3 border-amber-400 shadow-sm">
+          <div class="text-3xl mb-1">☀️</div>
+          <div class="font-playful font-bold text-amber-900 text-base">03. Energia Verde</div>
+          <div class="text-xs sm:text-sm text-amber-800 font-semibold mt-1">Regola il Reattore Sol-Eolico senza inquinare!</div>
+        </div>
+        <div class="p-4 rounded-2xl bg-emerald-50 border-3 border-emerald-400 shadow-sm">
+          <div class="text-3xl mb-1">🛠️</div>
+          <div class="font-playful font-bold text-emerald-900 text-base">04. Invenzioni</div>
+          <div class="text-xs sm:text-sm text-emerald-800 font-semibold mt-1">Avvia il Fabbricatore 3D a Nastro nelle 5 tappe!</div>
+        </div>
+      </div>
+
+      <!-- Input Nome Squadra + Pulsante Gigante -->
+      <div class="w-full max-w-lg flex flex-col gap-3 mt-1">
+        <label for="team-input" class="text-xs sm:text-sm uppercase tracking-wider text-violet-700 font-extrabold">
+          ✏️ Scrivi il nome della tua Squadra o della Classe:
+        </label>
+        <input
+          id="team-input"
+          type="text"
+          maxlength="34"
+          placeholder="Es. Classe 5ª A – Gli Inventori Galattici"
+          class="w-full px-5 py-3.5 rounded-2xl bg-sky-50 border-3 border-sky-400 text-slate-900 placeholder-slate-400 focus:outline-none focus:border-violet-500 focus:bg-white text-center font-bold text-base sm:text-lg shadow-inner"
+        />
+        <button
+          onclick="startGame()"
+          class="toon-btn w-full py-4 sm:py-5 px-6 rounded-2xl bg-gradient-to-r from-emerald-400 via-teal-400 to-cyan-400 border-4 border-emerald-700 text-slate-950 font-playful font-bold text-xl sm:text-2xl tracking-wide shadow-[0_6px_0_#047857] cursor-pointer"
+        >
+          🚀 INIZIA L'AVVENTURA!
+        </button>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- SCHERMATA 2: AREA DI GIOCO DEI 4 SETTORI                  -->
+    <!-- ========================================================= -->
+    <main id="screen-game" class="hidden flex flex-col gap-5">
+      <div class="toon-card rounded-[2rem] p-4 sm:p-7 flex flex-col gap-5">
+        <!-- Intestazione del Settore -->
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-3 border-b-3 border-sky-100 pb-4">
+          <div>
+            <div class="flex flex-wrap items-center gap-2">
+              <span id="sector-badge" class="px-3.5 py-1 rounded-full text-xs sm:text-sm font-extrabold uppercase tracking-wide bg-orange-100 text-orange-800 border-2 border-orange-400">
+                ⚡ Da Riparare
+              </span>
+              <span id="sector-nucleus" class="text-xs sm:text-sm font-extrabold text-violet-700 uppercase tracking-wide">
+                Nucleo IN2025: Informatica e Coding
+              </span>
+            </div>
+            <h2 id="sector-title" class="font-playful text-2xl sm:text-3xl font-bold text-slate-900 mt-1.5">
+              Settore 01 – Aiuta il Robo-Carrello a raggiungere la Cella Super-Carica!
+            </h2>
+          </div>
+
+          <div class="flex items-center gap-2 self-start md:self-center">
+            <button onclick="prevSector()" class="toon-btn px-4 py-2.5 rounded-2xl bg-sky-100 hover:bg-sky-200 text-sky-900 text-xs sm:text-sm font-extrabold border-2 border-sky-400 cursor-pointer">
+              ◀ Indietro
+            </button>
+            <button onclick="nextSector()" class="toon-btn px-4 py-2.5 rounded-2xl bg-sky-100 hover:bg-sky-200 text-sky-900 text-xs sm:text-sm font-extrabold border-2 border-sky-400 cursor-pointer">
+              Avanti ▶
+            </button>
+          </div>
+        </div>
+
+        <!-- Area Interattiva del Settore Attivo -->
+        <div id="sector-workspace" class="min-h-[340px]">
+          <!-- Renderizzato dinamicamente -->
+        </div>
+
+        <!-- Fumetto Feedback Mascotte -->
+        <div id="feedback-box" class="hidden rounded-3xl p-4 sm:p-5 border-4 transition-all shadow-md">
+          <div class="flex flex-col sm:flex-row items-start sm:items-center gap-4">
+            <div id="feedback-icon" class="text-4xl shrink-0">💡</div>
+            <div class="flex-1">
+              <div id="feedback-title" class="font-playful font-bold text-lg sm:text-xl">Titolo Feedback</div>
+              <p id="feedback-text" class="text-sm sm:text-base font-semibold mt-1 leading-relaxed">Spiegazione per gli alunni.</p>
+            </div>
+            <button id="btn-next-after-win" onclick="goToNextUnfinished()" class="hidden toon-btn px-5 py-3.5 rounded-2xl bg-emerald-400 hover:bg-emerald-300 border-3 border-emerald-700 text-slate-950 font-playful font-bold text-base sm:text-lg shrink-0 cursor-pointer shadow-[0_4px_0_#047857]">
+              Prossimo Settore ➜
+            </button>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <!-- ========================================================= -->
+    <!-- SCHERMATA 3: PATENTINO FINALE DI JUNIOR TECH RANGER       -->
+    <!-- ========================================================= -->
+    <section id="screen-victory" class="hidden toon-card rounded-[2rem] p-6 sm:p-10 text-center flex flex-col items-center gap-6">
+      <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-emerald-300 border-2 border-emerald-700 text-emerald-950 text-xs sm:text-sm font-black uppercase tracking-wide">
+        <span>🏆</span> LABORATORIO SALVATO • ENERGIA AL 100%!
+      </div>
+
+      <h2 class="font-playful text-3xl sm:text-5xl font-bold text-slate-900">
+        Patentino di <span class="text-transparent bg-clip-text bg-gradient-to-r from-violet-600 to-pink-600">Junior Tech Ranger</span>!
+      </h2>
+
+      <!-- Certificato Illustrato -->
+      <div id="certificate-card" class="w-full max-w-2xl toon-card-violet rounded-3xl p-6 sm:p-8 bg-gradient-to-br from-violet-50 via-white to-amber-50 flex flex-col items-center gap-4">
+        <div class="flex items-center justify-center gap-4 text-4xl sm:text-5xl">
+          <span>🤖</span>
+          <span>🏅</span>
+          <span>👩‍🔬</span>
+        </div>
+
+        <div class="text-xs uppercase tracking-widest text-violet-700 font-black">
+          Certificato Ufficiale • Il Covo dei Creativi (IN2025)
+        </div>
+
+        <div id="cert-team-name" class="font-playful text-2xl sm:text-4xl font-bold text-slate-900 px-4 py-2 rounded-2xl bg-yellow-200 border-3 border-amber-500">
+          Squadra Junior Tech Ranger
+        </div>
+
+        <p class="text-slate-700 text-sm sm:text-base font-semibold max-w-lg leading-relaxed">
+          Ha completato con successo tutti i 4 settori del laboratorio tecnologico delle medie: <strong>Coding & Bug</strong>, <strong>Dati & Intelligenza Artificiale</strong>, <strong>Energia Verde</strong> e <strong>Progettazione di Invenzioni</strong>!
+        </p>
+
+        <div class="grid grid-cols-3 gap-3 w-full max-w-md pt-2">
+          <div class="p-3 rounded-2xl bg-emerald-100 border-2 border-emerald-400">
+            <div class="text-xs text-emerald-900 font-extrabold uppercase">Energia</div>
+            <div id="cert-stability" class="font-playful text-xl font-bold text-emerald-700">100%</div>
+          </div>
+          <div class="p-3 rounded-2xl bg-sky-100 border-2 border-sky-400">
+            <div class="text-xs text-sky-900 font-extrabold uppercase">Tempo</div>
+            <div id="cert-time" class="font-playful text-xl font-bold text-sky-800">00:00</div>
+          </div>
+          <div class="p-3 rounded-2xl bg-violet-100 border-2 border-violet-400">
+            <div class="text-xs text-violet-900 font-extrabold uppercase">Settori</div>
+            <div class="font-playful text-xl font-bold text-violet-800">4 / 4</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="flex flex-wrap items-center justify-center gap-3 no-print">
+        <button onclick="printCertificate()" class="toon-btn px-6 py-3.5 rounded-2xl bg-amber-300 hover:bg-amber-200 border-3 border-amber-600 text-amber-950 font-playful font-bold text-base sm:text-lg cursor-pointer">
+          🖨️ Stampa / Salva Patentino
+        </button>
+        <button onclick="downloadCertificateHTML()" class="toon-btn px-6 py-3.5 rounded-2xl bg-emerald-300 hover:bg-emerald-200 border-3 border-emerald-700 text-emerald-950 font-playful font-bold text-base sm:text-lg cursor-pointer">
+          💾 Scarica Patentino (HTML)
+        </button>
+        <button onclick="backToSectorsReview()" class="toon-btn px-6 py-3.5 rounded-2xl bg-sky-200 hover:bg-sky-100 border-3 border-sky-600 text-sky-950 font-playful font-bold text-base sm:text-lg cursor-pointer">
+          🔍 Rivedi i Settori
+        </button>
+        <button onclick="resetFullGame()" class="toon-btn px-6 py-3.5 rounded-2xl bg-gradient-to-r from-violet-500 to-pink-500 border-3 border-violet-800 text-white font-playful font-bold text-base sm:text-lg cursor-pointer">
+          🔄 Gioca Ancora
+        </button>
+      </div>
+      <div id="certificate-status-msg" class="hidden no-print max-w-xl w-full p-3.5 rounded-2xl bg-sky-100 border-2 border-sky-400 text-sky-950 text-xs sm:text-sm font-bold"></div>
+    </section>
+
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- LOGICA DEL GIOCO, AUDIO WEB AUDIO, NUOVI SVG MACCHINARI & CORIANDOLI -->
+  <!-- ===================================================================== -->
+  <script>
+    // -----------------------------------------------------------------------
+    // 1. STATO GLOBALE DEL GIOCO
+    // -----------------------------------------------------------------------
+    const gameState = {
+      teamName: 'Squadra Junior Tech Ranger',
+      currentSector: 0,
+      completed: [false, false, false, false],
+      stability: 40, // 40% iniziale + 15% per ciascuno dei 4 settori = 100%
+      secondsElapsed: 0,
+      timerInterval: null,
+      audioEnabled: true,
+      audioCtx: null,
+
+      // Settore 1: Griglia 5x4 (cols 0..4, rows 0..3)
+      // Start (0,3) rivolto a DESTRA ('E'), ostacolo a (2,2), traguardo a (4,0)
+      // Sequenza iniziale con un piccolo bug: ['F','F','L','F','R','F','F','F'] -> (2,2) colpisce l'ostacolo!
+      // Soluzione pulita: ['F','F','L','F','F','R','F','F'] oppure ['F','F','F','F','L','F','F','F']
+      coding: {
+        cols: 5,
+        rows: 4,
+        start: { x: 0, y: 3, dir: 'E' },
+        goal: { x: 4, y: 0 },
+        obstacles: [
+          { x: 2, y: 2, label: 'Piloni Laser' }
+        ],
+        commands: ['F', 'F', 'L', 'F', 'R', 'F', 'F', 'F'],
+        robot: { x: 0, y: 3, dir: 'E' },
+        isRunning: false,
+        activeStepIndex: -1
+      },
+
+      // Settore 2: 4 carte caso su privacy, dati e allucinazioni dell'AI
+      aiCases: {
+        selectedAnswers: {},
+        cases: [
+          {
+            id: 0,
+            tag: 'DATI & PRIVACY',
+            statement: 'Pubblicare sul forum aperto della scuola il proprio indirizzo di casa, il numero di telefono e la foto del badge.',
+            isDangerous: true,
+            explanation: 'Pericoloso! Indirizzo, telefono e documenti personali non vanno mai messi in spazi pubblici online.'
+          },
+          {
+            id: 1,
+            tag: 'ALLUCINAZIONI AI',
+            statement: 'Un assistente AI scrive: "I delfini respirano sott\'acqua con le branchie proprio come gli squali".',
+            isDangerous: true,
+            explanation: 'Bufala AI! I delfini sono mammiferi e respirano aria con i polmoni dallo sfiatatoio: l\'AI può inventare risposte false.'
+          },
+          {
+            id: 2,
+            tag: 'SICUREZZA DIGITALE',
+            statement: 'Usare una password diversa per ogni account con lettere maiuscole, minuscole, numeri e simboli.',
+            isDangerous: false,
+            explanation: 'Sicuro! Una password robusta e diversa per ogni servizio protegge molto meglio i tuoi account.'
+          },
+          {
+            id: 3,
+            tag: 'VERIFICA DELLE FONTI',
+            statement: 'Controllare sempre una notizia generata dall\'AI su un libro di scienze o su una fonte affidabile prima di usarla.',
+            isDangerous: false,
+            explanation: 'Sicuro e intelligente! Verificare sempre le informazioni aiuta a distinguere i fatti reali dalle bufale.'
+          }
+        ]
+      },
+
+      // Settore 3: Reattore Sol-Eolico & Accumulatore (Sole, Vento, Generatore a Gasolio)
+      energy: {
+        solar: 20,      // 0..50 kW (pulita)
+        wind: 15,       // 0..50 kW (pulita)
+        generator: 25   // 0..50 kW (non rinnovabile)
+      },
+
+      // Settore 4: Fabbricatore 3D a Nastro (5 tappe ordinate)
+      invention: {
+        orderedIds: [],
+        steps: [
+          { id: 'p1', emoji: '🔎', title: '1. Analisi del bisogno', desc: 'Individuare il problema da risolvere nel Covo dei Creativi.' },
+          { id: 'p2', emoji: '📐', title: '2. Progetto e schizzo 3D', desc: 'Disegnare forme, misure e parti mobili del modello.' },
+          { id: 'p3', emoji: '🖨️', title: '3. Stampa e assemblaggio', desc: 'Produrre i pezzi con il fabbricatore e montarli insieme.' },
+          { id: 'p4', emoji: '⚙️', title: '4. Collaudo e test', desc: 'Verificare movimento, resistenza e funzionamento del prototipo.' },
+          { id: 'p5', emoji: '📢', title: '5. Rifinitura e condivisione', desc: 'Migliorare i dettagli e presentare l\'invenzione al team.' }
+        ]
+      }
+    };
+
+    const SECTOR_META = [
+      {
+        num: '01',
+        pill: '🤖 01',
+        nucleus: 'Nucleo IN2025: Informatica, Coding & Robotica',
+        title: 'Settore 01 – Guida il Robo-Carrello alla Cella Super-Carica!'
+      },
+      {
+        num: '02',
+        pill: '🛡️ 02',
+        nucleus: 'Nucleo IN2025: Dati, Sicurezza & Intelligenza Artificiale',
+        title: 'Settore 02 – Scudo-Firewall Quantistico & Oracolo AI!'
+      },
+      {
+        num: '03',
+        pill: '☀️ 03',
+        nucleus: 'Nucleo IN2025: Energia Pulita & Transizione Ecologica',
+        title: 'Settore 03 – Regola il Reattore Sol-Eolico & Accumulatore!'
+      },
+      {
+        num: '04',
+        pill: '🛠️ 04',
+        nucleus: 'Nucleo IN2025: Progettazione, Tecnologie & Prototipi',
+        title: 'Settore 04 – Avvia il Fabbricatore 3D a Nastro nelle 5 Tappe!'
+      }
+    ];
+
+    // -----------------------------------------------------------------------
+    // 2. EFFETTI SONORI WEB AUDIO API (NO FILE ESTERNI)
+    // -----------------------------------------------------------------------
+    function ensureAudioContext() {
+      if (!gameState.audioCtx) {
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        if (AudioCtx) {
+          gameState.audioCtx = new AudioCtx();
+        }
+      }
+      if (gameState.audioCtx && gameState.audioCtx.state === 'suspended') {
+        gameState.audioCtx.resume().catch(() => {});
+      }
+    }
+
+    function toggleAudio() {
+      gameState.audioEnabled = !gameState.audioEnabled;
+      const label = gameState.audioEnabled ? '🔊' : '🔇';
+      const btnD = document.getElementById('btn-audio-desktop');
+      const btnM = document.getElementById('btn-audio-mobile');
+      if (btnD) btnD.textContent = label;
+      if (btnM) btnM.textContent = label;
+      if (gameState.audioEnabled) {
+        ensureAudioContext();
+        playTone(587.33, 0.12, 'triangle', 0.12);
+      }
+    }
+
+    function playTone(freq, duration, type = 'sine', volume = 0.12, delay = 0) {
+      if (!gameState.audioEnabled) return;
+      try {
+        ensureAudioContext();
+        if (!gameState.audioCtx) return;
+        const now = gameState.audioCtx.currentTime + delay;
+        const osc = gameState.audioCtx.createOscillator();
+        const gain = gameState.audioCtx.createGain();
+        osc.type = type;
+        osc.frequency.setValueAtTime(freq, now);
+        gain.gain.setValueAtTime(volume, now);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + duration);
+        osc.connect(gain);
+        gain.connect(gameState.audioCtx.destination);
+        osc.start(now);
+        osc.stop(now + duration);
+      } catch (e) {
+        // Ignora errori audio se bloccato dal browser
+      }
+    }
+
+    function playSuccessSound() {
+      playTone(523.25, 0.14, 'triangle', 0.16, 0);
+      playTone(659.25, 0.14, 'triangle', 0.16, 0.11);
+      playTone(783.99, 0.16, 'triangle', 0.16, 0.22);
+      playTone(1046.5, 0.32, 'triangle', 0.18, 0.34);
+    }
+
+    function playErrorSound() {
+      playTone(240, 0.18, 'sawtooth', 0.1, 0);
+      playTone(185, 0.24, 'sawtooth', 0.1, 0.14);
+    }
+
+    function playStepSound() {
+      playTone(440, 0.08, 'sine', 0.09, 0);
+    }
+
+    // -----------------------------------------------------------------------
+    // 3. NAVIGAZIONE, TIMER, HUD & FEEDBACK
+    // -----------------------------------------------------------------------
+    function startGame() {
+      const input = document.getElementById('team-input');
+      const raw = input ? input.value.trim() : '';
+      gameState.teamName = raw || 'Squadra Junior Tech Ranger';
+
+      document.getElementById('hud-team-name').textContent = gameState.teamName;
+      document.getElementById('screen-briefing').classList.add('hidden');
+      document.getElementById('screen-victory').classList.add('hidden');
+      document.getElementById('screen-game').classList.remove('hidden');
+      document.getElementById('hud-header').classList.remove('hidden');
+
+      startTimer();
+      updateHUD();
+      selectSector(0);
+      playSuccessSound();
+    }
+
+    function startTimer() {
+      if (gameState.timerInterval) clearInterval(gameState.timerInterval);
+      gameState.timerInterval = setInterval(() => {
+        gameState.secondsElapsed++;
+        const el = document.getElementById('timer-display');
+        if (el) el.textContent = formatTime(gameState.secondsElapsed);
+      }, 1000);
+    }
+
+    function stopTimer() {
+      if (gameState.timerInterval) {
+        clearInterval(gameState.timerInterval);
+        gameState.timerInterval = null;
+      }
+    }
+
+    function formatTime(totalSec) {
+      const m = String(Math.floor(totalSec / 60)).padStart(2, '0');
+      const s = String(totalSec % 60).padStart(2, '0');
+      return `${m}:${s}`;
+    }
+
+    function updateHUD() {
+      const completedCount = gameState.completed.filter(Boolean).length;
+      gameState.stability = Math.min(100, 40 + completedCount * 15);
+
+      const bar = document.getElementById('stability-bar');
+      const txt = document.getElementById('stability-text');
+      if (bar) bar.style.width = `${gameState.stability}%`;
+      if (txt) {
+        txt.textContent = `${gameState.stability}%`;
+        txt.className = `font-playful text-base sm:text-lg ${
+          gameState.stability >= 85
+            ? 'text-emerald-600'
+            : gameState.stability >= 65
+            ? 'text-amber-600'
+            : 'text-orange-600'
+        }`;
+      }
+
+      document.querySelectorAll('.sector-pill').forEach((pill) => {
+        const idx = Number(pill.getAttribute('data-sector'));
+        const isDone = gameState.completed[idx];
+        const isActive = idx === gameState.currentSector;
+
+        pill.className = 'sector-pill toon-btn px-3 py-2 rounded-2xl text-xs sm:text-sm font-extrabold border-2 transition cursor-pointer ';
+        if (isDone) {
+          pill.className += 'bg-emerald-400 text-slate-950 border-emerald-700 shadow-sm';
+        } else if (isActive) {
+          pill.className += 'bg-violet-600 text-white border-violet-900 shadow-md scale-105';
+        } else {
+          pill.className += 'bg-sky-50 text-slate-700 border-sky-300 hover:bg-sky-100';
+        }
+      });
+    }
+
+    function selectSector(idx) {
+      if (idx < 0 || idx > 3) return;
+      gameState.currentSector = idx;
+
+      document.getElementById('screen-victory').classList.add('hidden');
+      document.getElementById('screen-game').classList.remove('hidden');
+
+      const meta = SECTOR_META[idx];
+      document.getElementById('sector-nucleus').textContent = meta.nucleus;
+      document.getElementById('sector-title').textContent = meta.title;
+
+      const badge = document.getElementById('sector-badge');
+      if (gameState.completed[idx]) {
+        badge.textContent = '✅ Riparato!';
+        badge.className = 'px-3.5 py-1 rounded-full text-xs sm:text-sm font-extrabold uppercase tracking-wide bg-emerald-100 text-emerald-800 border-2 border-emerald-500';
+      } else {
+        badge.textContent = '⚡ Da Riparare';
+        badge.className = 'px-3.5 py-1 rounded-full text-xs sm:text-sm font-extrabold uppercase tracking-wide bg-amber-100 text-amber-800 border-2 border-amber-400';
+      }
+
+      hideFeedback();
+      updateHUD();
+
+      const workspace = document.getElementById('sector-workspace');
+      if (idx === 0) {
+        resetRoverPosition();
+        renderSector1Rover(workspace);
+      } else if (idx === 1) {
+        renderSector2FirewallAI(workspace);
+      } else if (idx === 2) {
+        renderSector3Reactor(workspace);
+      } else if (idx === 3) {
+        initInventionStepsIfNeeded();
+        renderSector4Fabricator(workspace);
+      }
+    }
+
+    function prevSector() {
+      selectSector((gameState.currentSector + 3) % 4);
+    }
+
+    function nextSector() {
+      selectSector((gameState.currentSector + 1) % 4);
+    }
+
+    function completeSector(idx, messageTitle, messageText) {
+      const wasAlreadyDone = gameState.completed[idx];
+      gameState.completed[idx] = true;
+      updateHUD();
+
+      const badge = document.getElementById('sector-badge');
+      if (badge) {
+        badge.textContent = '✅ Riparato!';
+        badge.className = 'px-3.5 py-1 rounded-full text-xs sm:text-sm font-extrabold uppercase tracking-wide bg-emerald-100 text-emerald-800 border-2 border-emerald-500';
+      }
+
+      if (!wasAlreadyDone) {
+        playSuccessSound();
+        launchConfetti(65);
+      }
+
+      showFeedback('success', messageTitle, messageText, true);
+
+      if (gameState.completed.every(Boolean)) {
+        stopTimer();
+        setTimeout(() => {
+          showVictoryScreen();
+        }, 1250);
+      }
+    }
+
+    function goToNextUnfinished() {
+      const nextIdx = gameState.completed.findIndex((done) => !done);
+      if (nextIdx !== -1) {
+        selectSector(nextIdx);
+      } else {
+        showVictoryScreen();
+      }
+    }
+
+    function showFeedback(type, title, text, showNextBtn = false) {
+      const box = document.getElementById('feedback-box');
+      const icon = document.getElementById('feedback-icon');
+      const titleEl = document.getElementById('feedback-title');
+      const textEl = document.getElementById('feedback-text');
+      const nextBtn = document.getElementById('btn-next-after-win');
+
+      box.classList.remove('hidden', 'bg-emerald-50', 'border-emerald-500', 'bg-rose-50', 'border-rose-400', 'bg-amber-50', 'border-amber-400');
+      titleEl.classList.remove('text-emerald-900', 'text-rose-900', 'text-amber-900');
+      textEl.classList.remove('text-emerald-800', 'text-rose-800', 'text-amber-800');
+
+      if (type === 'success') {
+        box.classList.add('bg-emerald-50', 'border-emerald-500');
+        titleEl.classList.add('text-emerald-900');
+        textEl.classList.add('text-emerald-800');
+        icon.textContent = '🎉';
+      } else if (type === 'error') {
+        box.classList.add('bg-rose-50', 'border-rose-400');
+        titleEl.classList.add('text-rose-900');
+        textEl.classList.add('text-rose-800');
+        icon.textContent = '🛠️';
+      } else {
+        box.classList.add('bg-amber-50', 'border-amber-400');
+        titleEl.classList.add('text-amber-900');
+        textEl.classList.add('text-amber-800');
+        icon.textContent = '💡';
+      }
+
+      titleEl.textContent = title;
+      textEl.innerHTML = text;
+
+      if (nextBtn) {
+        if (showNextBtn) {
+          nextBtn.classList.remove('hidden');
+          nextBtn.textContent = gameState.completed.every(Boolean)
+            ? '🏆 Vai al Patentino!'
+            : 'Prossimo Settore ➜';
+        } else {
+          nextBtn.classList.add('hidden');
+        }
+      }
+    }
+
+    function hideFeedback() {
+      const box = document.getElementById('feedback-box');
+      if (box) box.classList.add('hidden');
+    }
+
+    function showVictoryScreen() {
+      document.getElementById('screen-game').classList.add('hidden');
+      document.getElementById('screen-victory').classList.remove('hidden');
+      document.getElementById('cert-team-name').textContent = gameState.teamName;
+      document.getElementById('cert-stability').textContent = `${gameState.stability}%`;
+      document.getElementById('cert-time').textContent = formatTime(gameState.secondsElapsed);
+      const statusMsg = document.getElementById('certificate-status-msg');
+      if (statusMsg) statusMsg.classList.add('hidden');
+      playSuccessSound();
+      launchConfetti(140);
+    }
+
+    function setCertificateMessage(text, isWarning = false) {
+      const box = document.getElementById('certificate-status-msg');
+      if (!box) return;
+      box.classList.remove('hidden', 'bg-sky-100', 'border-sky-400', 'text-sky-950', 'bg-amber-100', 'border-amber-500', 'text-amber-950');
+      if (isWarning) {
+        box.classList.add('bg-amber-100', 'border-amber-500', 'text-amber-950');
+      } else {
+        box.classList.add('bg-sky-100', 'border-sky-400', 'text-sky-950');
+      }
+      box.innerHTML = text;
+    }
+
+    function buildStandaloneCertificateHTML() {
+      const teamEscaped = String(gameState.teamName)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+      const stability = `${gameState.stability}%`;
+      const elapsed = formatTime(gameState.secondsElapsed);
+
+      return `<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Patentino Junior Tech Ranger - ${teamEscaped}</title>
+  <style>
+    * { box-sizing: border-box; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 20px;
+      padding: 24px;
+      font-family: 'Segoe UI', Roboto, Arial, sans-serif;
+      background: linear-gradient(145deg, #e0f2fe, #f3e8ff, #fef9c3);
+      color: #0f172a;
+    }
+    .cert {
+      width: 100%;
+      max-width: 720px;
+      background: #ffffff;
+      border: 5px solid #7c3aed;
+      border-radius: 28px;
+      padding: 36px 28px;
+      text-align: center;
+      box-shadow: 0 12px 0 #7c3aed;
+    }
+    .badge {
+      display: inline-block;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: #ede9fe;
+      color: #5b21b6;
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+    h1 {
+      margin: 14px 0 8px;
+      font-size: 32px;
+      color: #4c1d95;
+    }
+    .team {
+      display: inline-block;
+      margin: 10px 0 16px;
+      padding: 10px 22px;
+      border-radius: 16px;
+      background: #fef08a;
+      border: 3px solid #eab308;
+      font-size: 24px;
+      font-weight: 800;
+      color: #0f172a;
+    }
+    p {
+      margin: 0 auto 22px;
+      max-width: 560px;
+      line-height: 1.55;
+      font-size: 15px;
+      color: #334155;
+      font-weight: 600;
+    }
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      max-width: 480px;
+      margin: 0 auto;
+    }
+    .stat {
+      padding: 12px;
+      border-radius: 16px;
+      border: 2px solid #cbd5e1;
+      background: #f8fafc;
+    }
+    .stat-label { font-size: 11px; font-weight: 800; text-transform: uppercase; color: #64748b; }
+    .stat-val { font-size: 20px; font-weight: 900; color: #0f172a; margin-top: 4px; }
+    .actions { display: flex; gap: 12px; flex-wrap: wrap; justify-content: center; }
+    button {
+      padding: 12px 22px;
+      border-radius: 14px;
+      border: 3px solid #047857;
+      background: #34d399;
+      color: #064e3b;
+      font-size: 15px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    @media print {
+      body { background: #ffffff; padding: 0; }
+      .actions { display: none; }
+      .cert { box-shadow: none; max-width: 100%; }
+    }
+  </style>
+</head>
+<body>
+  <div class="cert">
+    <div style="font-size:40px;margin-bottom:8px;">🤖 🏅 👩‍🔬</div>
+    <div class="badge">Certificato Ufficiale • Il Covo dei Creativi (IN2025)</div>
+    <h1>Patentino di Junior Tech Ranger</h1>
+    <div class="team">${teamEscaped}</div>
+    <p>
+      Ha completato con successo tutti i 4 settori del laboratorio tecnologico delle medie:
+      <strong>Coding &amp; Bug</strong>, <strong>Dati &amp; Intelligenza Artificiale</strong>,
+      <strong>Energia Verde</strong> e <strong>Progettazione di Invenzioni</strong>!
+    </p>
+    <div class="stats">
+      <div class="stat">
+        <div class="stat-label">Energia</div>
+        <div class="stat-val">${stability}</div>
+      </div>
+      <div class="stat">
+        <div class="stat-label">Tempo</div>
+        <div class="stat-val">${elapsed}</div>
+      </div>
+      <div class="stat">
+        <div class="stat-label">Settori</div>
+        <div class="stat-val">4 / 4</div>
+      </div>
+    </div>
+  </div>
+  <div class="actions">
+    <button onclick="window.print()">🖨️ Stampa Patentino</button>
+  </div>
+</body>
+</html>`;
+    }
+
+    function openPrintableCertificateWindow() {
+      try {
+        const htmlContent = buildStandaloneCertificateHTML();
+        const win = window.open('', '_blank');
+        if (!win || win.closed) {
+          setCertificateMessage(
+            '⚠️ Il popup di stampa è stato bloccato dal browser. Usa il pulsante <strong>"Scarica Patentino (HTML)"</strong> per salvarlo e aprirlo!',
+            true
+          );
+          return false;
+        }
+        win.document.open();
+        win.document.write(htmlContent);
+        win.document.close();
+        win.focus();
+        setTimeout(() => {
+          try {
+            win.print();
+          } catch (e) {
+            // L'utente può anche usare il bottone interno della finestra aperta
+          }
+        }, 250);
+        setCertificateMessage(
+          '✅ Aperta la vista stampabile del patentino in una nuova finestra! Se non appare subito il dialogo di stampa, clicca su <strong>"Stampa Patentino"</strong>.'
+        );
+        return true;
+      } catch (err) {
+        setCertificateMessage(
+          '⚠️ Impossibile aprire la finestra di stampa in questo ambiente. Usa il pulsante <strong>"Scarica Patentino (HTML)"</strong> per salvare il patentino sul dispositivo!',
+          true
+        );
+        return false;
+      }
+    }
+
+    function printCertificate() {
+      playStepSound();
+      const isEmbedded = window.self !== window.top;
+
+      if (isEmbedded) {
+        openPrintableCertificateWindow();
+        return;
+      }
+
+      try {
+        window.print();
+        setCertificateMessage(
+          '🖨️ Finestra di stampa avviata! Se preferisci un file da conservare, puoi anche usare <strong>"Scarica Patentino (HTML)"</strong>.'
+        );
+      } catch (err) {
+        openPrintableCertificateWindow();
+      }
+    }
+
+    function downloadCertificateHTML() {
+      playStepSound();
+      try {
+        const htmlContent = buildStandaloneCertificateHTML();
+        const blob = new Blob([htmlContent], { type: 'text/html;charset=utf-8' });
+        const url = URL.createObjectURL(blob);
+        const safeName = (gameState.teamName || 'junior-tech-ranger')
+          .toLowerCase()
+          .replace(/[^a-z0-9]+/gi, '-')
+          .replace(/^-|-$/g, '') || 'junior-tech-ranger';
+
+        const link = document.createElement('a');
+        link.href = url;
+        link.download = `patentino-${safeName}.html`;
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+        setTimeout(() => URL.revokeObjectURL(url), 1500);
+
+        setCertificateMessage(
+          `💾 Patentino salvato come <strong>patentino-${safeName}.html</strong>! Puoi aprirlo con qualsiasi browser e stamparlo quando vuoi.`
+        );
+      } catch (err) {
+        openPrintableCertificateWindow();
+      }
+    }
+
+    function backToSectorsReview() {
+      document.getElementById('screen-victory').classList.add('hidden');
+      document.getElementById('screen-game').classList.remove('hidden');
+      selectSector(0);
+    }
+
+    function resetFullGame() {
+      gameState.completed = [false, false, false, false];
+      gameState.stability = 40;
+      gameState.secondsElapsed = 0;
+      gameState.currentSector = 0;
+      gameState.coding.commands = ['F', 'F', 'L', 'F', 'R', 'F', 'F', 'F'];
+      gameState.coding.activeStepIndex = -1;
+      resetRoverPosition();
+      gameState.aiCases.selectedAnswers = {};
+      gameState.energy = { solar: 20, wind: 15, generator: 25 };
+      gameState.invention.orderedIds = [];
+
+      document.getElementById('timer-display').textContent = '00:00';
+      document.getElementById('screen-victory').classList.add('hidden');
+      document.getElementById('screen-game').classList.add('hidden');
+      document.getElementById('hud-header').classList.add('hidden');
+      document.getElementById('screen-briefing').classList.remove('hidden');
+    }
+
+    // -----------------------------------------------------------------------
+    // 4. MACCHINARIO 01: ROBO-CARRELLO LOGISTICO (GRIGLIA 5x4)
+    // -----------------------------------------------------------------------
+    const ROVER_CMD_META = {
+      F: { label: 'Avanti', icon: '⬆️' },
+      L: { label: 'Gira SX', icon: '↺' },
+      R: { label: 'Gira DX', icon: '↻' }
+    };
+
+    function resetRoverPosition() {
+      gameState.coding.robot = { ...gameState.coding.start };
+      gameState.coding.activeStepIndex = -1;
+    }
+
+    function getDirRotation(dir) {
+      if (dir === 'E') return 0;
+      if (dir === 'S') return 90;
+      if (dir === 'W') return 180;
+      return -90; // 'N'
+    }
+
+    function renderSector1Rover(container) {
+      const c = gameState.coding;
+      const isObstacle = (x, y) => c.obstacles.some((o) => o.x === x && o.y === y);
+
+      let gridHtml = '';
+      for (let y = 0; y < c.rows; y++) {
+        for (let x = 0; x < c.cols; x++) {
+          const isGoal = x === c.goal.x && y === c.goal.y;
+          const isRover = x === c.robot.x && y === c.robot.y;
+          const obs = isObstacle(x, y);
+
+          let cellBg = 'bg-slate-50/90 border-sky-300';
+          let innerSvg = `<text x="12" y="18" fill="#94a3b8" font-size="11" font-weight="800">${x + 1},${y + 1}</text>`;
+
+          if (obs) {
+            cellBg = 'bg-orange-100 border-orange-500';
+            innerSvg = `
+              <svg viewBox="0 0 80 80" class="w-12 h-12 sm:w-14 sm:h-14">
+                <polygon points="40,8 50,62 30,62" fill="#f97316" stroke="#0f172a" stroke-width="3"/>
+                <rect x="20" y="60" width="40" height="10" rx="3" fill="#334155" stroke="#0f172a" stroke-width="2.5"/>
+                <circle cx="40" cy="24" r="6" fill="#fef08a" stroke="#0f172a" stroke-width="2"/>
+                <line x1="26" y1="36" x2="54" y2="36" stroke="#ffffff" stroke-width="3"/>
+              </svg>
+            `;
+          } else if (isGoal) {
+            cellBg = 'bg-emerald-100 border-emerald-500';
+            innerSvg = `
+              <svg viewBox="0 0 80 80" class="w-12 h-12 sm:w-14 sm:h-14 svg-pulse">
+                <rect x="18" y="16" width="44" height="50" rx="10" fill="#fef08a" stroke="#047857" stroke-width="3.5"/>
+                <rect x="30" y="9" width="20" height="7" rx="3" fill="#047857"/>
+                <polygon points="43,25 31,44 41,44 37,58 51,38 41,38" fill="#10b981" stroke="#064e3b" stroke-width="2"/>
+              </svg>
+            `;
+          }
+
+          if (isRover) {
+            const angle = getDirRotation(c.robot.dir);
+            cellBg = 'bg-cyan-200 border-cyan-700 ring-3 ring-yellow-300';
+            innerSvg = `
+              <svg viewBox="0 0 84 84" class="w-14 h-14 sm:w-16 sm:h-16">
+                <g transform="translate(42,42) rotate(${angle})">
+                  <!-- Cingoli / Ruote Laterali -->
+                  <rect x="-24" y="-26" width="42" height="9" rx="4" fill="#1e293b"/>
+                  <rect x="-24" y="17" width="42" height="9" rx="4" fill="#1e293b"/>
+                  <!-- Scocca Rover Logistico -->
+                  <rect x="-20" y="-16" width="38" height="32" rx="8" fill="#0284c7" stroke="#0f172a" stroke-width="3"/>
+                  <!-- Sensore Ottico Frontale -->
+                  <rect x="16" y="-10" width="8" height="20" rx="3" fill="#facc15" stroke="#0f172a" stroke-width="2.5"/>
+                  <circle cx="24" cy="0" r="4" fill="#ef4444"/>
+                  <!-- Braccio Gru Superiore -->
+                  <circle cx="-2" cy="0" r="8" fill="#e0f2fe" stroke="#0f172a" stroke-width="2.5"/>
+                  <line x1="-2" y1="0" x2="12" y2="-9" stroke="#f97316" stroke-width="4" stroke-linecap="round"/>
+                </g>
+              </svg>
+            `;
+          }
+
+          gridHtml += `
+            <div class="aspect-square rounded-2xl border-3 ${cellBg} flex items-center justify-center p-0.5 shadow-inner transition-all">
+              ${innerSvg}
+            </div>
+          `;
+        }
+      }
+
+      const queueHtml = c.commands.length === 0
+        ? `<span class="text-slate-400 font-bold text-sm">Coda vuota: aggiungi comandi F, L o R!</span>`
+        : c.commands.map((cmd, i) => {
+            const meta = ROVER_CMD_META[cmd];
+            const active = i === c.activeStepIndex;
+            return `
+              <div class="flex items-center gap-1.5 px-3 py-1.5 rounded-xl border-2 font-extrabold text-xs sm:text-sm ${
+                active
+                  ? 'bg-yellow-300 border-amber-600 text-slate-950 scale-105'
+                  : 'bg-white border-sky-300 text-sky-950'
+              }">
+                <span>${meta.icon}</span>
+                <span>${cmd}</span>
+                <button
+                  onclick="removeRoverCmd(${i})"
+                  ${c.isRunning ? 'disabled' : ''}
+                  class="ml-0.5 w-5 h-5 rounded-full bg-rose-100 hover:bg-rose-500 hover:text-white text-rose-700 text-xs font-black flex items-center justify-center cursor-pointer"
+                  title="Rimuovi"
+                >✕</button>
+              </div>
+            `;
+          }).join('');
+
+      container.innerHTML = `
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+          <!-- Sinistra: Macchinario 01 Robo-Carrello Logistico (5x4) -->
+          <div class="lg:col-span-6 flex flex-col gap-3">
+            <div class="rounded-3xl bg-gradient-to-b from-sky-100 via-cyan-50 to-slate-100 border-4 border-cyan-500 p-3.5 sm:p-4 shadow-inner">
+              <div class="flex flex-wrap items-center justify-between gap-2 mb-2.5">
+                <span class="font-playful font-bold text-cyan-950 text-base">🚜 ROBO-CARRELLO LOGISTICO (5×4)</span>
+                <span class="text-xs font-extrabold px-2.5 py-1 rounded-full bg-emerald-100 text-emerald-900 border border-emerald-400">
+                  ⚡ Meta: Cella Super-Carica (5,1)
+                </span>
+              </div>
+              <div class="grid grid-cols-5 gap-2">
+                ${gridHtml}
+              </div>
+            </div>
+            <p class="text-xs sm:text-sm text-slate-600 font-semibold px-1">
+              💡 <strong>F</strong> = Avanti nella direzione del sensore • <strong>L</strong> = Gira a Sinistra • <strong>R</strong> = Gira a Destra. Evita i <strong>Piloni Laser</strong> e raggiungi la <strong>Cella Super-Carica</strong>!
+            </p>
+          </div>
+
+          <!-- Destra: Pannello Comandi -->
+          <div class="lg:col-span-6 flex flex-col gap-4 bg-sky-50/90 border-3 border-sky-300 rounded-3xl p-4 sm:p-5">
+            <div>
+              <div class="font-playful font-bold text-sky-950 text-lg">Aggiungi Istruzioni (${c.commands.length}/12):</div>
+              <div class="grid grid-cols-3 gap-2.5 mt-2.5">
+                <button onclick="addRoverCmd('F')" ${c.isRunning ? 'disabled' : ''} class="toon-btn py-3 px-3 rounded-2xl bg-cyan-200 hover:bg-cyan-300 border-3 border-cyan-700 text-cyan-950 font-extrabold text-sm cursor-pointer">
+                  ⬆️ Avanti (F)
+                </button>
+                <button onclick="addRoverCmd('L')" ${c.isRunning ? 'disabled' : ''} class="toon-btn py-3 px-3 rounded-2xl bg-violet-200 hover:bg-violet-300 border-3 border-violet-700 text-violet-950 font-extrabold text-sm cursor-pointer">
+                  ↺ Gira SX (L)
+                </button>
+                <button onclick="addRoverCmd('R')" ${c.isRunning ? 'disabled' : ''} class="toon-btn py-3 px-3 rounded-2xl bg-amber-200 hover:bg-amber-300 border-3 border-amber-700 text-amber-950 font-extrabold text-sm cursor-pointer">
+                  ↻ Gira DX (R)
+                </button>
+              </div>
+            </div>
+
+            <div>
+              <div class="flex items-center justify-between">
+                <span class="font-playful font-bold text-sky-950 text-base">Coda Comandi:</span>
+                <button onclick="resetRoverDefaultSeq()" ${c.isRunning ? 'disabled' : ''} class="text-xs font-extrabold text-sky-700 underline hover:text-sky-950 cursor-pointer">
+                  Ripristina sequenza
+                </button>
+              </div>
+              <div class="flex flex-wrap gap-2 mt-2 p-3 rounded-2xl bg-white border-2 border-sky-200 min-h-[70px]">
+                ${queueHtml}
+              </div>
+            </div>
+
+            <div class="flex flex-wrap gap-3 pt-1">
+              <button
+                onclick="runRoverSequence()"
+                ${c.isRunning ? 'disabled' : ''}
+                class="toon-btn flex-1 py-3.5 px-5 rounded-2xl bg-gradient-to-r from-emerald-400 to-teal-400 border-3 border-emerald-700 text-slate-950 font-playful font-bold text-lg shadow-[0_4px_0_#047857] cursor-pointer"
+              >
+                ▶️ AVVIA ROBO-CARRELLO
+              </button>
+              <button
+                onclick="clearRoverCommands()"
+                ${c.isRunning ? 'disabled' : ''}
+                class="toon-btn py-3.5 px-4 rounded-2xl bg-amber-200 hover:bg-amber-300 border-3 border-amber-600 text-amber-950 font-extrabold text-sm cursor-pointer"
+              >
+                🗑️ Svuota
+              </button>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function addRoverCmd(cmd) {
+      if (gameState.coding.isRunning) return;
+      if (gameState.coding.commands.length >= 12) {
+        showFeedback('info', 'Limite 12 comandi raggiunto!', 'Rimuovi un blocco (✕) o svuota la coda per inserire nuovi comandi.');
+        return;
+      }
+      playStepSound();
+      gameState.coding.commands.push(cmd);
+      resetRoverPosition();
+      hideFeedback();
+      renderSector1Rover(document.getElementById('sector-workspace'));
+    }
+
+    function removeRoverCmd(idx) {
+      if (gameState.coding.isRunning) return;
+      playStepSound();
+      gameState.coding.commands.splice(idx, 1);
+      resetRoverPosition();
+      hideFeedback();
+      renderSector1Rover(document.getElementById('sector-workspace'));
+    }
+
+    function clearRoverCommands() {
+      if (gameState.coding.isRunning) return;
+      playStepSound();
+      gameState.coding.commands = [];
+      resetRoverPosition();
+      hideFeedback();
+      renderSector1Rover(document.getElementById('sector-workspace'));
+    }
+
+    function resetRoverDefaultSeq() {
+      if (gameState.coding.isRunning) return;
+      playStepSound();
+      gameState.coding.commands = ['F', 'F', 'L', 'F', 'R', 'F', 'F', 'F'];
+      resetRoverPosition();
+      hideFeedback();
+      renderSector1Rover(document.getElementById('sector-workspace'));
+    }
+
+    function turnDirection(dir, turn) {
+      const order = ['N', 'E', 'S', 'W'];
+      const idx = order.indexOf(dir);
+      if (turn === 'R') return order[(idx + 1) % 4];
+      return order[(idx + 3) % 4];
+    }
+
+    function runRoverSequence() {
+      const c = gameState.coding;
+      if (c.isRunning) return;
+      if (c.commands.length === 0) {
+        showFeedback('info', 'Nessun comando in coda!', 'Aggiungi almeno un comando F, L o R per far partire il Robo-Carrello.');
+        return;
+      }
+
+      c.isRunning = true;
+      resetRoverPosition();
+      hideFeedback();
+      renderSector1Rover(document.getElementById('sector-workspace'));
+
+      let step = 0;
+      const timer = setInterval(() => {
+        if (step >= c.commands.length) {
+          clearInterval(timer);
+          c.isRunning = false;
+          c.activeStepIndex = -1;
+          renderSector1Rover(document.getElementById('sector-workspace'));
+
+          const won = c.robot.x === c.goal.x && c.robot.y === c.goal.y;
+          if (won) {
+            completeSector(
+              0,
+              'Cella Super-Carica Agganciata! (+15% Energia)',
+              'Eccellente! Il Robo-Carrello ha evitato i Piloni Laser e ha raggiunto la Cella Super-Carica!'
+            );
+          } else {
+            playErrorSound();
+            showFeedback(
+              'error',
+              'Cella Super-Carica non raggiunta!',
+              `Il Robo-Carrello si è fermato alla casella (${c.robot.x + 1}, ${c.robot.y + 1}). Controlla le svolte L/R e i passi F!`
+            );
+          }
+          return;
+        }
+
+        const cmd = c.commands[step];
+        c.activeStepIndex = step;
+
+        if (cmd === 'L' || cmd === 'R') {
+          c.robot.dir = turnDirection(c.robot.dir, cmd);
+          playStepSound();
+          renderSector1Rover(document.getElementById('sector-workspace'));
+          step++;
+          return;
+        }
+
+        // Comando 'F' (Avanti)
+        let nx = c.robot.x;
+        let ny = c.robot.y;
+        if (c.robot.dir === 'E') nx++;
+        else if (c.robot.dir === 'W') nx--;
+        else if (c.robot.dir === 'S') ny++;
+        else if (c.robot.dir === 'N') ny--;
+
+        if (nx < 0 || nx >= c.cols || ny < 0 || ny >= c.rows) {
+          clearInterval(timer);
+          c.isRunning = false;
+          playErrorSound();
+          renderSector1Rover(document.getElementById('sector-workspace'));
+          showFeedback(
+            'error',
+            'Fuori dal perimetro della griglia!',
+            `Al passo ${step + 1}, il Robo-Carrello ha superato il bordo del settore. Correggi la sequenza!`
+          );
+          return;
+        }
+
+        const hitObs = c.obstacles.find((o) => o.x === nx && o.y === ny);
+        if (hitObs) {
+          c.robot.x = nx;
+          c.robot.y = ny;
+          clearInterval(timer);
+          c.isRunning = false;
+          playErrorSound();
+          renderSector1Rover(document.getElementById('sector-workspace'));
+          showFeedback(
+            'error',
+            `Ostacolo rilevato al passo ${step + 1}!`,
+            `Il Robo-Carrello ha toccato i <strong>${hitObs.label}</strong> alla casella (${nx + 1}, ${ny + 1}). Modifica i comandi e riprova!`
+          );
+          return;
+        }
+
+        c.robot.x = nx;
+        c.robot.y = ny;
+        playStepSound();
+        renderSector1Rover(document.getElementById('sector-workspace'));
+        step++;
+      }, 420);
+    }
+
+    // -----------------------------------------------------------------------
+    // 5. MACCHINARIO 02: SCUDO-FIREWALL QUANTISTICO & ORACOLO AI
+    // -----------------------------------------------------------------------
+    function renderSector2FirewallAI(container) {
+      const state = gameState.aiCases;
+      const total = state.cases.length;
+      const correctCount = state.cases.filter((item) => state.selectedAnswers[item.id] === item.isDangerous).length;
+
+      const cardsHtml = state.cases.map((item, idx) => {
+        const chosen = state.selectedAnswers[item.id];
+        const hasChosen = chosen !== undefined;
+        const isCorrect = hasChosen && chosen === item.isDangerous;
+
+        let cardBorder = 'border-violet-300 bg-white';
+        if (hasChosen && isCorrect) {
+          cardBorder = 'border-emerald-500 bg-emerald-50/70';
+        } else if (hasChosen && !isCorrect) {
+          cardBorder = 'border-rose-400 bg-rose-50/70';
+        }
+
+        return `
+          <div class="rounded-2xl border-3 ${cardBorder} p-4 flex flex-col justify-between gap-3 shadow-sm transition-all">
+            <div class="space-y-1.5">
+              <div class="flex items-center justify-between gap-2">
+                <span class="px-2.5 py-0.5 rounded-full bg-violet-100 text-violet-800 text-[11px] font-black uppercase">
+                  Caso 0${idx + 1} • ${item.tag}
+                </span>
+                ${
+                  hasChosen
+                    ? isCorrect
+                      ? `<span class="text-xs font-black text-emerald-700">✓ Verificato</span>`
+                      : `<span class="text-xs font-black text-rose-700">✕ Rivedi</span>`
+                    : `<span class="text-xs font-bold text-slate-400">In attesa</span>`
+                }
+              </div>
+              <p class="text-sm sm:text-base font-bold text-slate-900 leading-snug">
+                “${item.statement}”
+              </p>
+            </div>
+
+            <div class="grid grid-cols-2 gap-2 pt-1">
+              <button
+                onclick="evaluateAICase(${item.id}, false)"
+                class="toon-btn py-2.5 px-3 rounded-xl border-2 font-extrabold text-xs sm:text-sm cursor-pointer ${
+                  hasChosen && chosen === false
+                    ? isCorrect
+                      ? 'bg-emerald-500 text-white border-emerald-800'
+                      : 'bg-rose-500 text-white border-rose-800'
+                    : 'bg-emerald-100 hover:bg-emerald-200 text-emerald-950 border-emerald-500'
+                }"
+              >
+                ✅ Sicuro / Vero
+              </button>
+              <button
+                onclick="evaluateAICase(${item.id}, true)"
+                class="toon-btn py-2.5 px-3 rounded-xl border-2 font-extrabold text-xs sm:text-sm cursor-pointer ${
+                  hasChosen && chosen === true
+                    ? isCorrect
+                      ? 'bg-emerald-500 text-white border-emerald-800'
+                      : 'bg-rose-500 text-white border-rose-800'
+                    : 'bg-orange-100 hover:bg-orange-200 text-orange-950 border-orange-500'
+                }"
+              >
+                ⚠️ Pericoloso / Bufala
+              </button>
+            </div>
+
+            ${
+              hasChosen
+                ? `<div class="text-xs font-bold ${isCorrect ? 'text-emerald-800' : 'text-rose-800'} bg-white/80 rounded-xl p-2 border border-slate-200">
+                    ${item.explanation}
+                  </div>`
+                : ''
+            }
+          </div>
+        `;
+      }).join('');
+
+      container.innerHTML = `
+        <div class="flex flex-col gap-5">
+          <!-- MACCHINARIO 02: SCUDO-FIREWALL QUANTISTICO & ORACOLO AI -->
+          <div class="rounded-3xl bg-gradient-to-r from-indigo-950 via-violet-900 to-slate-900 border-4 border-violet-500 p-3 sm:p-4 shadow-inner overflow-hidden relative">
+            <svg viewBox="0 0 760 185" class="w-full h-auto max-h-44 mx-auto">
+              <!-- Griglia digitale di sfondo -->
+              <rect x="14" y="12" width="732" height="161" rx="18" fill="#0f172a" fill-opacity="0.7" stroke="#6366f1" stroke-width="2.5"/>
+
+              <!-- Sinistra: Emettitore Scudo-Firewall Esagonale -->
+              <g transform="translate(125, 92)">
+                <polygon points="0,-46 40,-23 40,23 0,46 -40,23 -40,-23" fill="#1e1b4b" stroke="#22d3ee" stroke-width="4"/>
+                <polygon points="0,-30 26,-15 26,15 0,30 -26,15 -26,-15" fill="#06b6d4" fill-opacity="0.22" stroke="#67e8f9" stroke-width="2.5"/>
+                <text x="0" y="4" text-anchor="middle" fill="#67e8f9" font-family="Fredoka, sans-serif" font-size="13" font-weight="700">FIREWALL</text>
+                <text x="0" y="64" text-anchor="middle" fill="#a5f3fc" font-family="Nunito, sans-serif" font-size="11" font-weight="800">SCUDO QUANTISTICO</text>
+              </g>
+
+              <!-- Centro: Prisma Olografico Oracolo AI -->
+              <g transform="translate(380, 92)">
+                <circle cx="0" cy="0" r="50" fill="none" stroke="#c084fc" stroke-width="2.5" stroke-dasharray="8 6" class="svg-spin-slow"/>
+                <circle cx="0" cy="0" r="36" fill="#2e1065" stroke="#e879f9" stroke-width="3.5"/>
+                <polygon points="0,-22 20,12 -20,12" fill="#facc15" stroke="#0f172a" stroke-width="2.5"/>
+                <circle cx="0" cy="2" r="5" fill="#7c3aed"/>
+                <text x="0" y="64" text-anchor="middle" fill="#f5d0fe" font-family="Nunito, sans-serif" font-size="11" font-weight="800">ORACOLO AI (${correctCount}/${total})</text>
+              </g>
+
+              <!-- Destra: Analizzatore di Segnale / Oscilloscopio -->
+              <g transform="translate(555, 36)">
+                <rect x="0" y="6" width="168" height="106" rx="14" fill="#1e293b" stroke="#38bdf8" stroke-width="3.5"/>
+                <polyline
+                  points="14,62 38,34 62,82 86,28 110,74 134,42 154,60"
+                  fill="none"
+                  stroke="#34d399"
+                  stroke-width="4"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+                <text x="84" y="130" text-anchor="middle" fill="#93c5fd" font-family="Nunito, sans-serif" font-size="11" font-weight="800">ANALIZZATORE DATI</text>
+              </g>
+
+              <!-- Barra Laser di Scansione Verticale -->
+              <rect x="20" y="14" width="720" height="8" rx="4" fill="#22d3ee" fill-opacity="0.45" class="scanner-line"/>
+            </svg>
+          </div>
+
+          <!-- 4 Carte Caso -->
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            ${cardsHtml}
+          </div>
+        </div>
+      `;
+    }
+
+    function evaluateAICase(caseId, userThinksDangerous) {
+      const state = gameState.aiCases;
+      const target = state.cases.find((c) => c.id === caseId);
+      if (!target) return;
+
+      state.selectedAnswers[caseId] = userThinksDangerous;
+      const isRight = userThinksDangerous === target.isDangerous;
+
+      renderSector2FirewallAI(document.getElementById('sector-workspace'));
+
+      const allRight = state.cases.every((c) => state.selectedAnswers[c.id] === c.isDangerous);
+      if (allRight) {
+        completeSector(
+          1,
+          'Scudo-Firewall e Oracolo AI Attivati! (+15% Energia)',
+          'Ottimo lavoro! Avete riconosciuto tutti i casi su privacy, sicurezza e allucinazioni dell\'Intelligenza Artificiale.'
+        );
+      } else if (isRight) {
+        playStepSound();
+        showFeedback('success', 'Ottima analisi!', target.explanation);
+      } else {
+        playErrorSound();
+        showFeedback('error', 'Controlla meglio questo caso!', target.explanation);
+      }
+    }
+
+    // -----------------------------------------------------------------------
+    // 6. MACCHINARIO 03: REATTORE SOL-EOLICO & ACCUMULATORE
+    // -----------------------------------------------------------------------
+    function renderSector3Reactor(container) {
+      const e = gameState.energy;
+      const totalPower = e.solar + e.wind + e.generator;
+      const cleanPower = e.solar + e.wind;
+      const cleanPercent = totalPower === 0 ? 0 : Math.round((cleanPower / totalPower) * 100);
+
+      const powerOk = totalPower >= 80 && totalPower <= 90;
+      const cleanOk = cleanPercent >= 80;
+
+      const sunGlow = 0.25 + (e.solar / 50) * 0.75;
+      const windSpinSec = e.wind === 0 ? 0 : Math.max(0.65, 5.2 - (e.wind / 50) * 4.5);
+      const emitSmoke = e.generator > 15;
+      const tankFillH = Math.min(84, Math.max(8, Math.round((totalPower / 110) * 84)));
+      const tankFillY = 148 - tankFillH;
+      const tankColor = powerOk && cleanOk ? '#10b981' : e.generator > 35 ? '#f97316' : '#facc15';
+
+      let statusText = '';
+      let statusStyle = 'bg-amber-50 border-amber-400 text-amber-950';
+      if (powerOk && cleanOk) {
+        statusText = `🌟 REATTORE IN EQUILIBRIO! Potenza <strong>${totalPower} kW</strong> (80–90 kW) • Energia Pulita <strong>${cleanPercent}%</strong> (≥ 80%)!`;
+        statusStyle = 'bg-emerald-50 border-emerald-500 text-emerald-950';
+      } else if (totalPower < 80) {
+        statusText = `⚡ POTENZA BASSA: Hai <strong>${totalPower} kW</strong>. Porta la potenza totale tra <strong>80 e 90 kW</strong>!`;
+      } else if (totalPower > 90) {
+        statusText = `🚨 SOVRACCARICO: Hai <strong>${totalPower} kW</strong>. Riduci qualche slider per restare tra <strong>80 e 90 kW</strong>!`;
+        statusStyle = 'bg-rose-50 border-rose-400 text-rose-950';
+      } else {
+        statusText = `💨 TROPPO GASOLIO: Potenza OK (<strong>${totalPower} kW</strong>), ma l'energia pulita è <strong>${cleanPercent}%</strong> (serve ≥ <strong>80%</strong>).`;
+        statusStyle = 'bg-orange-50 border-orange-400 text-orange-950';
+      }
+
+      container.innerHTML = `
+        <div class="flex flex-col gap-5">
+          <!-- MACCHINARIO 03: REATTORE SOL-EOLICO & ACCUMULATORE -->
+          <div class="rounded-3xl bg-gradient-to-b from-sky-200 via-cyan-100 to-emerald-100 border-4 border-emerald-500 p-3 sm:p-4 shadow-inner">
+            <svg viewBox="0 0 760 215" class="w-full h-auto max-h-52 mx-auto">
+              <!-- Sinistra: Array Solare Fotovoltaico / Parabolico -->
+              <g transform="translate(105, 42)">
+                <circle cx="0" cy="14" r="26" fill="#fef08a" opacity="${sunGlow}"/>
+                <circle cx="0" cy="14" r="14" fill="#facc15" stroke="#b45309" stroke-width="3"/>
+                <polygon points="-46,66 18,46 42,102 -22,122" fill="#0284c7" stroke="#0f172a" stroke-width="3.5"/>
+                <line x1="-24" y1="59" x2="0" y2="115" stroke="#7dd3fc" stroke-width="2.5"/>
+                <line x1="-34" y1="94" x2="30" y2="74" stroke="#7dd3fc" stroke-width="2.5"/>
+                <rect x="-8" y="110" width="16" height="44" rx="4" fill="#475569" stroke="#0f172a" stroke-width="3"/>
+                <text x="0" y="168" text-anchor="middle" fill="#0f172a" font-family="Fredoka, sans-serif" font-size="12" font-weight="700">SOLARE ${e.solar} kW</text>
+              </g>
+
+              <!-- Centro-Sinistra: Torre Eolica Verticale ad Asse Elicoidale -->
+              <g transform="translate(275, 28)">
+                <rect x="-8" y="34" width="16" height="122" rx="5" fill="#64748b" stroke="#0f172a" stroke-width="3"/>
+                <g transform="translate(0, 74)">
+                  <g style="${windSpinSec > 0 ? `animation: spinSlow ${windSpinSec}s linear infinite;` : ''}">
+                    <ellipse cx="0" cy="-24" rx="18" ry="8" fill="#06b6d4" stroke="#0f172a" stroke-width="2.5"/>
+                    <ellipse cx="0" cy="0" rx="24" ry="8" fill="#22d3ee" stroke="#0f172a" stroke-width="2.5"/>
+                    <ellipse cx="0" cy="24" rx="18" ry="8" fill="#06b6d4" stroke="#0f172a" stroke-width="2.5"/>
+                  </g>
+                </g>
+                <text x="0" y="172" text-anchor="middle" fill="#0f172a" font-family="Fredoka, sans-serif" font-size="12" font-weight="700">EOLICO ${e.wind} kW</text>
+              </g>
+
+              <!-- Centro-Destra: Serbatoio Accumulatore Digitale -->
+              <g transform="translate(425, 32)">
+                <rect x="0" y="20" width="96" height="132" rx="16" fill="#0f172a" stroke="#0284c7" stroke-width="4"/>
+                <rect x="32" y="10" width="32" height="10" rx="4" fill="#64748b"/>
+                <rect x="10" y="${tankFillY}" width="76" height="${tankFillH}" rx="10" fill="${tankColor}" style="transition: all 0.3s ease;"/>
+                <text x="48" y="92" text-anchor="middle" fill="#ffffff" font-family="Fredoka, sans-serif" font-size="16" font-weight="700">${totalPower}kW</text>
+                <text x="48" y="168" text-anchor="middle" fill="#0f172a" font-family="Fredoka, sans-serif" font-size="12" font-weight="700">PULITA ${cleanPercent}%</text>
+              </g>
+
+              <!-- Destra: Caldaia / Generatore a Gasolio in Rame e Ferro -->
+              <g transform="translate(585, 68)">
+                <rect x="12" y="34" width="84" height="72" rx="14" fill="#9a3412" stroke="#0f172a" stroke-width="3.5"/>
+                <rect x="24" y="46" width="60" height="48" rx="8" fill="#fdba74" stroke="#7c2d12" stroke-width="2.5"/>
+                <rect x="42" y="4" width="24" height="32" rx="5" fill="#475569" stroke="#0f172a" stroke-width="3"/>
+                <text x="54" y="75" text-anchor="middle" fill="#431407" font-family="Fredoka, sans-serif" font-size="12" font-weight="700">GASOLIO</text>
+                ${
+                  emitSmoke
+                    ? `
+                      <circle cx="48" cy="-8" r="10" fill="#94a3b8" class="svg-smoke-1"/>
+                      <circle cx="58" cy="-18" r="13" fill="#cbd5e1" class="svg-smoke-2"/>
+                    `
+                    : `<text x="54" y="-8" text-anchor="middle" fill="#047857" font-family="Fredoka, sans-serif" font-size="12" font-weight="700">ZERO FUMO ✨</text>`
+                }
+              </g>
+
+              <rect x="20" y="190" width="720" height="16" rx="8" fill="#10b981"/>
+            </svg>
+          </div>
+
+          <!-- Stato Dinamico -->
+          <div class="p-3.5 rounded-2xl border-3 ${statusStyle} text-sm sm:text-base font-bold text-center">
+            ${statusText}
+          </div>
+
+          <!-- 3 Slider -->
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+            <div class="p-4 rounded-2xl bg-amber-50 border-3 border-amber-400 flex flex-col gap-2">
+              <div class="flex justify-between items-center font-playful font-bold text-amber-950">
+                <span>☀️ Sole</span>
+                <span class="text-lg">${e.solar} kW</span>
+              </div>
+              <input type="range" min="0" max="50" step="5" value="${e.solar}" oninput="updateReactorEnergy('solar', this.value)" class="toon-slider slider-sun" />
+              <div class="text-xs font-bold text-amber-800">Rinnovabile (0 – 50 kW)</div>
+            </div>
+
+            <div class="p-4 rounded-2xl bg-cyan-50 border-3 border-cyan-400 flex flex-col gap-2">
+              <div class="flex justify-between items-center font-playful font-bold text-cyan-950">
+                <span>🌬️ Vento</span>
+                <span class="text-lg">${e.wind} kW</span>
+              </div>
+              <input type="range" min="0" max="50" step="5" value="${e.wind}" oninput="updateReactorEnergy('wind', this.value)" class="toon-slider slider-wind" />
+              <div class="text-xs font-bold text-cyan-800">Rinnovabile (0 – 50 kW)</div>
+            </div>
+
+            <div class="p-4 rounded-2xl bg-orange-50 border-3 border-orange-400 flex flex-col gap-2">
+              <div class="flex justify-between items-center font-playful font-bold text-orange-950">
+                <span>⛽ Generatore a Gasolio</span>
+                <span class="text-lg">${e.generator} kW</span>
+              </div>
+              <input type="range" min="0" max="50" step="5" value="${e.generator}" oninput="updateReactorEnergy('generator', this.value)" class="toon-slider slider-fuel" />
+              <div class="text-xs font-bold text-orange-800">Non rinnovabile (0 – 50 kW)</div>
+            </div>
+          </div>
+
+          <!-- Bottone Verifica -->
+          <div class="flex justify-center">
+            <button
+              onclick="verifyReactorEnergy()"
+              class="toon-btn py-3.5 px-8 rounded-2xl bg-gradient-to-r from-emerald-400 to-teal-400 border-3 border-emerald-700 text-slate-950 font-playful font-bold text-lg sm:text-xl shadow-[0_5px_0_#047857] cursor-pointer"
+            >
+              ⚡ Verifica e Alimenta il Covo!
+            </button>
+          </div>
+        </div>
+      `;
+    }
+
+    function updateReactorEnergy(key, val) {
+      gameState.energy[key] = Number(val);
+      playStepSound();
+      renderSector3Reactor(document.getElementById('sector-workspace'));
+    }
+
+    function verifyReactorEnergy() {
+      const e = gameState.energy;
+      const totalPower = e.solar + e.wind + e.generator;
+      const cleanPower = e.solar + e.wind;
+      const cleanPercent = totalPower === 0 ? 0 : Math.round((cleanPower / totalPower) * 100);
+
+      if (totalPower < 80) {
+        playErrorSound();
+        showFeedback('error', 'Energia troppo bassa!', `Ora hai <strong>${totalPower} kW</strong>: serve una potenza tra <strong>80 e 90 kW</strong>.`);
+        return;
+      }
+      if (totalPower > 90) {
+        playErrorSound();
+        showFeedback('error', 'Potenza oltre il limite!', `Ora hai <strong>${totalPower} kW</strong>: resta tra <strong>80 e 90 kW</strong> per evitare il sovraccarico.`);
+        return;
+      }
+      if (cleanPercent < 80) {
+        playErrorSound();
+        showFeedback('error', 'Percentuale verde insufficiente!', `L'energia pulita è al <strong>${cleanPercent}%</strong>: portala almeno all'<strong>80%</strong> con Sole e Vento.`);
+        return;
+      }
+
+      completeSector(
+        2,
+        'Reattore Sol-Eolico Avviato! (+15% Energia)',
+        `Perfetto! Con <strong>${totalPower} kW</strong> e l'<strong>${cleanPercent}%</strong> di energia pulita, il Covo dei Creativi è alimentato in modo sostenibile!`
+      );
+    }
+
+    // -----------------------------------------------------------------------
+    // 7. MACCHINARIO 04: FABBRICATORE 3D A NASTRO (5 TAPPE IN 2 COLONNE)
+    // -----------------------------------------------------------------------
+    function initInventionStepsIfNeeded() {
+      if (gameState.invention.orderedIds.length === 0) {
+        // Parte con il pool vuoto e tutti i 5 pezzi disponibili per essere inseriti negli slot 0..4
+        gameState.invention.orderedIds = [];
+      }
+    }
+
+    function renderSector4Fabricator(container) {
+      const inv = gameState.invention;
+      const stepMap = Object.fromEntries(inv.steps.map((s) => [s.id, s]));
+      const availableSteps = inv.steps.filter((s) => !inv.orderedIds.includes(s.id));
+
+      const slotsHtml = Array.from({ length: 5 }, (_, slotIdx) => {
+        const assignedId = inv.orderedIds[slotIdx];
+        const step = assignedId ? stepMap[assignedId] : null;
+
+        if (step) {
+          return `
+            <button
+              onclick="toggleInventionStep('${step.id}')"
+              class="toon-btn text-left p-3.5 rounded-2xl bg-emerald-100 hover:bg-emerald-200 border-3 border-emerald-600 flex items-center gap-3 cursor-pointer shadow-sm"
+              title="Clicca per rimuovere dallo slot ${slotIdx + 1}"
+            >
+              <span class="w-8 h-8 rounded-xl bg-emerald-700 text-white font-playful font-bold flex items-center justify-center shrink-0">
+                ${slotIdx + 1}
+              </span>
+              <span class="text-2xl shrink-0">${step.emoji}</span>
+              <div class="min-w-0 flex-1">
+                <div class="font-playful font-bold text-slate-900 text-sm sm:text-base truncate">${step.title}</div>
+                <div class="text-xs text-emerald-900 font-semibold line-clamp-1">${step.desc}</div>
+              </div>
+              <span class="text-xs font-black text-emerald-800 shrink-0">↩</span>
+            </button>
+          `;
+        }
+
+        return `
+          <div class="p-3.5 rounded-2xl bg-slate-50 border-3 border-dashed border-sky-300 flex items-center gap-3 text-slate-400 font-bold text-sm">
+            <span class="w-8 h-8 rounded-xl bg-sky-100 text-sky-700 font-playful font-bold flex items-center justify-center shrink-0">
+              ${slotIdx + 1}
+            </span>
+            <span>Slot Tappa ${slotIdx + 1} (clicca una tappa qui sotto)</span>
+          </div>
+        `;
+      }).join('');
+
+      const poolHtml = availableSteps.length === 0
+        ? `<div class="text-xs sm:text-sm font-extrabold text-emerald-700 py-2">✓ Tutte le 5 tappe sono state inserite negli slot! Premi "Verifica Sequenza".</div>`
+        : availableSteps.map((step) => `
+            <button
+              onclick="toggleInventionStep('${step.id}')"
+              class="toon-btn text-left p-3 rounded-2xl bg-white hover:bg-violet-50 border-3 border-violet-300 flex items-center gap-2.5 cursor-pointer shadow-sm"
+            >
+              <span class="text-2xl shrink-0">${step.emoji}</span>
+              <div class="min-w-0">
+                <div class="font-playful font-bold text-slate-900 text-sm leading-tight">${step.title}</div>
+                <div class="text-[11px] text-slate-600 font-semibold mt-0.5">${step.desc}</div>
+              </div>
+            </button>
+          `).join('');
+
+      container.innerHTML = `
+        <div class="flex flex-col gap-5">
+          <!-- MACCHINARIO 04: FABBRICATORE 3D A NASTRO -->
+          <div class="rounded-3xl bg-gradient-to-b from-sky-100 via-indigo-50 to-emerald-100 border-4 border-violet-500 p-3 sm:p-4 shadow-inner">
+            <svg viewBox="0 0 760 185" class="w-full h-auto max-h-44 mx-auto">
+              <!-- Portale / Telaio Fabbricatore 3D -->
+              <rect x="30" y="18" width="700" height="148" rx="20" fill="#ffffff" fill-opacity="0.72" stroke="#7c3aed" stroke-width="3"/>
+              <!-- Binario Superiore -->
+              <rect x="65" y="28" width="430" height="12" rx="6" fill="#334155"/>
+
+              <!-- Doppie Teste Estrusori Scorrevoli -->
+              <g class="svg-extruder-move">
+                <rect x="115" y="24" width="68" height="20" rx="6" fill="#8b5cf6" stroke="#0f172a" stroke-width="2.5"/>
+                <polygon points="132,44 146,44 139,62" fill="#facc15" stroke="#0f172a" stroke-width="2"/>
+                <polygon points="154,44 168,44 161,62" fill="#22d3ee" stroke="#0f172a" stroke-width="2"/>
+              </g>
+
+              <!-- Tavola Cianografica Inclinata a Sinistra -->
+              <g transform="translate(65, 68)">
+                <polygon points="0,12 110,0 126,56 16,68" fill="#1d4ed8" stroke="#0f172a" stroke-width="3"/>
+                <line x1="22" y1="24" x2="94" y2="16" stroke="#93c5fd" stroke-width="2" stroke-dasharray="5 3"/>
+                <line x1="28" y1="42" x2="100" y2="34" stroke="#93c5fd" stroke-width="2" stroke-dasharray="5 3"/>
+                <text x="64" y="82" text-anchor="middle" fill="#1e3a8a" font-family="Fredoka, sans-serif" font-size="11" font-weight="700">PROGETTO</text>
+              </g>
+
+              <!-- Nastro Trasportatore con Rulli -->
+              <g transform="translate(215, 98)">
+                <rect x="0" y="12" width="275" height="24" rx="12" fill="#334155" stroke="#0f172a" stroke-width="3"/>
+                <circle cx="24" cy="24" r="7" fill="#cbd5e1" stroke="#0f172a" stroke-width="2"/>
+                <circle cx="90" cy="24" r="7" fill="#cbd5e1" stroke="#0f172a" stroke-width="2"/>
+                <circle cx="156" cy="24" r="7" fill="#cbd5e1" stroke="#0f172a" stroke-width="2"/>
+                <circle cx="222" cy="24" r="7" fill="#cbd5e1" stroke="#0f172a" stroke-width="2"/>
+                <g class="svg-tape-slide">
+                  <rect x="115" y="-12" width="38" height="22" rx="6" fill="#10b981" stroke="#0f172a" stroke-width="2.5"/>
+                </g>
+                <text x="138" y="54" text-anchor="middle" fill="#0f172a" font-family="Fredoka, sans-serif" font-size="11" font-weight="700">NASTRO DI ASSEMBLAGGIO</text>
+              </g>
+
+              <!-- Capsula Prototipo Finito a Destra -->
+              <g transform="translate(535, 58)">
+                <rect x="0" y="10" width="165" height="84" rx="18" fill="#ecfdf5" stroke="#059669" stroke-width="3.5"/>
+                <circle cx="44" cy="52" r="20" fill="#facc15" stroke="#0f172a" stroke-width="3"/>
+                <polygon points="44,38 49,48 60,49 52,57 54,68 44,62 34,68 36,57 28,49 39,48" fill="#ffffff"/>
+                <text x="112" y="48" text-anchor="middle" fill="#065f46" font-family="Fredoka, sans-serif" font-size="13" font-weight="700">PROTOTIPO</text>
+                <text x="112" y="66" text-anchor="middle" fill="#047857" font-family="Nunito, sans-serif" font-size="11" font-weight="800">PRONTO (${inv.orderedIds.length}/5)</text>
+              </g>
+            </svg>
+          </div>
+
+          <!-- Griglia a 2 Colonne: Slot Ordinati (0..4) + Tappe Disponibili -->
+          <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
+            <div class="flex flex-col gap-2.5 bg-emerald-50/70 border-3 border-emerald-300 rounded-3xl p-4">
+              <div class="font-playful font-bold text-emerald-950 text-lg">
+                1. Sequenza Ordinata (${inv.orderedIds.length}/5):
+              </div>
+              <div class="flex flex-col gap-2.5">
+                ${slotsHtml}
+              </div>
+            </div>
+
+            <div class="flex flex-col gap-2.5 bg-violet-50/70 border-3 border-violet-300 rounded-3xl p-4">
+              <div class="font-playful font-bold text-violet-950 text-lg">
+                2. Tappe Disponibili:
+              </div>
+              <div class="flex flex-col gap-2.5">
+                ${poolHtml}
+              </div>
+            </div>
+          </div>
+
+          <!-- Pulsanti Verifica e Azzera -->
+          <div class="flex flex-wrap items-center justify-center gap-3 pt-1">
+            <button
+              onclick="verifyInventionSequence()"
+              class="toon-btn py-3.5 px-7 rounded-2xl bg-gradient-to-r from-emerald-400 to-teal-400 border-3 border-emerald-700 text-slate-950 font-playful font-bold text-lg shadow-[0_5px_0_#047857] cursor-pointer"
+            >
+              ✅ Verifica Sequenza
+            </button>
+            <button
+              onclick="clearInventionSlots()"
+              class="toon-btn py-3.5 px-6 rounded-2xl bg-amber-200 hover:bg-amber-300 border-3 border-amber-600 text-amber-950 font-playful font-bold text-base cursor-pointer"
+            >
+              🔄 Azzera
+            </button>
+          </div>
+        </div>
+      `;
+    }
+
+    function toggleInventionStep(stepId) {
+      const arr = gameState.invention.orderedIds;
+      const existingIdx = arr.indexOf(stepId);
+      playStepSound();
+      hideFeedback();
+
+      if (existingIdx !== -1) {
+        arr.splice(existingIdx, 1);
+      } else if (arr.length < 5) {
+        arr.push(stepId);
+      }
+
+      renderSector4Fabricator(document.getElementById('sector-workspace'));
+    }
+
+    function clearInventionSlots() {
+      gameState.invention.orderedIds = [];
+      playStepSound();
+      hideFeedback();
+      renderSector4Fabricator(document.getElementById('sector-workspace'));
+    }
+
+    function verifyInventionSequence() {
+      const expected = ['p1', 'p2', 'p3', 'p4', 'p5'];
+      const current = gameState.invention.orderedIds;
+
+      if (current.length < 5) {
+        playErrorSound();
+        showFeedback('error', 'Mancano delle tappe!', `Hai inserito <strong>${current.length}</strong> tappe su <strong>5</strong>. Completa tutti e 5 gli slot prima di verificare!`);
+        return;
+      }
+
+      const exactMatch = expected.every((id, idx) => current[idx] === id);
+      if (exactMatch) {
+        completeSector(
+          3,
+          'Fabbricatore 3D Avviato! (+15% Energia)',
+          'Bravo! Hai ordinato correttamente le 5 tappe per creare un prototipo: dal bisogno e progetto fino al collaudo e alla condivisione!'
+        );
+      } else {
+        playErrorSound();
+        showFeedback('error', 'Sequenza da riordinare!', 'Pensa all\'ordine naturale del lavoro: prima si capisce il bisogno e si progetta, poi si stampa/assembla, si collauda e infine si condivide!');
+      }
+    }
+
+    // -----------------------------------------------------------------------
+    // 8. EFFETTO CORIANDOLI SUL CANVAS
+    // -----------------------------------------------------------------------
+    const confettiCanvas = document.getElementById('confetti-canvas');
+    const confettiCtx = confettiCanvas ? confettiCanvas.getContext('2d') : null;
+    let confettiParticles = [];
+    let confettiAnimId = null;
+
+    function resizeConfettiCanvas() {
+      if (!confettiCanvas) return;
+      confettiCanvas.width = window.innerWidth;
+      confettiCanvas.height = window.innerHeight;
+    }
+
+    window.addEventListener('resize', resizeConfettiCanvas);
+    resizeConfettiCanvas();
+
+    function launchConfetti(count = 70) {
+      if (!confettiCtx) return;
+      const colors = ['#06b6d4', '#8b5cf6', '#facc15', '#10b981', '#f97316', '#ec4899'];
+      for (let i = 0; i < count; i++) {
+        confettiParticles.push({
+          x: Math.random() * confettiCanvas.width,
+          y: -20 - Math.random() * 140,
+          w: 8 + Math.random() * 8,
+          h: 6 + Math.random() * 6,
+          vx: (Math.random() - 0.5) * 4.5,
+          vy: 2.5 + Math.random() * 4.5,
+          rot: Math.random() * Math.PI * 2,
+          vRot: (Math.random() - 0.5) * 0.22,
+          color: colors[Math.floor(Math.random() * colors.length)],
+          life: 160 + Math.random() * 70
+        });
+      }
+
+      if (!confettiAnimId) {
+        animateConfetti();
+      }
+    }
+
+    function animateConfetti() {
+      if (!confettiCtx) return;
+      confettiCtx.clearRect(0, 0, confettiCanvas.width, confettiCanvas.height);
+
+      confettiParticles = confettiParticles.filter((p) => p.life > 0 && p.y < confettiCanvas.height + 40);
+
+      for (const p of confettiParticles) {
+        p.x += p.vx;
+        p.y += p.vy;
+        p.rot += p.vRot;
+        p.life--;
+
+        confettiCtx.save();
+        confettiCtx.translate(p.x, p.y);
+        confettiCtx.rotate(p.rot);
+        confettiCtx.fillStyle = p.color;
+        confettiCtx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+        confettiCtx.restore();
+      }
+
+      if (confettiParticles.length > 0) {
+        confettiAnimId = requestAnimationFrame(animateConfetti);
+      } else {
+        confettiAnimId = null;
+      }
+    }
+  </script>
+</body>
+</html>
