@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Calendario dell'Avvento – Istituto Comprensivo F. Collecini – Giovanni XXIII</title>
+<style>
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; padding: 18px;
+    background: #101d36; color: #fff;
+    font-family: Arial, Helvetica, sans-serif;
+  }
+  .intro {
+    max-width: 1100px; margin: 0 auto 14px;
+    text-align: center; color: #fff3d4;
+  }
+  .intro h1 { margin: 0 0 6px; font-size: clamp(20px, 3vw, 30px); }
+  .intro p { margin: 0; font-size: 14px; opacity: .9; }
+  .calendar {
+    position: relative;
+    width: min(100%, 1648px);
+    margin: 0 auto;
+    aspect-ratio: 1672 / 941;
+    background: url("calendario-avvento-sfondo.webp") center / 100% 100% no-repeat;
+    overflow: hidden;
+  }
+  /* Griglia trasparente sovrapposta alle 24 ante dell'immagine. */
+  .doors {
+    position: absolute;
+    left: 17.8%;
+    top: 27.1%;
+    width: 65.8%;
+    height: 61.5%;
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    grid-template-rows: repeat(4, minmax(0, 1fr));
+    column-gap: 1.85%;
+    row-gap: 3.15%;
+  }
+  .door {
+    appearance: none;
+    border: 0;
+    border-radius: 10px;
+    background: transparent;
+    cursor: pointer;
+    min-width: 0; min-height: 0;
+    position: relative;
+    transition: background .15s ease, outline .15s ease, transform .15s ease;
+  }
+  .door:hover, .door:focus-visible {
+    background: rgba(255, 232, 150, .16);
+    outline: 3px solid rgba(255, 220, 105, .95);
+    outline-offset: -3px;
+    transform: scale(.985);
+  }
+  .door:focus-visible { z-index: 2; }
+  .door.has-content::after {
+    content: "★";
+    position: absolute;
+    right: 7%; bottom: 5%;
+    color: #fff4b5;
+    font-size: clamp(10px, 1.25vw, 20px);
+    text-shadow: 0 1px 4px #7b160c;
+    opacity: .95;
+  }
+  dialog {
+    width: min( min(760px, 92vw), 760px );
+    max-height: 86vh;
+    padding: 0;
+    border: 2px solid #d6a844;
+    border-radius: 16px;
+    color: #243047;
+    background: #fffaf0;
+    box-shadow: 0 18px 60px rgba(0,0,0,.5);
+  }
+  dialog::backdrop { background: rgba(5, 12, 28, .76); }
+  .modal-head {
+    display: flex; align-items: center; justify-content: space-between;
+    gap: 12px; padding: 14px 18px;
+    color: #fff; background: #10264b;
+    border-bottom: 3px solid #d6a844;
+  }
+  .modal-head h2 { margin: 0; font-size: 20px; }
+  .close {
+    border: 1px solid rgba(255,255,255,.55);
+    border-radius: 8px; padding: 7px 11px;
+    color: #fff; background: transparent; cursor: pointer;
+  }
+  .modal-content { padding: 20px; overflow: auto; max-height: calc(86vh - 62px); }
+  .empty { text-align: center; padding: 24px 10px; color: #536078; }
+  .empty strong { display: block; color: #9b2620; font-size: 20px; margin-bottom: 8px; }
+  .project-frame { width: 100%; height: 65vh; border: 0; background: white; }
+  .external-link {
+    display: inline-block; margin: 12px 0; padding: 10px 16px;
+    border-radius: 8px; background: #a51f25; color: white;
+    text-decoration: none; font-weight: bold;
+  }
+  @media (max-width: 600px) {
+    body { padding: 8px; }
+    .doors { border-radius: 0; }
+    .door { border-radius: 5px; }
+  }
+</style>
+</head>
+<body>
+  <header class="intro">
+    <h1>🎄 Calendario dell'Avvento 🎄</h1>
+    <p>Seleziona una casella per scoprire la sorpresa del giorno.</p>
+  </header>
+
+  <main class="calendar" aria-label="Calendario dell'Avvento con 24 caselle">
+    <div class="doors" id="doors" aria-label="Giorni dal primo al ventiquattro dicembre"></div>
+  </main>
+
+  <dialog id="projectDialog">
+    <div class="modal-head">
+      <h2 id="dialogTitle">La sorpresa del giorno</h2>
+      <button class="close" id="closeDialog" type="button" aria-label="Chiudi">✕</button>
+    </div>
+    <div class="modal-content" id="dialogContent"></div>
+  </dialog>
+
+<script>
+/*
+  ============================================================
+  CONTENUTI DEI 24 GIORNI
+  Modifica SOLO questa sezione per aggiungere i tuoi progetti.
+
+  - Per una pagina HTML esterna: inserisci il percorso in "url".
+    Esempio: url: "progetti/01-dicembre.html"
+  - Per un sito esterno: inserisci il link completo in "url".
+  - Per un piccolo contenuto HTML direttamente nella finestra:
+    inserisci il codice in "html".
+  - Lascia url e html vuoti se il giorno non è ancora pronto.
+
+  I file dei progetti possono stare in una sottocartella, ad esempio
+  "progetti/", purché tu la carichi su GitHub insieme a questa pagina.
+  ============================================================
+*/
+const PROGETTI = [
+  { giorno: 1,  titolo: "1 dicembre",  url: "", html: "" },
+  { giorno: 2,  titolo: "2 dicembre",  url: "", html: "" },
+  { giorno: 3,  titolo: "3 dicembre",  url: "", html: "" },
+  { giorno: 4,  titolo: "4 dicembre",  url: "", html: "" },
+  { giorno: 5,  titolo: "5 dicembre",  url: "", html: "" },
+  { giorno: 6,  titolo: "6 dicembre",  url: "", html: "" },
+  { giorno: 7,  titolo: "7 dicembre",  url: "", html: "" },
+  { giorno: 8,  titolo: "8 dicembre",  url: "", html: "" },
+  { giorno: 9,  titolo: "9 dicembre",  url: "", html: "" },
+  { giorno: 10, titolo: "10 dicembre", url: "", html: "" },
+  { giorno: 11, titolo: "11 dicembre", url: "", html: "" },
+  { giorno: 12, titolo: "12 dicembre", url: "", html: "" },
+  { giorno: 13, titolo: "13 dicembre", url: "", html: "" },
+  { giorno: 14, titolo: "14 dicembre", url: "", html: "" },
+  { giorno: 15, titolo: "15 dicembre", url: "", html: "" },
+  { giorno: 16, titolo: "16 dicembre", url: "", html: "" },
+  { giorno: 17, titolo: "17 dicembre", url: "", html: "" },
+  { giorno: 18, titolo: "18 dicembre", url: "", html: "" },
+  { giorno: 19, titolo: "19 dicembre", url: "", html: "" },
+  { giorno: 20, titolo: "20 dicembre", url: "", html: "" },
+  { giorno: 21, titolo: "21 dicembre", url: "", html: "" },
+  { giorno: 22, titolo: "22 dicembre", url: "", html: "" },
+  { giorno: 23, titolo: "23 dicembre", url: "", html: "" },
+  { giorno: 24, titolo: "24 dicembre", url: "", html: "" }
+];
+
+const doors = document.getElementById("doors");
+const dialog = document.getElementById("projectDialog");
+const dialogTitle = document.getElementById("dialogTitle");
+const dialogContent = document.getElementById("dialogContent");
+
+PROGETTI.forEach((project, index) => {
+  const button = document.createElement("button");
+  button.type = "button";
+  button.className = "door";
+  button.setAttribute("aria-label", `Apri il giorno ${project.giorno} dicembre`);
+  if ((project.url && project.url.trim()) || (project.html && project.html.trim())) {
+    button.classList.add("has-content");
+  }
+  button.addEventListener("click", () => openProject(project));
+  doors.appendChild(button);
+});
+
+function openProject(project) {
+  dialogTitle.textContent = project.titolo || `${project.giorno} dicembre`;
+  dialogContent.replaceChildren();
+
+  if (project.url && project.url.trim()) {
+    const frame = document.createElement("iframe");
+    frame.className = "project-frame";
+    frame.title = project.titolo || `Progetto del ${project.giorno} dicembre`;
+    frame.src = project.url.trim();
+    dialogContent.appendChild(frame);
+
+    const link = document.createElement("a");
+    link.className = "external-link";
+    link.href = project.url.trim();
+    link.target = "_blank";
+    link.rel = "noopener noreferrer";
+    link.textContent = "Apri il progetto in una nuova scheda";
+    dialogContent.appendChild(link);
+  } else if (project.html && project.html.trim()) {
+    const frame = document.createElement("iframe");
+    frame.className = "project-frame";
+    frame.title = project.titolo || `Progetto del ${project.giorno} dicembre`;
+    frame.setAttribute("sandbox", "allow-scripts allow-forms allow-modals allow-popups");
+    dialogContent.appendChild(frame);
+    frame.srcdoc = project.html;
+  } else {
+    const empty = document.createElement("div");
+    empty.className = "empty";
+    const strong = document.createElement("strong");
+    strong.textContent = "La sorpresa sta arrivando! ✨";
+    const message = document.createElement("p");
+    message.textContent = `Il contenuto del ${project.giorno} dicembre non è stato ancora inserito. Torna presto!`;
+    empty.append(strong, message);
+    dialogContent.appendChild(empty);
+  }
+
+  dialog.showModal();
+}
+
+document.getElementById("closeDialog").addEventListener("click", () => dialog.close());
+dialog.addEventListener("click", event => {
+  if (event.target === dialog) dialog.close();
+});
+</script>
+</body>
+</html>
