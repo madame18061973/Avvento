@@ -1,0 +1,2502 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Il Magico Avvento della Matematica – Maestra Anna Mastroianni</title>
+  <!-- Google Fonts arrotondati ad altissima leggibilità per bambini e LIM -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            display: ['Fredoka', 'cursive', 'sans-serif'],
+            sans: ['Nunito', 'sans-serif'],
+          },
+          colors: {
+            xmasRed: '#D32F2F',
+            xmasRedLight: '#E53935',
+            xmasGreen: '#1B5E20',
+            xmasGreenLight: '#2E7D32',
+            xmasGold: '#FFD54F',
+            xmasGoldDark: '#FFB300',
+            xmasSnow: '#F8FAFC',
+            xmasNight: '#0B192C',
+            xmasNightMid: '#142B4D',
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    :root {
+      --bg-night: #0B3D1E;
+      --bg-night-mid: #145A2E;
+      --xmas-red: #D32F2F;
+      --xmas-green: #1B5E20;
+      --xmas-gold: #FFD54F;
+      --xmas-gold-dark: #FFB300;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      font-family: 'Nunito', sans-serif;
+      background: linear-gradient(180deg, #062411 0%, #0B3D1E 45%, #145A2E 100%);
+      color: #F8FAFC;
+      overflow-x: hidden;
+      min-height: 100vh;
+      user-select: none;
+    }
+
+    h1, h2, h3, .font-title {
+      font-family: 'Fredoka', sans-serif;
+      letter-spacing: 0.02em;
+    }
+
+    /* Animazioni festose e magiche */
+    @keyframes twinkle {
+      0%, 100% { opacity: 0.35; transform: scale(0.9); }
+      50% { opacity: 1; transform: scale(1.25); }
+    }
+
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-8px); }
+    }
+
+    @keyframes todayPulse {
+      0%, 100% {
+        box-shadow: 0 0 0 4px rgba(255, 213, 79, 0.85), 0 0 25px 8px rgba(255, 179, 0, 0.75);
+        transform: scale(1);
+      }
+      50% {
+        box-shadow: 0 0 0 7px rgba(255, 235, 130, 1), 0 0 40px 14px rgba(255, 213, 79, 0.95);
+        transform: scale(1.04);
+      }
+    }
+
+    @keyframes smokeRise {
+      0% { transform: translateY(0) scale(0.7); opacity: 0.85; }
+      100% { transform: translateY(-48px) translateX(14px) scale(1.6); opacity: 0; }
+    }
+
+    @keyframes doorSwing {
+      0% { transform: perspective(700px) rotateY(0deg); }
+      100% { transform: perspective(700px) rotateY(-105deg); }
+    }
+
+    @keyframes santaTalk {
+      0%, 100% { transform: scaleY(0.35); }
+      50% { transform: scaleY(1.15); }
+    }
+
+    @keyframes santaWave {
+      0%, 100% { transform: rotate(0deg); }
+      50% { transform: rotate(-14deg); }
+    }
+
+    @keyframes popIn {
+      0% { opacity: 0; transform: scale(0.82) translateY(20px); }
+      70% { opacity: 1; transform: scale(1.03) translateY(-3px); }
+      100% { opacity: 1; transform: scale(1) translateY(0); }
+    }
+
+    @keyframes bulbGlow {
+      0%, 100% { filter: brightness(0.75); transform: scale(0.95); }
+      50% { filter: brightness(1.35) drop-shadow(0 0 8px currentColor); transform: scale(1.12); }
+    }
+
+    .star-twinkle {
+      animation: twinkle 3s infinite ease-in-out;
+    }
+
+    .float-slow {
+      animation: floatSlow 4s infinite ease-in-out;
+    }
+
+    .today-highlight {
+      animation: todayPulse 2.2s infinite ease-in-out;
+      border-color: #FFD54F !important;
+      z-index: 15;
+    }
+
+    .smoke-puff {
+      animation: smokeRise 3.5s infinite ease-out;
+    }
+
+    .pop-in {
+      animation: popIn 0.45s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    .santa-mouth-talking {
+      transform-origin: center;
+      animation: santaTalk 0.24s infinite ease-in-out;
+    }
+
+    .santa-arm-wave {
+      transform-origin: 48px 135px;
+      animation: santaWave 1.6s infinite ease-in-out;
+    }
+
+    .bulb-anim {
+      animation: bulbGlow 1.8s infinite ease-in-out;
+    }
+
+    /* Stili dedicati alle attività interattive del 9 dicembre */
+    .notebook-datebox {
+      text-align: center;
+      margin: 8px auto;
+      padding: 12px 18px;
+      max-width: 520px;
+      background: repeating-linear-gradient(#ffffff 0 30px, #cfe0f5 30px 31px);
+      border: 2px dashed #7c95bd;
+      border-radius: 14px;
+      font-family: 'Fredoka', sans-serif;
+      font-size: 1.35rem;
+      color: #10264b;
+    }
+
+    .colonna-sottrazione {
+      font-family: "Courier New", monospace;
+      font-weight: bold;
+      font-size: 1.35rem;
+      line-height: 1.25;
+      display: inline-block;
+      text-align: right;
+      margin: 6px 0;
+      background: #ffffff;
+      padding: 8px 14px;
+      border-radius: 10px;
+      border: 1px solid #bfdbfe;
+    }
+    .colonna-sottrazione .tot {
+      border-top: 3px solid #10264b;
+      color: #b71c1c;
+    }
+
+    .numgrid-9dic {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(64px, 1fr));
+      gap: 5px;
+      margin-top: 10px;
+    }
+    .numgrid-9dic div {
+      text-align: center;
+      padding: 4px 0;
+      border-radius: 8px;
+      background: #ffffff;
+      border: 1px solid #e2d3a8;
+      font-size: 0.95rem;
+      font-weight: 800;
+      color: #1e293b;
+    }
+    .numgrid-9dic div.ten {
+      background: #fee2e2;
+      border-color: #ef4444;
+      font-weight: 900;
+      color: #b91c1c;
+    }
+
+    .molt-card-reading {
+      background-color: #fef08a !important;
+      border-color: #eab308 !important;
+      transform: scale(1.04);
+    }
+
+    /* Rispetto modalità "Riduci animazioni" per accessibilità BES/DSA */
+    body.reduce-motion .star-twinkle,
+    body.reduce-motion .float-slow,
+    body.reduce-motion .today-highlight,
+    body.reduce-motion .smoke-puff,
+    body.reduce-motion .pop-in,
+    body.reduce-motion .santa-mouth-talking,
+    body.reduce-motion .santa-arm-wave,
+    body.reduce-motion .bulb-anim {
+      animation: none !important;
+      transition: none !important;
+    }
+
+    body.reduce-motion #snowCanvas,
+    body.reduce-motion #celebrationCanvas {
+      display: none !important;
+    }
+
+    /* Casella calendario */
+    .advent-card {
+      transition: transform 0.22s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.22s ease;
+    }
+    .advent-card.clickable:hover {
+      transform: translateY(-6px) scale(1.04);
+      box-shadow: 0 14px 28px rgba(0, 0, 0, 0.45), 0 0 18px rgba(255, 213, 79, 0.55);
+    }
+    .advent-card.clickable:active {
+      transform: scale(0.97);
+    }
+
+    /* Scrollbar elegante */
+    ::-webkit-scrollbar {
+      width: 10px;
+      height: 10px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #0B3D1E;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #FFB300;
+      border-radius: 9999px;
+      border: 2px solid #0B3D1E;
+    }
+
+    /* Stampa dedicata solo al Diploma Collettivo */
+    @media print {
+      body * {
+        visibility: hidden !important;
+      }
+      #diplomaPrintArea,
+      #diplomaPrintArea * {
+        visibility: visible !important;
+      }
+      #diplomaPrintArea {
+        position: fixed !important;
+        left: 0 !important;
+        top: 0 !important;
+        width: 100% !important;
+        height: auto !important;
+        margin: 0 !important;
+        padding: 20px !important;
+        background: #FFFDF7 !important;
+        box-shadow: none !important;
+        border: 8px double #D49B00 !important;
+        color: #1E293B !important;
+      }
+      .no-print {
+        display: none !important;
+      }
+    }
+  </style>
+</head>
+<body class="relative min-h-screen flex flex-col">
+
+  <!-- Canvas Neve di Sottofondo -->
+  <canvas id="snowCanvas" class="fixed inset-0 pointer-events-none z-20"></canvas>
+  <!-- Canvas Coriandoli/Stelle Festeggiamenti -->
+  <canvas id="celebrationCanvas" class="fixed inset-0 pointer-events-none z-50"></canvas>
+
+  <!-- ==================== 1. SPLASH SCREEN DI BENVENUTO ==================== -->
+  <div id="splashScreen" class="fixed inset-0 z-50 flex flex-col items-center justify-center p-4 sm:p-8 overflow-y-auto bg-gradient-to-b from-[#051F0E] via-[#0B3D1E] to-[#145A2E]">
+    <!-- Stelle decorative di sfondo -->
+    <div class="absolute inset-0 overflow-hidden pointer-events-none" aria-hidden="true">
+      <div class="star-twinkle absolute top-8 left-[10%] text-yellow-300 text-3xl">✦</div>
+      <div class="star-twinkle absolute top-16 right-[14%] text-yellow-200 text-4xl" style="animation-delay:0.8s">★</div>
+      <div class="star-twinkle absolute top-32 left-[24%] text-amber-300 text-2xl" style="animation-delay:1.4s">✦</div>
+      <div class="star-twinkle absolute bottom-28 left-[12%] text-yellow-200 text-3xl" style="animation-delay:0.4s">★</div>
+      <div class="star-twinkle absolute bottom-32 right-[15%] text-yellow-300 text-3xl" style="animation-delay:1.9s">✦</div>
+    </div>
+
+    <!-- Contenitore Principale Splash -->
+    <div class="relative z-10 max-w-4xl w-full bg-[#102542]/90 backdrop-blur-md border-4 border-[#FFD54F] rounded-3xl p-6 sm:p-10 text-center shadow-[0_20px_60px_rgba(0,0,0,0.65)] pop-in">
+      
+      <!-- Illustrazione SVG Ricca del Villaggio & Babbo Natale -->
+      <div class="w-full max-w-2xl mx-auto mb-4">
+        <svg viewBox="0 0 760 250" class="w-full h-auto drop-shadow-xl" aria-label="Villaggio di Babbo Natale illustrato">
+          <defs>
+            <linearGradient id="skyGradSplash" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#0A192F"/>
+              <stop offset="100%" stop-color="#1D3E6E"/>
+            </linearGradient>
+            <linearGradient id="roofRed" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#E53935"/>
+              <stop offset="100%" stop-color="#B71C1C"/>
+            </linearGradient>
+            <linearGradient id="treeGreen" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#2E7D32"/>
+              <stop offset="100%" stop-color="#144418"/>
+            </linearGradient>
+          </defs>
+          <!-- Sfondo cielo -->
+          <rect x="10" y="10" width="740" height="230" rx="28" fill="url(#skyGradSplash)" stroke="#FFD54F" stroke-width="3"/>
+          <!-- Luna piena sorridente -->
+          <circle cx="110" cy="65" r="32" fill="#FFF59D"/>
+          <circle cx="101" cy="60" r="3" fill="#5D4037"/>
+          <circle cx="119" cy="60" r="3" fill="#5D4037"/>
+          <path d="M103 70 Q110 77 117 70" stroke="#5D4037" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+          <!-- Montagne innevate -->
+          <polygon points="30,220 150,95 270,220" fill="#23487A"/>
+          <polygon points="150,95 118,128 136,125 150,138 164,124 182,128" fill="#FFFFFF"/>
+          <polygon points="490,220 620,85 740,220" fill="#23487A"/>
+          <polygon points="620,85 585,121 606,118 620,132 635,117 655,121" fill="#FFFFFF"/>
+          <!-- Colline di neve -->
+          <path d="M10 195 Q200 165 390 195 Q580 220 750 185 L750 240 L10 240 Z" fill="#F8FAFC"/>
+          <path d="M10 212 Q240 190 480 212 Q620 225 750 205 L750 240 L10 240 Z" fill="#E2E8F0"/>
+
+          <!-- Casetta di sinistra -->
+          <g transform="translate(85, 125)">
+            <rect x="12" y="34" width="68" height="48" rx="6" fill="#8D5524"/>
+            <polygon points="4,36 46,4 88,36" fill="url(#roofRed)"/>
+            <path d="M4,36 Q46,10 88,36" stroke="#FFFFFF" stroke-width="7" fill="none" stroke-linecap="round"/>
+            <rect x="36" y="52" width="18" height="30" rx="3" fill="#5D3A1A"/>
+            <rect x="18" y="45" width="13" height="13" rx="2" fill="#FFD54F"/>
+            <rect x="59" y="45" width="13" height="13" rx="2" fill="#FFD54F"/>
+          </g>
+
+          <!-- Alberi di Natale decorati -->
+          <g transform="translate(210, 112)">
+            <rect x="24" y="75" width="12" height="18" fill="#5D4037"/>
+            <polygon points="30,8 4,45 56,45" fill="url(#treeGreen)"/>
+            <polygon points="30,26 0,66 60,66" fill="url(#treeGreen)"/>
+            <polygon points="30,45 -4,82 64,82" fill="url(#treeGreen)"/>
+            <polygon points="30,0 33,8 41,8 35,13 37,21 30,16 23,21 25,13 19,8 27,8" fill="#FFD54F"/>
+            <circle cx="22" cy="40" r="3.5" fill="#FF5252"/>
+            <circle cx="39" cy="54" r="3.5" fill="#FFD54F"/>
+            <circle cx="18" cy="70" r="3.5" fill="#40C4FF"/>
+            <circle cx="44" cy="72" r="3.5" fill="#FF5252"/>
+          </g>
+
+          <!-- Babbo Natale centrale sorridente -->
+          <g transform="translate(320, 82)">
+            <!-- Corpo -->
+            <ellipse cx="60" cy="96" rx="36" ry="34" fill="#D32F2F"/>
+            <rect x="25" y="92" width="70" height="10" rx="4" fill="#1E293B"/>
+            <rect x="52" y="89" width="16" height="16" rx="3" fill="none" stroke="#FFD54F" stroke-width="3.5"/>
+            <!-- Braccia -->
+            <circle cx="22" cy="86" r="11" fill="#D32F2F"/>
+            <circle cx="17" cy="82" r="7" fill="#FFFFFF"/>
+            <circle cx="98" cy="86" r="11" fill="#D32F2F"/>
+            <circle cx="103" cy="82" r="7" fill="#FFFFFF"/>
+            <!-- Testa e Barba -->
+            <circle cx="60" cy="52" r="22" fill="#FFCCBC"/>
+            <path d="M36 54 Q34 86 60 90 Q86 86 84 54 Q72 62 60 60 Q48 62 36 54 Z" fill="#FFFFFF"/>
+            <!-- Occhi e naso -->
+            <circle cx="52" cy="47" r="2.8" fill="#1E293B"/>
+            <circle cx="68" cy="47" r="2.8" fill="#1E293B"/>
+            <circle cx="60" cy="54" r="4.5" fill="#EF5350"/>
+            <!-- Cappello -->
+            <path d="M38 40 Q60 8 86 38 Z" fill="#D32F2F"/>
+            <rect x="35" y="36" width="50" height="10" rx="5" fill="#FFFFFF"/>
+            <circle cx="88" cy="36" r="7" fill="#FFFFFF"/>
+          </g>
+
+          <!-- Renna simpatica a destra -->
+          <g transform="translate(465, 118)">
+            <ellipse cx="42" cy="64" rx="22" ry="15" fill="#8D6E63"/>
+            <rect x="27" y="74" width="6" height="20" rx="2" fill="#6D4C41"/>
+            <rect x="51" y="74" width="6" height="20" rx="2" fill="#6D4C41"/>
+            <circle cx="62" cy="42" r="15" fill="#A1887F"/>
+            <!-- Corna -->
+            <path d="M56 29 L50 14 M50 20 L44 17 M68 29 L74 14 M74 20 L80 17" stroke="#5D4037" stroke-width="3" stroke-linecap="round"/>
+            <circle cx="65" cy="40" r="2.5" fill="#1E293B"/>
+            <circle cx="75" cy="44" r="5" fill="#E53935"/>
+            <!-- Sciarpa -->
+            <rect x="48" y="52" width="22" height="7" rx="3" fill="#2E7D32"/>
+          </g>
+
+          <!-- Casetta di destra + Pacchetti regalo -->
+          <g transform="translate(575, 125)">
+            <rect x="10" y="34" width="66" height="48" rx="6" fill="#A0522D"/>
+            <polygon points="2,36 43,5 84,36" fill="#1B5E20"/>
+            <path d="M2,36 Q43,10 84,36" stroke="#FFFFFF" stroke-width="7" fill="none" stroke-linecap="round"/>
+            <rect x="22" y="46" width="16" height="16" rx="3" fill="#FFD54F"/>
+            <rect x="48" y="46" width="16" height="16" rx="3" fill="#FFD54F"/>
+          </g>
+          <!-- Regali colorati in primo piano -->
+          <rect x="290" y="196" width="24" height="22" rx="3" fill="#E53935" stroke="#FFD54F" stroke-width="2"/>
+          <rect x="430" y="196" width="26" height="22" rx="3" fill="#2E7D32" stroke="#FFD54F" stroke-width="2"/>
+          <rect x="462" y="200" width="20" height="18" rx="3" fill="#FFB300" stroke="#FFFFFF" stroke-width="2"/>
+        </svg>
+      </div>
+
+      <!-- Titoli -->
+      <div class="inline-block bg-[#D32F2F] text-[#FFD54F] font-extrabold text-sm sm:text-base px-4 py-1.5 rounded-full border-2 border-[#FFD54F] mb-3 shadow">
+        🎄 CLASSE TERZA • SCUOLA PRIMARIA • DICEMBRE 2026 🎄
+      </div>
+      <h1 class="font-title text-3xl sm:text-5xl md:text-6xl font-bold text-[#FFD54F] drop-shadow-[0_4px_10px_rgba(0,0,0,0.6)] leading-tight">
+        IL MAGICO AVVENTO DELLA MATEMATICA
+      </h1>
+      <p class="text-xl sm:text-2xl md:text-3xl font-extrabold text-white mt-2">
+        14 missioni matematiche nel villaggio di Babbo Natale
+      </p>
+      <p class="text-base sm:text-xl font-bold text-amber-200 mt-2 italic">
+        Ideato dalla maestra Anna Mastroianni
+      </p>
+
+      <!-- Grande Pulsante di Ingresso che sblocca anche l'audio -->
+      <div class="mt-7 sm:mt-8">
+        <button id="enterVillageBtn" type="button"
+          class="group relative inline-flex items-center justify-center gap-3 px-8 sm:px-12 py-4 sm:py-5 text-xl sm:text-3xl font-title font-bold text-[#0B192C] bg-gradient-to-b from-[#FFE082] via-[#FFD54F] to-[#FFB300] rounded-full border-4 border-white shadow-[0_10px_30px_rgba(255,179,0,0.65)] hover:scale-105 active:scale-95 transition-all cursor-pointer">
+          <span class="text-2xl sm:text-4xl">✨</span>
+          <span>ENTRA NEL MAGICO VILLAGGIO</span>
+          <span class="text-2xl sm:text-4xl">🎅</span>
+        </button>
+      </div>
+
+      <p class="text-xs sm:text-sm text-sky-200 mt-4">
+        🔊 Suggerimento per la LIM: attiva l'audio per ascoltare la voce di Babbo Natale e la musica natalizia!
+      </p>
+    </div>
+  </div>
+
+  <!-- ==================== 2. BARRA SUPERIORE DI CONTROLLO & ACCESSIBILITÀ ==================== -->
+  <header class="sticky top-0 z-30 bg-[#072914]/95 backdrop-blur-md border-b-4 border-[#FFB300] shadow-xl px-3 sm:px-6 py-2.5">
+    <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-2 sm:gap-4">
+      
+      <!-- Titolo e Firma -->
+      <div class="flex items-center gap-3">
+        <div class="w-11 h-11 sm:w-12 sm:h-12 rounded-2xl bg-gradient-to-br from-[#E53935] to-[#B71C1C] border-2 border-[#FFD54F] flex items-center justify-center text-2xl sm:text-3xl shadow-md">
+          🎅
+        </div>
+        <div>
+          <h1 class="font-title text-lg sm:text-2xl font-bold text-[#FFD54F] leading-none">
+            IL MAGICO AVVENTO DELLA MATEMATICA
+          </h1>
+          <p class="text-xs sm:text-sm text-sky-200 font-bold mt-0.5">
+            14 missioni nel villaggio di Babbo Natale • <span class="text-amber-200">Maestra Anna Mastroianni</span>
+          </p>
+        </div>
+      </div>
+
+      <!-- Controlli Rapidi LIM & Accessibilità -->
+      <div class="flex flex-wrap items-center gap-2 sm:gap-3">
+        
+        <!-- Contatore Stelle / Missioni -->
+        <div class="flex items-center gap-2 bg-[#142B4D] border-2 border-[#FFD54F] px-3.5 py-2 rounded-2xl shadow-inner" title="Missioni completate dalla classe">
+          <span class="text-xl sm:text-2xl">⭐</span>
+          <span class="font-title text-base sm:text-xl font-bold text-[#FFD54F]">
+            <span id="starsCount">0</span> / 14
+          </span>
+        </div>
+
+        <!-- Pulsante Musica ON/OFF + Volume -->
+        <div class="flex items-center gap-2 bg-[#142B4D] border-2 border-sky-400/50 px-3 py-1.5 rounded-2xl">
+          <button id="toggleMusicBtn" type="button"
+            class="flex items-center gap-1.5 text-sm sm:text-base font-extrabold text-white hover:text-[#FFD54F] cursor-pointer px-1.5 py-1 rounded-xl"
+            aria-label="Attiva o disattiva musica">
+            <span id="musicIcon" class="text-xl">🎵</span>
+            <span id="musicLabel" class="hidden md:inline">Musica ON</span>
+          </button>
+          <input id="volumeSlider" type="range" min="0" max="100" value="35"
+            aria-label="Volume musica natalizia"
+            class="w-16 sm:w-20 accent-[#FFD54F] cursor-pointer" />
+        </div>
+
+        <!-- Toggle Riduci Animazioni (BES/DSA) -->
+        <button id="reduceMotionBtn" type="button"
+          class="flex items-center gap-1.5 bg-[#142B4D] hover:bg-[#1E3F70] border-2 border-emerald-400/60 text-white font-extrabold text-xs sm:text-sm px-3 py-2 rounded-2xl cursor-pointer transition"
+          title="Ferma neve e animazioni per favorire la concentrazione">
+          <span class="text-lg">❄️</span>
+          <span id="reduceMotionLabel">Riduci animazioni: OFF</span>
+        </button>
+
+        <!-- Schermo Intero LIM -->
+        <button id="fullscreenBtn" type="button"
+          class="flex items-center gap-1.5 bg-[#142B4D] hover:bg-[#1E3F70] border-2 border-sky-300/60 text-white font-extrabold text-xs sm:text-sm px-3 py-2 rounded-2xl cursor-pointer transition"
+          title="Attiva schermo intero per la LIM">
+          <span class="text-lg">🖥️</span>
+          <span class="hidden sm:inline">Schermo Intero</span>
+        </button>
+
+        <!-- Modalità Insegnante -->
+        <button id="teacherModeBtn" type="button"
+          class="flex items-center gap-1.5 bg-gradient-to-r from-[#FFB300] to-[#FFD54F] hover:brightness-105 text-[#0B192C] font-extrabold text-xs sm:text-sm px-3.5 py-2 rounded-2xl border-2 border-white shadow cursor-pointer transition">
+          <span class="text-lg">👩‍🏫</span>
+          <span>Modalità Insegnante</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Filo di Luci Natalizie Intermittenti -->
+    <div class="w-full overflow-hidden pt-2 flex justify-around items-center pointer-events-none" aria-hidden="true">
+      <span class="bulb-anim w-3 h-3 rounded-full bg-red-500 text-red-500 inline-block"></span>
+      <span class="bulb-anim w-3 h-3 rounded-full bg-yellow-300 text-yellow-300 inline-block" style="animation-delay:0.3s"></span>
+      <span class="bulb-anim w-3 h-3 rounded-full bg-emerald-400 text-emerald-400 inline-block" style="animation-delay:0.6s"></span>
+      <span class="bulb-anim w-3 h-3 rounded-full bg-sky-400 text-sky-400 inline-block" style="animation-delay:0.9s"></span>
+      <span class="bulb-anim w-3 h-3 rounded-full bg-red-500 text-red-500 inline-block" style="animation-delay:1.2s"></span>
+      <span class="bulb-anim w-3 h-3 rounded-full bg-yellow-300 text-yellow-300 inline-block" style="animation-delay:0.4s"></span>
+      <span class="bulb-anim w-3 h-3 rounded-full bg-emerald-400 text-emerald-400 inline-block" style="animation-delay:0.7s"></span>
+      <span class="bulb-anim w-3 h-3 rounded-full bg-sky-400 text-sky-400 inline-block" style="animation-delay:1.0s"></span>
+      <span class="bulb-anim w-3 h-3 rounded-full bg-red-500 text-red-500 inline-block" style="animation-delay:0.2s"></span>
+      <span class="bulb-anim w-3 h-3 rounded-full bg-yellow-300 text-yellow-300 inline-block" style="animation-delay:0.8s"></span>
+      <span class="bulb-anim w-3 h-3 rounded-full bg-emerald-400 text-emerald-400 inline-block" style="animation-delay:1.1s"></span>
+      <span class="bulb-anim w-3 h-3 rounded-full bg-sky-400 text-sky-400 inline-block" style="animation-delay:0.5s"></span>
+    </div>
+  </header>
+
+  <!-- ==================== 3. SCENA PRINCIPALE DEL VILLAGGIO NATALIZIO ==================== -->
+  <main class="relative z-10 flex-1 max-w-7xl w-full mx-auto px-3 sm:px-6 py-4 sm:py-6 flex flex-col gap-6">
+
+    <!-- Banner Data Corrente e Stato -->
+    <div class="bg-[#142B4D]/90 border-2 border-[#FFD54F]/70 rounded-3xl px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3 shadow-lg">
+      <div class="flex items-center gap-3">
+        <span class="text-2xl sm:text-3xl">🗓️</span>
+        <div>
+          <p id="currentDateDisplay" class="text-base sm:text-xl font-extrabold text-white">
+            Oggi nel villaggio: 1° Dicembre 2026
+          </p>
+          <p id="dateSubtitleDisplay" class="text-xs sm:text-sm text-amber-200 font-semibold">
+            Clicca sulla casella luminosa di oggi per scoprire la missione di Babbo Natale!
+          </p>
+        </div>
+      </div>
+
+      <!-- Pulsante Diploma (visibile quando sbloccato o completato) -->
+      <div class="flex items-center gap-2">
+        <button id="openDiplomaHeaderBtn" type="button"
+          class="hidden items-center gap-2 bg-gradient-to-r from-[#FFD54F] to-[#FFB300] text-[#0B192C] font-title font-bold text-base sm:text-lg px-5 py-2.5 rounded-2xl border-2 border-white shadow-lg hover:scale-105 transition cursor-pointer">
+          <span>🏆</span>
+          <span>APRI DIPLOMA DELLA CLASSE</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Layout Principale: Griglia delle 22 Caselle + Grande Albero di Natale della Classe -->
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+
+      <!-- COLONNA SINISTRA / CENTRALE: LE 22 CASELLE DEL VILLAGGIO (1 - 22 DICEMBRE) -->
+      <section class="lg:col-span-8 bg-[#0E203B]/85 backdrop-blur-sm border-4 border-[#2E7D32] rounded-3xl p-4 sm:p-6 shadow-2xl relative overflow-hidden">
+        
+        <!-- Decorazione tetto innevato superiore -->
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-4 pb-3 border-b-2 border-white/15">
+          <h2 class="font-title text-2xl sm:text-3xl font-bold text-[#FFD54F] flex items-center gap-2">
+            <span>🏘️</span>
+            <span>Le Caselle del Villaggio (1 – 22 Dicembre)</span>
+          </h2>
+          <div class="flex items-center gap-3 text-xs sm:text-sm font-bold">
+            <span class="inline-flex items-center gap-1 bg-amber-400/20 text-amber-200 px-2.5 py-1 rounded-full border border-amber-300/40">
+              ⭐ Completata
+            </span>
+            <span class="inline-flex items-center gap-1 bg-sky-400/20 text-sky-200 px-2.5 py-1 rounded-full border border-sky-300/40">
+              ❄️ Scuola chiusa
+            </span>
+          </div>
+        </div>
+
+        <!-- Griglia delle 22 Caselle -->
+        <div id="calendarGrid" class="grid grid-cols-2 sm:grid-cols-4 md:grid-cols-5 gap-3 sm:gap-4">
+          <!-- Generato dinamicamente via JavaScript -->
+        </div>
+
+        <!-- Paesaggio Illustrato in Basso alla Griglia (Casette con camino fumante, pupazzo di neve, slitta e renne) -->
+        <div class="mt-6 rounded-2xl overflow-hidden border-2 border-white/20 bg-gradient-to-b from-[#102647] to-[#1B3B6B]">
+          <svg viewBox="0 0 800 155" class="w-full h-auto block" aria-label="Paesaggio del villaggio con pupazzo di neve, slitta e casetta con camino">
+            <!-- Neve a terra -->
+            <path d="M0 115 Q200 95 400 115 Q600 132 800 108 L800 155 L0 155 Z" fill="#F8FAFC"/>
+            <path d="M0 130 Q260 115 520 132 Q680 140 800 125 L800 155 L0 155 Z" fill="#E2E8F0"/>
+
+            <!-- Casetta con camino fumante a sinistra -->
+            <g transform="translate(55, 32)">
+              <!-- Camino -->
+              <rect x="64" y="8" width="14" height="26" fill="#7F1D1D"/>
+              <!-- Sbuffi di fumo animati -->
+              <circle cx="71" cy="2" r="5" fill="#E2E8F0" class="smoke-puff"/>
+              <circle cx="75" cy="-6" r="6" fill="#CBD5E1" class="smoke-puff" style="animation-delay:1.2s"/>
+              <!-- Pareti e tetto -->
+              <rect x="12" y="34" width="76" height="52" rx="6" fill="#92400E"/>
+              <polygon points="4,36 50,4 96,36" fill="#D32F2F"/>
+              <path d="M4,36 Q50,10 96,36" stroke="#FFFFFF" stroke-width="7" fill="none" stroke-linecap="round"/>
+              <rect x="42" y="54" width="16" height="32" rx="3" fill="#451A03"/>
+              <rect x="20" y="46" width="15" height="15" rx="3" fill="#FFD54F"/>
+              <rect x="65" y="46" width="15" height="15" rx="3" fill="#FFD54F"/>
+            </g>
+
+            <!-- Pupazzo di Neve sorridente -->
+            <g transform="translate(215, 48)">
+              <circle cx="30" cy="64" r="20" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="2"/>
+              <circle cx="30" cy="36" r="14" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="2"/>
+              <!-- Cappello -->
+              <rect x="16" y="20" width="28" height="4" rx="2" fill="#1E293B"/>
+              <rect x="20" y="7" width="20" height="14" rx="2" fill="#1E293B"/>
+              <rect x="20" y="17" width="20" height="3" fill="#E53935"/>
+              <!-- Occhi, naso carota, bottoni -->
+              <circle cx="25" cy="33" r="2" fill="#1E293B"/>
+              <circle cx="35" cy="33" r="2" fill="#1E293B"/>
+              <polygon points="30,36 42,39 30,41" fill="#F97316"/>
+              <circle cx="30" cy="57" r="2.2" fill="#1E293B"/>
+              <circle cx="30" cy="66" r="2.2" fill="#1E293B"/>
+              <!-- Sciarpa rossa -->
+              <rect x="19" y="47" width="22" height="6" rx="3" fill="#D32F2F"/>
+              <rect x="33" y="51" width="6" height="14" rx="2" fill="#D32F2F"/>
+            </g>
+
+            <!-- Slitta di Babbo Natale carica di regali + Renna -->
+            <g transform="translate(340, 52)">
+              <!-- Pattini dorati -->
+              <path d="M10 68 L110 68 Q125 68 128 54" stroke="#FFB300" stroke-width="4.5" fill="none" stroke-linecap="round"/>
+              <line x1="30" y1="56" x2="30" y2="68" stroke="#FFB300" stroke-width="4"/>
+              <line x1="90" y1="56" x2="90" y2="68" stroke="#FFB300" stroke-width="4"/>
+              <!-- Corpo slitta -->
+              <path d="M15 30 L32 58 L102 58 L115 36 Q95 44 75 40 L25 22 Z" fill="#D32F2F" stroke="#FFD54F" stroke-width="2.5"/>
+              <!-- Regali nella slitta -->
+              <rect x="36" y="18" width="22" height="20" rx="3" fill="#2E7D32" stroke="#FFD54F" stroke-width="2"/>
+              <rect x="62" y="14" width="24" height="24" rx="3" fill="#FFB300" stroke="#FFFFFF" stroke-width="2"/>
+              <rect x="88" y="22" width="18" height="16" rx="3" fill="#0288D1" stroke="#FFD54F" stroke-width="2"/>
+              <!-- Redini -->
+              <path d="M115 40 Q145 48 175 36" stroke="#FFD54F" stroke-width="2" fill="none"/>
+              <!-- Renna -->
+              <g transform="translate(165, 8)">
+                <ellipse cx="32" cy="40" rx="18" ry="12" fill="#8D6E63"/>
+                <rect x="20" y="48" width="5" height="16" rx="2" fill="#6D4C41"/>
+                <rect x="40" y="48" width="5" height="16" rx="2" fill="#6D4C41"/>
+                <circle cx="48" cy="22" r="12" fill="#A1887F"/>
+                <path d="M44 11 L39 0 M52 11 L57 0" stroke="#5D4037" stroke-width="2.5" stroke-linecap="round"/>
+                <circle cx="51" cy="20" r="2" fill="#1E293B"/>
+                <circle cx="59" cy="24" r="4.5" fill="#E53935"/>
+              </g>
+            </g>
+
+            <!-- Elfo sorridente a destra -->
+            <g transform="translate(655, 45)">
+              <polygon points="25,40 10,76 40,76" fill="#2E7D32"/>
+              <circle cx="25" cy="28" r="13" fill="#FFCCBC"/>
+              <polygon points="12,22 25,2 38,22" fill="#D32F2F"/>
+              <circle cx="25" cy="2" r="4" fill="#FFD54F"/>
+              <circle cx="21" cy="26" r="2" fill="#1E293B"/>
+              <circle cx="29" cy="26" r="2" fill="#1E293B"/>
+              <path d="M21 32 Q25 36 29 32" stroke="#1E293B" stroke-width="2" fill="none" stroke-linecap="round"/>
+            </g>
+          </svg>
+        </div>
+      </section>
+
+      <!-- COLONNA DESTRA: ALBERO DI NATALE DELLA CLASSE (GAMIFICATION COLLETTIVA) -->
+      <aside class="lg:col-span-4 bg-gradient-to-b from-[#13294B] to-[#0B192C] border-4 border-[#FFD54F] rounded-3xl p-4 sm:p-6 shadow-2xl flex flex-col items-center text-center">
+        <div class="inline-flex items-center gap-2 bg-[#D32F2F] text-[#FFD54F] font-extrabold text-xs sm:text-sm px-4 py-1 rounded-full border-2 border-[#FFD54F] mb-2">
+          <span>🎄</span>
+          <span>L'ALBERO DELLA CLASSE</span>
+          <span>🎄</span>
+        </div>
+        <h2 class="font-title text-2xl sm:text-3xl font-bold text-white">
+          Illuminiamo il Natale!
+        </h2>
+        <p class="text-sm text-sky-200 mt-1">
+          Ogni missione completata accende una luce e aggiunge una pallina dorata!
+        </p>
+
+        <!-- Grande Albero di Natale Interattivo SVG -->
+        <div class="w-full max-w-[320px] my-3 relative">
+          <svg id="classChristmasTree" viewBox="0 0 320 370" class="w-full h-auto drop-shadow-[0_12px_24px_rgba(0,0,0,0.6)]" aria-label="Albero di Natale della classe">
+            <defs>
+              <radialGradient id="starTopGlow" cx="50%" cy="50%" r="50%">
+                <stop offset="0%" stop-color="#FFF59D" stop-opacity="1"/>
+                <stop offset="60%" stop-color="#FFD54F" stop-opacity="0.6"/>
+                <stop offset="100%" stop-color="#FFB300" stop-opacity="0"/>
+              </radialGradient>
+              <linearGradient id="pineLayer1" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#43A047"/>
+                <stop offset="100%" stop-color="#1B5E20"/>
+              </linearGradient>
+              <linearGradient id="pineLayer2" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#388E3C"/>
+                <stop offset="100%" stop-color="#144918"/>
+              </linearGradient>
+            </defs>
+
+            <!-- Alone luminoso dietro il puntale (si accende al 100% a 14/14) -->
+            <circle id="treeTopAura" cx="160" cy="36" r="36" fill="url(#starTopGlow)" opacity="0.25"/>
+
+            <!-- Base innevata e tronco -->
+            <ellipse cx="160" cy="348" rx="115" ry="16" fill="#E2E8F0"/>
+            <rect x="140" y="302" width="40" height="44" rx="6" fill="#5D4037"/>
+
+            <!-- Chioma dell'abete a 4 balze -->
+            <polygon points="160,155 42,308 278,308" fill="url(#pineLayer2)" stroke="#0F3812" stroke-width="3"/>
+            <polygon points="160,112 62,245 258,245" fill="url(#pineLayer1)" stroke="#0F3812" stroke-width="3"/>
+            <polygon points="160,72 86,182 234,182" fill="url(#pineLayer2)" stroke="#0F3812" stroke-width="3"/>
+            <polygon points="160,38 112,122 208,122" fill="url(#pineLayer1)" stroke="#0F3812" stroke-width="3"/>
+
+            <!-- Festoni dorati -->
+            <path d="M118 115 Q160 136 202 115" stroke="#FFD54F" stroke-width="3" fill="none" stroke-dasharray="6 4" opacity="0.7"/>
+            <path d="M94 174 Q160 202 226 174" stroke="#FFD54F" stroke-width="3" fill="none" stroke-dasharray="6 4" opacity="0.7"/>
+            <path d="M70 236 Q160 270 250 236" stroke="#FFD54F" stroke-width="3.5" fill="none" stroke-dasharray="6 4" opacity="0.7"/>
+
+            <!-- Puntale a Stella -->
+            <polygon id="treeTopStar" points="160,8 168,26 188,28 173,41 177,60 160,50 143,60 147,41 132,28 152,26"
+              fill="#94A3B8" stroke="#FFFFFF" stroke-width="2"/>
+
+            <!-- Pacchetti regalo sotto l'albero -->
+            <rect x="76" y="318" width="34" height="28" rx="4" fill="#D32F2F" stroke="#FFD54F" stroke-width="2.5"/>
+            <line x1="93" y1="318" x2="93" y2="346" stroke="#FFD54F" stroke-width="3"/>
+            <rect x="208" y="316" width="38" height="30" rx="4" fill="#FFB300" stroke="#FFFFFF" stroke-width="2.5"/>
+            <line x1="227" y1="316" x2="227" y2="346" stroke="#D32F2F" stroke-width="3"/>
+
+            <!-- Contenitore delle 14 Palline/Luci delle Missioni -->
+            <g id="treeOrnamentsGroup"></g>
+          </svg>
+        </div>
+
+        <!-- Messaggio Motivazionale di Babbo Natale -->
+        <div class="w-full bg-[#1B3864] border-2 border-[#FFD54F]/80 rounded-2xl p-3.5 text-center shadow-inner">
+          <p class="text-xs font-extrabold uppercase tracking-wider text-[#FFD54F] mb-1">
+            🎅 Il pensiero di Babbo Natale:
+          </p>
+          <p id="motivationalQuote" class="text-base sm:text-lg font-extrabold text-white leading-snug">
+            «Pronti a partire? Ogni missione accenderà una nuova stella sul nostro albero!»
+          </p>
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  <!-- ==================== 4. SCHERMATA DELLA MISSIONE (MODALE DEDICATA A TUTTO SCHERMO) ==================== -->
+  <div id="missionModal" class="hidden fixed inset-0 z-40 bg-[#062411]/95 backdrop-blur-md overflow-y-auto p-3 sm:p-6">
+    <div class="max-w-5xl mx-auto my-2 sm:my-4 bg-[#102542] border-4 border-[#FFD54F] rounded-3xl shadow-[0_25px_70px_rgba(0,0,0,0.85)] overflow-hidden pop-in">
+      
+      <!-- Intestazione Missione -->
+      <div class="bg-gradient-to-r from-[#B71C1C] via-[#D32F2F] to-[#B71C1C] px-5 sm:px-8 py-4 border-b-4 border-[#FFD54F] flex flex-wrap items-center justify-between gap-3">
+        <div class="flex items-center gap-3">
+          <span id="missionDateBadge" class="bg-[#FFD54F] text-[#0B192C] font-title font-bold text-lg sm:text-2xl px-4 py-1.5 rounded-2xl shadow">
+            1 DICEMBRE
+          </span>
+          <h2 id="missionTitle" class="font-title text-2xl sm:text-3xl md:text-4xl font-bold text-white drop-shadow">
+            La numerazione magica
+          </h2>
+        </div>
+        <div id="missionCompletedStatusBadge" class="hidden items-center gap-1.5 bg-emerald-600 text-white font-extrabold text-sm sm:text-base px-4 py-1.5 rounded-full border-2 border-white shadow">
+          <span>⭐</span>
+          <span>MISSIONE COMPLETATA!</span>
+        </div>
+      </div>
+
+      <!-- Corpo della Missione: Babbo Natale + Fumetto + Consegna sul Quaderno -->
+      <div class="p-4 sm:p-7 flex flex-col gap-6">
+        
+        <!-- Sezione Babbo Natale & Fumetto -->
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-4 items-center bg-[#16325B] border-2 border-sky-300/30 rounded-3xl p-4 sm:p-5">
+          <!-- Babbo Natale Animato SVG -->
+          <div class="md:col-span-4 flex justify-center">
+            <svg viewBox="0 0 200 210" class="w-40 sm:w-48 h-auto drop-shadow-xl" aria-label="Babbo Natale che parla ai bambini">
+              <!-- Corpo -->
+              <ellipse cx="100" cy="162" rx="62" ry="44" fill="#D32F2F"/>
+              <rect x="40" y="154" width="120" height="16" rx="6" fill="#1E293B"/>
+              <rect x="86" y="149" width="28" height="26" rx="5" fill="none" stroke="#FFD54F" stroke-width="5"/>
+              <!-- Braccio sinistro che saluta -->
+              <g class="santa-arm-wave">
+                <path d="M48 135 Q18 112 24 85" stroke="#D32F2F" stroke-width="22" stroke-linecap="round" fill="none"/>
+                <circle cx="24" cy="82" r="12" fill="#FFFFFF"/>
+              </g>
+              <!-- Braccio destro -->
+              <path d="M152 135 Q176 150 172 172" stroke="#D32F2F" stroke-width="22" stroke-linecap="round" fill="none"/>
+              <circle cx="172" cy="174" r="12" fill="#FFFFFF"/>
+              <!-- Testa -->
+              <circle cx="100" cy="86" r="38" fill="#FFCCBC"/>
+              <!-- Guance rosee -->
+              <circle cx="77" cy="90" r="7" fill="#FF8A80" opacity="0.65"/>
+              <circle cx="123" cy="90" r="7" fill="#FF8A80" opacity="0.65"/>
+              <!-- Barba soffice -->
+              <path d="M60 88 Q56 144 100 150 Q144 144 140 88 Q120 100 100 98 Q80 100 60 88 Z" fill="#FFFFFF"/>
+              <!-- Baffi -->
+              <path d="M74 96 Q88 90 100 97 Q112 90 126 96 Q114 106 100 101 Q86 106 74 96 Z" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1"/>
+              <!-- Bocca animata quando parla -->
+              <ellipse id="santaMouth" cx="100" cy="108" rx="8" ry="4" fill="#B71C1C"/>
+              <!-- Occhi allegri -->
+              <circle cx="85" cy="77" r="4.5" fill="#1E293B"/>
+              <circle cx="86.5" cy="75.5" r="1.5" fill="#FFFFFF"/>
+              <circle cx="115" cy="77" r="4.5" fill="#1E293B"/>
+              <circle cx="116.5" cy="75.5" r="1.5" fill="#FFFFFF"/>
+              <!-- Sopracciglia -->
+              <path d="M76 68 Q85 63 93 68" stroke="#FFFFFF" stroke-width="4" fill="none" stroke-linecap="round"/>
+              <path d="M107 68 Q115 63 124 68" stroke="#FFFFFF" stroke-width="4" fill="none" stroke-linecap="round"/>
+              <!-- Naso -->
+              <circle cx="100" cy="88" r="7.5" fill="#EF5350"/>
+              <!-- Cappello di Babbo Natale -->
+              <path d="M62 66 Q100 12 146 62 Z" fill="#D32F2F"/>
+              <rect x="57" y="59" width="86" height="16" rx="8" fill="#FFFFFF"/>
+              <circle cx="149" cy="62" r="12" fill="#FFFFFF"/>
+            </svg>
+          </div>
+
+          <!-- Fumetto di Babbo Natale -->
+          <div class="md:col-span-8 relative bg-white text-[#0B192C] rounded-3xl p-5 sm:p-6 border-4 border-[#FFD54F] shadow-xl">
+            <div class="text-xs sm:text-sm font-extrabold uppercase tracking-wider text-[#D32F2F] mb-1 flex items-center gap-2">
+              <span>🎅 Babbo Natale dice:</span>
+              <span id="speakingIndicator" class="hidden text-emerald-700 animate-pulse">🔊 Sto leggendo...</span>
+            </div>
+            <p id="santaGreetingText" class="text-lg sm:text-2xl font-extrabold leading-relaxed text-[#142B4D]">
+              «Oh, oh, oh! Buongiorno, piccoli matematici!»
+            </p>
+          </div>
+        </div>
+
+        <!-- Pannello della Consegna sul Quaderno (Ad altissimo contrasto e leggibilità) -->
+        <div class="bg-[#FFFDF7] text-[#0F172A] rounded-3xl p-5 sm:p-8 border-4 border-[#FFB300] shadow-xl">
+          <div class="flex flex-wrap items-center justify-between gap-2 pb-3 mb-4 border-b-2 border-amber-200">
+            <h3 class="font-title text-xl sm:text-3xl font-bold text-[#B71C1C] flex items-center gap-2">
+              <span>📓</span>
+              <span>MISSIONE MATEMATICA SUL QUADERNO</span>
+            </h3>
+            <span class="bg-amber-100 text-amber-900 font-extrabold text-xs sm:text-sm px-3 py-1 rounded-full border border-amber-300">
+              ⏱️ Tempo indicativo: <span id="missionDuration">10-15 minuti</span>
+            </span>
+          </div>
+
+          <!-- Passaggi della Consegna -->
+          <div id="missionTaskContent" class="space-y-4 text-lg sm:text-2xl font-bold leading-relaxed text-[#1E293B]">
+            <!-- Inserito dinamicamente -->
+          </div>
+
+          <!-- Riquadro Grafico Opzionale (es. inizio numerazione 1° dicembre) -->
+          <div id="missionVisualBox" class="hidden mt-5 bg-amber-50 border-3 border-dashed border-[#D32F2F] rounded-2xl p-4 sm:p-5">
+            <p class="text-sm sm:text-base font-extrabold text-[#B71C1C] uppercase mb-2">
+              ✨ Osserva come iniziare sul quaderno:
+            </p>
+            <div id="missionVisualContent" class="font-title text-xl sm:text-3xl font-bold text-[#0B192C] tracking-wide space-y-2">
+            </div>
+          </div>
+        </div>
+
+        <!-- Messaggio di Complimenti Post-Completamento -->
+        <div id="missionSuccessBanner" class="hidden bg-gradient-to-r from-[#1B5E20] via-[#2E7D32] to-[#1B5E20] border-4 border-[#FFD54F] rounded-3xl p-5 text-center shadow-xl">
+          <p class="font-title text-2xl sm:text-3xl font-bold text-[#FFD54F]">
+            🌟 BRAVISSIMI! STELLA DORATA CONQUISTATA! 🌟
+          </p>
+          <p id="missionSuccessQuote" class="text-lg sm:text-2xl font-extrabold text-white mt-1">
+            «Insieme siete una squadra straordinaria!»
+          </p>
+          <div id="finalDiplomaPrompt" class="hidden mt-4">
+            <button id="openDiplomaFromMissionBtn" type="button"
+              class="inline-flex items-center gap-2 bg-[#FFD54F] hover:bg-amber-300 text-[#0B192C] font-title font-bold text-xl sm:text-2xl px-7 py-3.5 rounded-full border-4 border-white shadow-xl cursor-pointer transition hover:scale-105">
+              <span>🏆</span>
+              <span>RITIRA IL DIPLOMA DEI PICCOLI MATEMATICI!</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- I 4 PULSANTI OBBLIGATORI DELLA MISSIONE -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4 pt-1">
+          <button id="btnListenSanta" type="button"
+            class="flex items-center justify-center gap-2 bg-[#0288D1] hover:bg-[#039BE5] active:scale-95 text-white font-title font-bold text-lg sm:text-xl py-4 px-4 rounded-2xl border-b-4 border-[#01579B] shadow-lg cursor-pointer transition">
+            <span class="text-2xl">🔊</span>
+            <span>ASCOLTA BABBO NATALE</span>
+          </button>
+
+          <button id="btnRepeatTask" type="button"
+            class="flex items-center justify-center gap-2 bg-[#7B1FA2] hover:bg-[#8E24AA] active:scale-95 text-white font-title font-bold text-lg sm:text-xl py-4 px-4 rounded-2xl border-b-4 border-[#4A148C] shadow-lg cursor-pointer transition">
+            <span class="text-2xl">🔁</span>
+            <span>RIPETI LA CONSEGNA</span>
+          </button>
+
+          <button id="btnCompleteMission" type="button"
+            class="flex items-center justify-center gap-2 bg-gradient-to-b from-[#43A047] to-[#1B5E20] hover:brightness-110 active:scale-95 text-white font-title font-bold text-lg sm:text-xl py-4 px-4 rounded-2xl border-b-4 border-[#0D3B11] ring-2 ring-[#FFD54F] shadow-lg cursor-pointer transition">
+            <span class="text-2xl">⭐</span>
+            <span>MISSIONE COMPLETATA</span>
+          </button>
+
+          <button id="btnBackVillage" type="button"
+            class="flex items-center justify-center gap-2 bg-[#D32F2F] hover:bg-[#E53935] active:scale-95 text-white font-title font-bold text-lg sm:text-xl py-4 px-4 rounded-2xl border-b-4 border-[#8E0000] shadow-lg cursor-pointer transition">
+            <span class="text-2xl">🏘️</span>
+            <span>TORNA AL VILLAGGIO</span>
+          </button>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== 5. DIPLOMA COLLETTIVO STAMPABILE ==================== -->
+  <div id="diplomaModal" class="hidden fixed inset-0 z-50 bg-[#062411]/95 backdrop-blur-md overflow-y-auto p-3 sm:p-6">
+    <div class="max-w-4xl mx-auto my-4 flex flex-col gap-4">
+      
+      <!-- Barra azioni diploma (non stampata) -->
+      <div class="no-print flex flex-wrap items-center justify-between gap-3 bg-[#142B4D] border-2 border-[#FFD54F] rounded-2xl px-5 py-3">
+        <span class="font-title text-lg sm:text-xl text-[#FFD54F] font-bold">
+          🎓 Diploma Collettivo della Classe
+        </span>
+        <div class="flex items-center gap-3">
+          <button id="printDiplomaBtn" type="button"
+            class="flex items-center gap-2 bg-gradient-to-r from-[#FFD54F] to-[#FFB300] text-[#0B192C] font-title font-bold text-base sm:text-lg px-5 py-2.5 rounded-xl border-2 border-white shadow cursor-pointer hover:scale-105 transition">
+            <span>🖨️</span>
+            <span>STAMPA DIPLOMA</span>
+          </button>
+          <button id="closeDiplomaBtn" type="button"
+            class="bg-[#D32F2F] text-white font-bold px-4 py-2.5 rounded-xl border border-white/40 cursor-pointer hover:bg-red-700">
+            Chiudi ✕
+          </button>
+        </div>
+      </div>
+
+      <!-- Area Stampabile del Diploma -->
+      <div id="diplomaPrintArea" class="bg-[#FFFDF7] text-[#1E293B] rounded-3xl p-6 sm:p-12 border-[10px] border-double border-[#D49B00] shadow-2xl text-center relative overflow-hidden">
+        <!-- Angoli decorativi -->
+        <div class="text-3xl sm:text-4xl flex justify-between items-center mb-2">
+          <span>🎄⭐</span>
+          <span>🎅</span>
+          <span>⭐🎄</span>
+        </div>
+
+        <p class="uppercase tracking-widest text-xs sm:text-sm font-extrabold text-[#B71C1C]">
+          Il Magico Avvento della Matematica • Dicembre 2026
+        </p>
+
+        <h2 class="font-title text-3xl sm:text-5xl font-bold text-[#B71C1C] mt-2 mb-4 leading-tight">
+          DIPLOMA DEI PICCOLI MATEMATICI DEL NATALE
+        </h2>
+
+        <p class="text-base sm:text-xl font-bold text-slate-600">
+          Conferito con grande orgoglio alla
+        </p>
+
+        <!-- Nome Classe Editabile -->
+        <div class="my-3">
+          <input id="diplomaClassName" type="text" value="Classe 3ª"
+            aria-label="Nome della classe"
+            class="font-title text-2xl sm:text-4xl font-bold text-center text-[#1B5E20] bg-amber-50/80 border-b-4 border-dashed border-[#D49B00] px-4 py-1 rounded-xl focus:outline-none focus:bg-amber-100 w-full max-w-md" />
+        </div>
+
+        <p class="text-lg sm:text-2xl font-extrabold text-[#0B192C] max-w-2xl mx-auto leading-relaxed mt-4">
+          «Per aver affrontato con impegno, curiosità, collaborazione ed entusiasmo tutte le missioni matematiche del calendario dell'Avvento.
+          <br class="my-2"/>
+          <span class="text-[#B71C1C]">Con affetto, Babbo Natale e la maestra Anna Mastroianni.»</span>
+        </p>
+
+        <!-- Sigillo Dorato e Firme -->
+        <div class="mt-8 pt-6 border-t-2 border-amber-200 grid grid-cols-1 sm:grid-cols-3 gap-6 items-center">
+          <div class="text-center">
+            <p class="font-title text-xl font-bold text-[#B71C1C]">Babbo Natale</p>
+            <p class="text-xs text-slate-500 font-bold">Il Villaggio del Polo Nord</p>
+          </div>
+          <div class="flex justify-center">
+            <div class="w-24 h-24 rounded-full bg-gradient-to-br from-[#FFE082] via-[#FFD54F] to-[#FFB300] border-4 border-[#B71C1C] flex flex-col items-center justify-center shadow-lg">
+              <span class="text-3xl">⭐</span>
+              <span class="font-title text-xs font-bold text-[#0B192C]">14 / 14</span>
+              <span class="text-[10px] font-extrabold text-[#B71C1C]">MISSIONI</span>
+            </div>
+          </div>
+          <div class="text-center">
+            <p class="font-title text-xl font-bold text-[#1B5E20]">Maestra Anna Mastroianni</p>
+            <p class="text-xs text-slate-500 font-bold">Scuola Primaria</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== 6. MODALITÀ INSEGNANTE ==================== -->
+  <div id="teacherModal" class="hidden fixed inset-0 z-50 bg-[#062411]/95 backdrop-blur-md overflow-y-auto p-3 sm:p-6">
+    <div class="max-w-5xl mx-auto my-2 bg-[#102542] border-4 border-[#FFD54F] rounded-3xl p-5 sm:p-8 shadow-2xl">
+      <div class="flex flex-wrap items-center justify-between gap-3 pb-4 border-b-2 border-white/20">
+        <div>
+          <h2 class="font-title text-2xl sm:text-3xl font-bold text-[#FFD54F] flex items-center gap-2">
+            <span>👩‍🏫</span>
+            <span>Modalità Insegnante – Controllo e Personalizzazione</span>
+          </h2>
+          <p class="text-sm text-sky-200">
+            Visualizza in anteprima le 14 missioni, simula una data di dicembre 2026 o personalizza le consegne.
+          </p>
+        </div>
+        <button id="closeTeacherModalBtn" type="button"
+          class="bg-[#D32F2F] hover:bg-red-700 text-white font-bold px-5 py-2.5 rounded-2xl border-2 border-white cursor-pointer">
+          Chiudi ✕
+        </button>
+      </div>
+
+      <!-- Controlli Data Simulata & Reset -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4 my-5 bg-[#16325B] p-4 rounded-2xl border-2 border-sky-400/30">
+        <div>
+          <label for="simulatedDateSelect" class="block text-sm font-extrabold text-[#FFD54F] mb-1.5">
+            📅 Data attiva nel calendario (Dicembre 2026):
+          </label>
+          <select id="simulatedDateSelect"
+            class="w-full bg-[#0B192C] text-white font-bold text-base px-4 py-2.5 rounded-xl border-2 border-[#FFD54F] focus:outline-none">
+            <option value="auto">Data reale italiana (automatica)</option>
+          </select>
+          <p class="text-xs text-sky-200 mt-1">
+            Permette di sbloccare subito i giorni futuri per provarli sulla LIM.
+          </p>
+        </div>
+
+        <div class="flex flex-col justify-between">
+          <div>
+            <p class="text-sm font-extrabold text-[#FFD54F] mb-1.5">
+              🔄 Gestione progressi della classe:
+            </p>
+            <div class="flex flex-wrap gap-2">
+              <button id="resetProgressBtn" type="button"
+                class="bg-red-700 hover:bg-red-600 text-white font-bold text-sm px-4 py-2.5 rounded-xl border border-white/30 cursor-pointer">
+                Azzera tutti i progressi (0/14)
+              </button>
+              <button id="restoreDefaultMissionsBtn" type="button"
+                class="bg-slate-700 hover:bg-slate-600 text-white font-bold text-sm px-4 py-2.5 rounded-xl border border-white/30 cursor-pointer">
+                Ripristina testi originali
+              </button>
+            </div>
+          </div>
+          <p id="teacherFeedbackMsg" class="text-xs font-bold text-emerald-300 mt-2 h-4"></p>
+        </div>
+      </div>
+
+      <!-- Elenco delle 14 Missioni Modificabili -->
+      <div class="space-y-4">
+        <h3 class="font-title text-xl font-bold text-white">
+          📚 Tutte le 14 Missioni Matematiche (clicca per aprire in anteprima o modificare):
+        </h3>
+        <div id="teacherMissionsList" class="space-y-4 max-h-[55vh] overflow-y-auto pr-2">
+          <!-- Generato dinamicamente -->
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast / Messaggio Gentile di Babbo Natale (es. casella futura) -->
+  <div id="santaToast" class="hidden fixed bottom-6 left-1/2 -translate-x-1/2 z-50 max-w-lg w-[92%] bg-[#B71C1C] text-white border-4 border-[#FFD54F] rounded-3xl px-6 py-4 shadow-2xl text-center pop-in">
+    <p id="santaToastText" class="text-lg sm:text-xl font-extrabold"></p>
+  </div>
+
+  <!-- ==================== JAVASCRIPT COMPLETO ==================== -->
+  <script>
+    /**
+     * 1. DATI ORIGINALI DELLE 14 MISSIONI MATEMATICHE (CLASSE TERZA PRIMARIA)
+     */
+    const SCHOOL_DAYS = [1, 2, 3, 4, 9, 10, 11, 14, 15, 16, 17, 18, 21, 22];
+    const CLOSED_DAYS = [5, 6, 7, 8, 12, 13, 19, 20];
+    const MOLTIPLICAZIONI_9_DIC = [[236, 2], [301, 4], [412, 5], [118, 6], [235, 7], [426, 8], [510, 9]];
+
+    const MOTIVATIONAL_QUOTES = [
+      "«Insieme siete una squadra straordinaria!»",
+      "«Anche gli errori aiutano a diventare grandi matematici!»",
+      "«Grazie al vostro impegno, il Natale è ancora più magico!»",
+      "«Ogni piccolo passo è una grande conquista!»",
+      "«Gli elfi fanno il tifo per la vostra splendida classe!»",
+      "«La vostra curiosità illumina tutto il villaggio del Polo Nord!»",
+      "«Che meraviglia vedervi ragionare e collaborare insieme!»",
+      "«Con i numeri siete davvero formidabili, piccoli matematici!»",
+      "«Le renne saltano di gioia per i vostri progressi!»",
+      "«La matematica diventa una festa quando la si fa col sorriso!»",
+      "«Siete precisi, attenti e pieni di entusiasmo: avanti così!»",
+      "«Ogni numero al posto giusto avvicina la notte di Natale!»",
+      "«Il vostro quaderno brilla come una stella cometa!»",
+      "«Avete completato tutte le missioni: siete i campioni del Natale!»"
+    ];
+
+    const DEFAULT_MISSIONS = {
+      1: {
+        day: 1,
+        title: "La numerazione magica",
+        duration: "15-20 minuti",
+        icon: "🏠",
+        greeting: "«Oh, oh, oh! Buongiorno, piccoli matematici! Gli elfi hanno combinato un bel pasticcio con i numeri dei pacchetti regalo. Ho bisogno del vostro aiuto per rimetterli tutti in ordine! Prendete il quaderno di matematica e svolgete la vostra prima missione!»",
+        tasks: [
+          "1. Scrivi la numerazione progressiva da 8940 a 9000, procedendo di uno in uno.",
+          "2. Scrivi la numerazione regressiva da 9000 a 8940, procedendo di uno in uno."
+        ],
+        visualLines: [
+          "8940 – 8941 – 8942 – …",
+          "9000 – 8999 – 8998 – …"
+        ]
+      },
+      2: {
+        day: 2,
+        title: "I pacchi regalo degli elfi",
+        duration: "10-15 minuti",
+        icon: "🎁",
+        greeting: "«Oh, oh, oh! Bentornati nel villaggio, piccoli matematici! Oggi gli elfi etichettano i pacchi regalo usando le unità di migliaia, le centinaia, le decine e le unità. Aiutateli a decifrare e scomporre i codici segreti dei pacchi!»",
+        tasks: [
+          "1. Copia e scomponi sul quaderno i seguenti numeri indicando unità di migliaia (uk), centinaia (h), decine (da) e unità (u), come nell'esempio (3482 = 3 uk, 4 h, 8 da, 2 u):\n4529 – 7063 – 8910 – 5304 – 9671 – 2008",
+          "2. Componi sul quaderno i numeri partendo dalle cifre disordinate:\n• 6 uk, 3 h, 5 da, 9 u = ______\n• 8 uk, 0 h, 4 da, 7 u = ______\n• 2 h, 5 uk, 9 u, 1 da = ______\n• 4 da, 9 uk, 3 u, 6 h = ______\n• 7 uk, 8 h, 2 u = ______"
+        ],
+        visualLines: []
+      },
+      3: {
+        day: 3,
+        title: "La fabbrica delle tabelline",
+        duration: "10-15 minuti",
+        icon: "🧸",
+        greeting: "«Oh, oh, oh! Nella nostra fabbrica dei giocattoli le macchine producono trenini, bambole e costruzioni a ritmo di tabelline! Calcolate quanti giocattoli sono pronti per essere impacchettati!»",
+        tasks: [
+          "1. Copia sul quaderno e calcola le seguenti tabelline:\n6 × 7 = ____  |  8 × 4 = ____  |  9 × 6 = ____  |  7 × 8 = ____\n4 × 9 = ____  |  7 × 7 = ____  |  8 × 9 = ____  |  6 × 6 = ____\n9 × 9 = ____  |  7 × 5 = ____  |  8 × 6 = ____  |  9 × 3 = ____",
+          "2. Scopri il numero nascosto dal folletto e scrivi l'operazione completa sul quaderno:\n7 × ___ = 42  |  8 × ___ = 64  |  9 × ___ = 54  |  6 × ___ = 48"
+        ],
+        visualLines: []
+      },
+      4: {
+        day: 4,
+        title: "La slitta delle addizioni",
+        duration: "10-15 minuti",
+        icon: "🛷",
+        greeting: "«Oh, oh, oh! Stiamo caricando i sacchi sulla mia slitta! Ogni sacco contiene tanti giocattoli e dobbiamo sommarli con precisione per preparare il viaggio della notte di Natale!»",
+        tasks: [
+          "1. Copia sul quaderno, metti in colonna con ordine (incolonnando bene uk, h, da, u) e calcola le seguenti addizioni con il cambio:\n• 2468 + 1357 =\n• 4785 + 2649 =\n• 5396 + 3825 =\n• 1874 + 4568 =\n• 6459 + 2783 =\n• 3947 + 4286 ="
+        ],
+        visualLines: []
+      },
+      9: {
+        day: 9,
+        title: "Il problema delle palline 🔴🟢",
+        duration: "20-30 minuti",
+        icon: "🔴",
+        greeting: "«Oh, oh, oh! Buongiorno, bambini! Sono Babbo Natale e oggi, mercoledì 9 dicembre, sono venuto a trovarvi in classe. Sono tanto felice di rivedervi! Come sono stati questi giorni trascorsi a casa? Avete preparato l'albero di Natale? Chi vi ha aiutato? Di che colore sono le vostre palline? E oggi… come vi sentite? Raccontatelo alla maestra!»",
+        tasks: [
+          "1. Pronti? Si comincia! ✏️\nPrendete il quaderno di matematica e scrivete la data, in bella grafia:\nMercoledì 9 dicembre 2026",
+          "2. Il problema delle palline 🔴🟢:\nLa maestra Emiliana ha preparato un albero di Natale con 1256 palline colorate;\nla maestra Laura ne ha preparato uno con 2435 palline.\nQuante palline in più ha usato la maestra Laura?\n💡 Scrivete i dati, la domanda e risolvete con la sottrazione in colonna!",
+          "3. Numeriamo! 🔢:\nSul quaderno numerate per 1, da 9030 a 9100.\nEsempio: 9030, 9031, 9032… Attenzione al cambio della decina!",
+          "4. Le moltiplicazioni ✖️:\nSvolgete sul quaderno queste moltiplicazioni in colonna:\n236 × 2  |  301 × 4  |  412 × 5  |  118 × 6  |  235 × 7  |  426 × 8  |  510 × 9",
+          "5. Bravissimi! ⭐\nAvete lavorato proprio bene, bambini! Ricordate: con l'impegno, ogni problema diventa più facile. Ci vediamo domani con una nuova sorpresa. Oh oh oh! 🎁"
+        ],
+        visualLines: []
+      },
+      10: {
+        day: 10,
+        title: "Le renne e i numeri misteriosi",
+        duration: "10-15 minuti",
+        icon: "🦌",
+        greeting: "«Oh, oh, oh! Le mie renne si divertono a confrontare i chilometri percorsi durante gli allenamenti tra le nuvole. Aiutatele scrivendo il simbolo giusto: maggiore (>), minore (<) oppure uguale (=)!»",
+        tasks: [
+          "1. Copia sul quaderno le seguenti coppie di numeri e inserisci al centro il simbolo corretto (>, < oppure =):\n• 4580 ___ 4850\n• 7309 ___ 7039\n• 6999 ___ 7000\n• 8420 ___ 8000 + 400 + 20\n• 5612 ___ 5621\n• 9045 ___ 9405\n• 3700 + 50 ___ 3750\n• 8910 ___ 8190"
+        ],
+        visualLines: []
+      },
+      11: {
+        day: 11,
+        title: "Il magazzino di Babbo Natale",
+        duration: "10-15 minuti",
+        icon: "📦",
+        greeting: "«Oh, oh, oh! Nel grande magazzino del Polo Nord tutti i contenitori devono essere sistemati in ordine perfetto prima della partenza. Mettete in fila i numeri come veri esperti!»",
+        tasks: [
+          "1. Scrivi i seguenti numeri in ordine CRESCENTE (dal minore al maggiore) usando il simbolo <:\n6450 – 4650 – 6540 – 4560 – 6045 – 5460",
+          "2. Scrivi i seguenti numeri in ordine DECRESCENTE (dal maggiore al minore) usando il simbolo >:\n8190 – 8910 – 9180 – 8091 – 9810 – 8901"
+        ],
+        visualLines: []
+      },
+      14: {
+        day: 14,
+        title: "Gli elfi moltiplicatori",
+        duration: "10-15 minuti",
+        icon: "🧝",
+        greeting: "«Oh, oh, oh! Gli elfi artigiani confezionano scatole piene di sorprese per i bambini di tutto il mondo. Calcolate la produzione totale della giornata con le moltiplicazioni in colonna!»",
+        tasks: [
+          "1. Copia sul quaderno, metti in colonna e calcola con attenzione ai riporti:\n• 234 × 3 =\n• 418 × 4 =\n• 526 × 5 =\n• 347 × 6 =\n• 619 × 7 =\n• 485 × 8 ="
+        ],
+        visualLines: []
+      },
+      15: {
+        day: 15,
+        title: "Il problema dei giocattoli",
+        duration: "10-15 minuti",
+        icon: "🚂",
+        greeting: "«Oh, oh, oh! Oggi serve il vostro spirito da detective matematici! Leggete con calma la situazione nella nostra fabbrica, individuate i dati e risolvete il problema sul quaderno.»",
+        tasks: [
+          "1. Leggi il testo del problema, scrivi sul quaderno i DATI, la DOMANDA, esegui le OPERAZIONI in colonna e scrivi la RISPOSTA completa:",
+          "«Nella fabbrica di Babbo Natale gli elfi hanno costruito 1450 macchinine rosse e 1285 trenini di legno. Nel pomeriggio partono 3 slitte speciali che caricano 640 giocattoli ciascuna per portarli al deposito centrale. Quanti giocattoli hanno costruito in tutto gli elfi? Quanti giocattoli restano ancora in fabbrica dopo la partenza delle 3 slitte?»"
+        ],
+        visualLines: []
+      },
+      16: {
+        day: 16,
+        title: "La pista dei numeri",
+        duration: "10-15 minuti",
+        icon: "🏮",
+        greeting: "«Oh, oh, oh! Lungo la pista di decollo delle renne brillano tante lanterne numerate, ma alcune si sono spente! Scoprite la regola di ogni sequenza e completate i numeri mancanti.»",
+        tasks: [
+          "1. Scopri la regola di ciascuna sequenza (+... oppure −...) e scrivi sul quaderno ogni fila completa aggiungendo i 4 numeri successivi:\n• A) 3250 – 3260 – 3270 – _____ – _____ – _____ – _____\n• B) 5400 – 5450 – 5500 – _____ – _____ – _____ – _____\n• C) 7800 – 7700 – 7600 – _____ – _____ – _____ – _____\n• D) 4125 – 4150 – 4175 – _____ – _____ – _____ – _____\n• E) 9000 – 8995 – 8990 – _____ – _____ – _____ – _____"
+        ],
+        visualLines: []
+      },
+      17: {
+        day: 17,
+        title: "Il Natale geometrico",
+        duration: "10-15 minuti",
+        icon: "📐",
+        greeting: "«Oh, oh, oh! Anche il nostro villaggio è pieno di geometria! Osservate gli addobbi, i pacchetti e le finestre delle casette, poi disegnateli con il righello sul vostro quaderno!»",
+        tasks: [
+          "1. Prendi il righello e disegna sul quaderno queste 4 decorazioni natalizie, scrivendo sotto ciascuna il nome della figura geometrica, il numero dei LATI e il numero dei VERTICI:\n• Un pacchetto regalo quadrato con il lato di 8 quadretti (4 cm).\n• Una cartolina di auguri rettangolare con la base di 12 quadretti (6 cm) e l'altezza di 6 quadretti (3 cm).\n• Un alberello di Natale a forma di triangolo con la base di 10 quadretti (5 cm) e l'altezza di 12 quadretti (6 cm).\n• Un addobbo a forma di rombo tracciando prima le due diagonali perpendicolari di 12 quadretti e 8 quadretti.",
+          "2. Colora le figure e ripassa di rosso i LATI e con un puntino giallo i VERTICI!"
+        ],
+        visualLines: []
+      },
+      18: {
+        day: 18,
+        title: "La bottega dei regali",
+        duration: "10-15 minuti",
+        icon: "🪙",
+        greeting: "«Oh, oh, oh! Facciamo un salto alla bottega del villaggio! Gli elfi devono acquistare nastri dorati, campanellini e carta regalo usando euro e banconote. Aiutateli a fare i conti alla cassa!»",
+        tasks: [
+          "1. Osserva il listino della bottega e risolvi i due problemi sul quaderno:\nLISTINO: Rotolo di nastro dorato = 4 € | Scatola di campanellini = 7 € | Carta regalo stellata = 3 € | Peluche renna = 12 €.",
+          "• Problema 1: L'elfo Poldo compra 2 rotoli di nastro dorato e 1 peluche renna. Quanto spende in tutto? Se paga con una banconota da 20 €, quanto riceve di resto?",
+          "• Problema 2: L'elfa Lilli ha nel borsellino una banconota da 10 €, due monete da 2 € e tre monete da 1 €. Quanti euro ha in totale? Le bastano per comprare 2 scatole di campanellini e 1 carta regalo stellata?"
+        ],
+        visualLines: []
+      },
+      21: {
+        day: 21,
+        title: "La grande sfida degli elfi",
+        duration: "10-15 minuti",
+        icon: "⚡",
+        greeting: "«Oh, oh, oh! Manca pochissimo alla vigilia! Gli elfi hanno preparato una sfida speciale in 4 tappe per allenare la mente prima della grande notte. Pronti a superarla insieme?»",
+        tasks: [
+          "1. Tappa 1 – Calcolo mentale veloce:\n3500 + 500 = ____  |  6800 − 800 = ____  |  4250 + 100 = ____  |  7000 − 1 = ____",
+          "2. Tappa 2 – Tabelline lampo:\n7 × 9 = ____  |  8 × 7 = ____  |  6 × 8 = ____  |  9 × 4 = ____",
+          "3. Tappa 3 – Operazioni in colonna:\n3678 + 2545 =   |   8420 − 3675 =   |   436 × 6 =",
+          "4. Tappa 4 – Precedente e successivo:\nScrivi sul quaderno il numero precedente e il numero successivo di: 5000 – 7899 – 8990."
+        ],
+        visualLines: []
+      },
+      22: {
+        day: 22,
+        title: "Il tesoro matematico di Babbo Natale",
+        duration: "15 minuti",
+        icon: "🏆",
+        greeting: "«Oh, oh, oh! Eccoci arrivati al 22 dicembre, piccoli grandi matematici! Per aprire lo scrigno del Tesoro Matematico del Natale dovete risolvere insieme questi 4 enigmi finali. Buon lavoro!»",
+        tasks: [
+          "1. Enigma 1 (Il numero segreto): Sono un numero di 4 cifre. La cifra delle mie migliaia è 8, le mie centinaia sono la metà delle migliaia, le decine sono 0 e le unità sono il doppio di 3. Chi sono?",
+          "2. Enigma 2 (Il codice delle tabelline): Calcola prima le moltiplicazioni e poi somma i risultati: (6 × 8) + (7 × 5) = ____",
+          "3. Enigma 3 (Il carico della slitta): Sulla slitta ci sono 4250 regali per l'Europa e 3875 regali per il resto del mondo. Quanti regali trasporta in totale la slitta?",
+          "4. Enigma 4 (La parola magica): Ordina dal minore al maggiore questi 6 numeri e leggi la parola segreta formata dalle loro lettere:\n4890 (A) – 8900 (L) – 2450 (N) – 7500 (A) – 9500 (E) – 6120 (T)"
+        ],
+        visualLines: []
+      }
+    };
+
+    /**
+     * 2. STATO DELL'APPLICAZIONE E PERSISTENZA IN LOCALSTORAGE
+     */
+    const STORAGE_KEY = "magico_avvento_matematica_2026_v1";
+
+    let appState = {
+      completedDays: [], // array di numeri (es. [1, 2])
+      customMissions: {}, // eventuali modifiche dell'insegnante
+      simulatedDay: "auto", // "auto" oppure numero 1..22
+      reduceMotion: false,
+      className: "Classe 3ª"
+    };
+
+    let activeMissionDay = null;
+    let seqSpeechRunId = 0;
+    let seqSpeechTimer = null;
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          appState = { ...appState, ...parsed };
+        }
+      } catch (e) {
+        console.warn("Impossibile leggere localStorage:", e);
+      }
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
+      } catch (e) {
+        console.warn("Impossibile salvare in localStorage:", e);
+      }
+    }
+
+    function getMissionData(day) {
+      const base = DEFAULT_MISSIONS[day];
+      const custom = appState.customMissions[day];
+      if (!custom) return base;
+      return {
+        ...base,
+        title: custom.title ?? base.title,
+        greeting: custom.greeting ?? base.greeting,
+        tasks: custom.tasks ?? base.tasks
+      };
+    }
+
+    /**
+     * 3. GESTIONE DATA LOCALE ITALIANA (Europe/Rome)
+     */
+    function getItalianDecemberDay() {
+      if (appState.simulatedDay !== "auto") {
+        return Number(appState.simulatedDay);
+      }
+      try {
+        const now = new Date();
+        const parts = new Intl.DateTimeFormat("it-IT", {
+          timeZone: "Europe/Rome",
+          year: "numeric",
+          month: "numeric",
+          day: "numeric"
+        }).formatToParts(now);
+
+        const year = Number(parts.find(p => p.type === "year").value);
+        const month = Number(parts.find(p => p.type === "month").value);
+        const day = Number(parts.find(p => p.type === "day").value);
+
+        // Anno scolastico 2026: dal 1° al 22 dicembre 2026
+        if (year === 2026 && month === 12) {
+          return Math.min(22, Math.max(1, day));
+        }
+        // Se si apre prima di dicembre 2026, mostra il giorno 1 come pronto
+        if (year < 2026 || (year === 2026 && month < 12)) {
+          return 1;
+        }
+        // Dopo dicembre 2026 tutte le caselle sono sbloccate
+        return 22;
+      } catch (e) {
+        return 1;
+      }
+    }
+
+    /**
+     * 4. MOTORE AUDIO WEB AUDIO API (MUSICA NATALIZIA + EFFETTI MAGICI)
+     */
+    class ChristmasAudioEngine {
+      constructor() {
+        this.ctx = null;
+        this.isPlaying = false;
+        this.isMuted = false;
+        this.baseVolume = 0.35;
+        this.ducked = false;
+        this.loopTimer = null;
+        this.noteIndex = 0;
+
+        // Melodia strumentale: Jingle Bells + We Wish You a Merry Christmas
+        this.melody = [
+          // Jingle Bells
+          { f: 329.63, d: 0.25 }, { f: 329.63, d: 0.25 }, { f: 329.63, d: 0.5 },
+          { f: 329.63, d: 0.25 }, { f: 329.63, d: 0.25 }, { f: 329.63, d: 0.5 },
+          { f: 329.63, d: 0.25 }, { f: 392.00, d: 0.25 }, { f: 261.63, d: 0.35 }, { f: 293.66, d: 0.15 }, { f: 329.63, d: 0.8 },
+          { f: 349.23, d: 0.25 }, { f: 349.23, d: 0.25 }, { f: 349.23, d: 0.35 }, { f: 349.23, d: 0.15 },
+          { f: 349.23, d: 0.25 }, { f: 329.63, d: 0.25 }, { f: 329.63, d: 0.25 }, { f: 329.63, d: 0.25 },
+          { f: 329.63, d: 0.25 }, { f: 293.66, d: 0.25 }, { f: 293.66, d: 0.25 }, { f: 329.63, d: 0.25 }, { f: 293.66, d: 0.45 }, { f: 392.00, d: 0.5 },
+          // Pausa breve
+          { f: 0, d: 0.35 },
+          // We Wish You a Merry Christmas
+          { f: 261.63, d: 0.28 }, { f: 349.23, d: 0.28 }, { f: 349.23, d: 0.14 }, { f: 392.00, d: 0.14 }, { f: 349.23, d: 0.14 }, { f: 329.63, d: 0.14 },
+          { f: 293.66, d: 0.28 }, { f: 293.66, d: 0.28 }, { f: 293.66, d: 0.28 },
+          { f: 392.00, d: 0.28 }, { f: 392.00, d: 0.14 }, { f: 440.00, d: 0.14 }, { f: 392.00, d: 0.14 }, { f: 349.23, d: 0.14 },
+          { f: 329.63, d: 0.28 }, { f: 261.63, d: 0.28 }, { f: 261.63, d: 0.28 },
+          { f: 440.00, d: 0.28 }, { f: 440.00, d: 0.14 }, { f: 493.88, d: 0.14 }, { f: 440.00, d: 0.14 }, { f: 392.00, d: 0.14 },
+          { f: 349.23, d: 0.28 }, { f: 293.66, d: 0.28 }, { f: 261.63, d: 0.14 }, { f: 261.63, d: 0.14 },
+          { f: 293.66, d: 0.28 }, { f: 392.00, d: 0.28 }, { f: 329.63, d: 0.28 }, { f: 349.23, d: 0.75 },
+          { f: 0, d: 0.6 }
+        ];
+      }
+
+      init() {
+        if (!this.ctx) {
+          const AudioCtx = window.AudioContext || window.webkitAudioContext;
+          if (AudioCtx) {
+            this.ctx = new AudioCtx();
+          }
+        }
+        if (this.ctx && this.ctx.state === "suspended") {
+          this.ctx.resume();
+        }
+      }
+
+      startMusic() {
+        this.init();
+        if (!this.ctx || this.isPlaying) return;
+        this.isPlaying = true;
+        this.scheduleNextNote();
+      }
+
+      stopMusic() {
+        this.isPlaying = false;
+        if (this.loopTimer) {
+          clearTimeout(this.loopTimer);
+          this.loopTimer = null;
+        }
+      }
+
+      toggleMute() {
+        this.isMuted = !this.isMuted;
+        if (!this.isMuted && !this.isPlaying) {
+          this.startMusic();
+        }
+        return !this.isMuted;
+      }
+
+      setVolume(val) {
+        this.baseVolume = Math.max(0, Math.min(1, val));
+      }
+
+      setDucked(ducked) {
+        this.ducked = ducked;
+      }
+
+      scheduleNextNote() {
+        if (!this.isPlaying) return;
+        const note = this.melody[this.noteIndex];
+        this.noteIndex = (this.noteIndex + 1) % this.melody.length;
+
+        if (note.f > 0 && !this.isMuted && this.ctx) {
+          this.playCarillonTone(note.f, note.d * 1.15);
+        }
+
+        const intervalMs = note.d * 1150;
+        this.loopTimer = setTimeout(() => this.scheduleNextNote(), intervalMs);
+      }
+
+      playCarillonTone(freq, duration) {
+        try {
+          const now = this.ctx.currentTime;
+          const osc = this.ctx.createOscillator();
+          const oscHarm = this.ctx.createOscillator();
+          const gain = this.ctx.createGain();
+
+          osc.type = "sine";
+          osc.frequency.setValueAtTime(freq, now);
+
+          oscHarm.type = "triangle";
+          oscHarm.frequency.setValueAtTime(freq * 2, now);
+
+          const effectiveVol = this.baseVolume * (this.ducked ? 0.16 : 0.42);
+          gain.gain.setValueAtTime(0.0001, now);
+          gain.gain.exponentialRampToValueAtTime(Math.max(0.001, effectiveVol), now + 0.02);
+          gain.gain.exponentialRampToValueAtTime(0.0001, now + duration);
+
+          const harmGain = this.ctx.createGain();
+          harmGain.gain.setValueAtTime(0.18, now);
+
+          osc.connect(gain);
+          oscHarm.connect(harmGain);
+          harmGain.connect(gain);
+          gain.connect(this.ctx.destination);
+
+          osc.start(now);
+          oscHarm.start(now);
+          osc.stop(now + duration + 0.05);
+          oscHarm.stop(now + duration + 0.05);
+        } catch (e) {
+          // Ignora eventuali errori audio
+        }
+      }
+
+      // Effetto sonoro: Campanellini magici all'apertura della casella
+      playMagicBells() {
+        this.init();
+        if (!this.ctx || this.isMuted) return;
+        const notes = [523.25, 659.25, 783.99, 1046.50, 1318.51];
+        notes.forEach((freq, i) => {
+          setTimeout(() => {
+            this.playBellNote(freq, 0.45, 0.25);
+          }, i * 85);
+        });
+      }
+
+      // Effetto sonoro: Fanfara festosa al completamento della missione
+      playCelebrationChime() {
+        this.init();
+        if (!this.ctx || this.isMuted) return;
+        const fanfare = [
+          { f: 523.25, t: 0, d: 0.22 },
+          { f: 659.25, t: 120, d: 0.22 },
+          { f: 783.99, t: 240, d: 0.22 },
+          { f: 1046.50, t: 380, d: 0.55 },
+          { f: 783.99, t: 560, d: 0.20 },
+          { f: 1046.50, t: 700, d: 0.75 }
+        ];
+        fanfare.forEach(n => {
+          setTimeout(() => {
+            this.playBellNote(n.f, n.d, 0.32);
+          }, n.t);
+        });
+      }
+
+      playBellNote(freq, duration, volumeScale) {
+        try {
+          const now = this.ctx.currentTime;
+          const osc = this.ctx.createOscillator();
+          const gain = this.ctx.createGain();
+          osc.type = "sine";
+          osc.frequency.setValueAtTime(freq, now);
+
+          const vol = Math.max(0.05, this.baseVolume * volumeScale);
+          gain.gain.setValueAtTime(0.001, now);
+          gain.gain.exponentialRampToValueAtTime(vol, now + 0.015);
+          gain.gain.exponentialRampToValueAtTime(0.0001, now + duration);
+
+          osc.connect(gain);
+          gain.connect(this.ctx.destination);
+          osc.start(now);
+          osc.stop(now + duration + 0.04);
+        } catch (e) {}
+      }
+    }
+
+    const audioEngine = new ChristmasAudioEngine();
+
+    /**
+     * 5. SINTESI VOCALE IN ITALIANO (WEB SPEECH API)
+     */
+    const santaMouthEl = document.getElementById("santaMouth");
+    const speakingIndicatorEl = document.getElementById("speakingIndicator");
+
+    function stopSpeaking() {
+      seqSpeechRunId++;
+      if (seqSpeechTimer) {
+        clearTimeout(seqSpeechTimer);
+        seqSpeechTimer = null;
+      }
+      if ("speechSynthesis" in window) {
+        window.speechSynthesis.cancel();
+      }
+      document.querySelectorAll(".molt-card-reading").forEach(el => el.classList.remove("molt-card-reading"));
+      audioEngine.setDucked(false);
+      santaMouthEl.classList.remove("santa-mouth-talking");
+      speakingIndicatorEl.classList.add("hidden");
+    }
+
+    function speakItalianText(textToRead, rateOverride = 0.92) {
+      if (!("speechSynthesis" in window)) return;
+      stopSpeaking();
+
+      // Pulisce simboli poco naturali per la sintesi vocale
+      const cleaned = textToRead
+        .replace(/[«»]/g, "")
+        .replace(/•/g, "")
+        .replace(/___+/g, "spazio vuoto")
+        .replace(/…/g, "e così via")
+        .replace(/×/g, "per")
+        .replace(/−/g, "meno");
+
+      const utterance = new SpeechSynthesisUtterance(cleaned);
+      utterance.lang = "it-IT";
+      utterance.rate = rateOverride; // Velocità moderata e chiara per bambini di 8-9 anni
+      utterance.pitch = 1.02;
+
+      const voices = window.speechSynthesis.getVoices();
+      const itVoice =
+        voices.find(v => v.lang.toLowerCase().includes("it") && v.name.toLowerCase().includes("google")) ||
+        voices.find(v => v.lang.toLowerCase().includes("it"));
+      if (itVoice) {
+        utterance.voice = itVoice;
+      }
+
+      utterance.onstart = () => {
+        audioEngine.setDucked(true);
+        santaMouthEl.classList.add("santa-mouth-talking");
+        speakingIndicatorEl.classList.remove("hidden");
+      };
+
+      utterance.onend = () => {
+        audioEngine.setDucked(false);
+        santaMouthEl.classList.remove("santa-mouth-talking");
+        speakingIndicatorEl.classList.add("hidden");
+      };
+
+      utterance.onerror = () => {
+        audioEngine.setDucked(false);
+        santaMouthEl.classList.remove("santa-mouth-talking");
+        speakingIndicatorEl.classList.add("hidden");
+      };
+
+      window.speechSynthesis.speak(utterance);
+    }
+
+    function speakUtteranceAsync(text, rate = 0.72) {
+      return new Promise(resolve => {
+        if (!("speechSynthesis" in window)) {
+          seqSpeechTimer = setTimeout(resolve, Math.max(1500, text.length * 65));
+          return;
+        }
+        const u = new SpeechSynthesisUtterance(text);
+        u.lang = "it-IT";
+        u.rate = rate;
+        u.pitch = 1.0;
+        const voices = window.speechSynthesis.getVoices();
+        const itVoice =
+          voices.find(v => v.lang.toLowerCase().includes("it") && v.name.toLowerCase().includes("google")) ||
+          voices.find(v => v.lang.toLowerCase().includes("it"));
+        if (itVoice) u.voice = itVoice;
+        u.onend = resolve;
+        u.onerror = resolve;
+        window.speechSynthesis.speak(u);
+      });
+    }
+
+    const waitMsAsync = ms => new Promise(resolve => {
+      seqSpeechTimer = setTimeout(resolve, ms);
+    });
+
+    async function dictateProblem9Dic() {
+      stopSpeaking();
+      const myRun = ++seqSpeechRunId;
+      audioEngine.setDucked(true);
+      santaMouthEl.classList.add("santa-mouth-talking");
+      speakingIndicatorEl.classList.remove("hidden");
+
+      const parts = [
+        "La maestra Emiliana ha preparato un albero di Natale,",
+        "con milleduecentocinquantasei palline colorate. Punto e virgola.",
+        "la maestra Laura ne ha preparato uno,",
+        "con duemilaquattrocentotrentacinque palline. Punto.",
+        "Quante palline in più ha usato la maestra Laura? Punto interrogativo."
+      ];
+
+      for (const piece of parts) {
+        if (myRun !== seqSpeechRunId) return;
+        await speakUtteranceAsync(piece, 0.70);
+        if (myRun !== seqSpeechRunId) return;
+        await waitMsAsync(1500);
+      }
+
+      if (myRun === seqSpeechRunId) {
+        audioEngine.setDucked(false);
+        santaMouthEl.classList.remove("santa-mouth-talking");
+        speakingIndicatorEl.classList.add("hidden");
+      }
+    }
+
+    async function readMultiplications9Dic() {
+      stopSpeaking();
+      const myRun = ++seqSpeechRunId;
+      audioEngine.setDucked(true);
+      santaMouthEl.classList.add("santa-mouth-talking");
+      speakingIndicatorEl.classList.remove("hidden");
+
+      const btns = document.querySelectorAll("#moltGrid9Dic button[data-molt-idx]");
+      for (let i = 0; i < MOLTIPLICAZIONI_9_DIC.length; i++) {
+        if (myRun !== seqSpeechRunId) return;
+        const [a, b] = MOLTIPLICAZIONI_9_DIC[i];
+        if (btns[i]) btns[i].classList.add("molt-card-reading");
+        await speakUtteranceAsync(`${a} per ${b}.`, 0.72);
+        if (myRun !== seqSpeechRunId) return;
+        await waitMsAsync(1200);
+        if (btns[i]) btns[i].classList.remove("molt-card-reading");
+      }
+
+      if (myRun === seqSpeechRunId) {
+        await speakUtteranceAsync("Buon lavoro, bambini!", 0.90);
+      }
+
+      if (myRun === seqSpeechRunId) {
+        audioEngine.setDucked(false);
+        santaMouthEl.classList.remove("santa-mouth-talking");
+        speakingIndicatorEl.classList.add("hidden");
+      }
+    }
+
+    if ("speechSynthesis" in window) {
+      window.speechSynthesis.onvoiceschanged = () => {
+        window.speechSynthesis.getVoices();
+      };
+    }
+
+    /**
+     * 6. RENDERING DEL CALENDARIO (22 CASELLE) E DELL'ALBERO DELLA CLASSE
+     */
+    const calendarGridEl = document.getElementById("calendarGrid");
+    const treeOrnamentsGroupEl = document.getElementById("treeOrnamentsGroup");
+
+    // Coordinate delle 14 palline dorate sull'albero di Natale
+    const ORNAMENT_POSITIONS = [
+      { x: 160, y: 88 },
+      { x: 135, y: 122 }, { x: 185, y: 122 },
+      { x: 118, y: 162 }, { x: 160, y: 158 }, { x: 202, y: 162 },
+      { x: 96,  y: 208 }, { x: 138, y: 204 }, { x: 182, y: 204 }, { x: 224, y: 208 },
+      { x: 78,  y: 266 }, { x: 132, y: 262 }, { x: 188, y: 262 }, { x: 242, y: 266 }
+    ];
+
+    function renderCalendar() {
+      const currentDay = getItalianDecemberDay();
+      calendarGridEl.innerHTML = "";
+
+      // Aggiorna banner data
+      const dateLabel = currentDay === 1 ? "1° Dicembre 2026" : `${currentDay} Dicembre 2026`;
+      document.getElementById("currentDateDisplay").textContent = `Oggi nel villaggio: ${dateLabel}`;
+
+      if (CLOSED_DAYS.includes(currentDay)) {
+        document.getElementById("dateSubtitleDisplay").textContent =
+          "Oggi la scuola è chiusa! Puoi comunque riaprire le missioni dei giorni precedenti.";
+      } else {
+        document.getElementById("dateSubtitleDisplay").textContent =
+          "Clicca sulla casella luminosa di oggi per scoprire la missione di Babbo Natale!";
+      }
+
+      for (let day = 1; day <= 22; day++) {
+        const isClosed = CLOSED_DAYS.includes(day);
+        const isCompleted = appState.completedDays.includes(day);
+        const isToday = day === currentDay;
+        const isFuture = day > currentDay;
+
+        const card = document.createElement("button");
+        card.type = "button";
+
+        if (isClosed) {
+          // Giorni di chiusura scuola (5, 6, 7, 8, 12, 13, 19, 20 dicembre)
+          card.disabled = true;
+          card.setAttribute("aria-label", `${day} dicembre: scuola chiusa`);
+          card.className =
+            "relative rounded-2xl p-3 sm:p-4 bg-[#17335C]/70 border-2 border-sky-300/35 flex flex-col items-center justify-between min-h-[124px] sm:min-h-[142px] opacity-80 cursor-default";
+          card.innerHTML = `
+            <span class="font-title text-2xl sm:text-3xl font-bold text-sky-200">${day}</span>
+            <span class="text-3xl sm:text-4xl my-1" aria-hidden="true">❄️</span>
+            <span class="text-[11px] sm:text-xs font-extrabold text-sky-200/90 bg-sky-950/60 px-2 py-0.5 rounded-full">
+              Scuola chiusa
+            </span>
+          `;
+        } else {
+          // Giorni di attività scolastica (14 missioni)
+          const mission = getMissionData(day);
+          const cardStyles = [
+            "from-[#C62828] to-[#8E0000] border-[#FFD54F]",
+            "from-[#1B5E20] to-[#0D3B11] border-[#FFD54F]",
+            "from-[#B71C1C] to-[#7F0000] border-amber-300"
+          ];
+          const styleClass = cardStyles[day % cardStyles.length];
+
+          card.className = `advent-card clickable relative rounded-2xl p-3 sm:p-4 bg-gradient-to-b ${styleClass} border-3 flex flex-col items-center justify-between min-h-[124px] sm:min-h-[142px] shadow-lg cursor-pointer text-white ${
+            isToday ? "today-highlight" : ""
+          }`;
+
+          // Tetto innevato decorativo sulla casella
+          const snowCap = `<div class="absolute -top-1 left-2 right-2 h-2.5 bg-white rounded-full opacity-95"></div>`;
+
+          // Badge OGGI
+          const todayBadge = isToday
+            ? `<span class="absolute -top-3 right-2 bg-[#FFD54F] text-[#0B192C] font-title font-bold text-[11px] sm:text-xs px-2.5 py-0.5 rounded-full border-2 border-[#0B192C] shadow">OGGI</span>`
+            : "";
+
+          // Stato icona centrale
+          let centerVisual = `<span class="text-3xl sm:text-4xl my-1 drop-shadow">${mission.icon}</span>`;
+          let footerBadge = `<span class="text-[11px] sm:text-xs font-extrabold bg-black/30 px-2.5 py-0.5 rounded-full text-amber-100">Apri porticina</span>`;
+
+          if (isCompleted) {
+            centerVisual = `<span class="text-3xl sm:text-4xl my-1 drop-shadow">⭐</span>`;
+            footerBadge = `<span class="text-[11px] sm:text-xs font-extrabold bg-[#FFD54F] text-[#0B192C] px-2.5 py-0.5 rounded-full">Completata!</span>`;
+          } else if (isFuture) {
+            centerVisual = `<span class="text-3xl sm:text-4xl my-1 opacity-90">🔒</span>`;
+            footerBadge = `<span class="text-[11px] sm:text-xs font-extrabold bg-black/40 px-2.5 py-0.5 rounded-full text-amber-200">In arrivo</span>`;
+          }
+
+          card.innerHTML = `
+            ${snowCap}
+            ${todayBadge}
+            <div class="w-full flex items-center justify-between mt-1">
+              <span class="font-title text-2xl sm:text-3xl font-bold text-[#FFD54F] drop-shadow">${day}</span>
+              <span class="text-xs font-bold uppercase text-white/80">Dic</span>
+            </div>
+            ${centerVisual}
+            ${footerBadge}
+          `;
+
+          card.addEventListener("click", () => {
+            if (isFuture) {
+              showSantaToast(
+                `🎅 «Oh, oh, oh! Pazienza, piccoli matematici! Questa casella si aprirà il ${day} dicembre!»`
+              );
+              return;
+            }
+            openMissionModal(day);
+          });
+        }
+
+        calendarGridEl.appendChild(card);
+      }
+    }
+
+    function renderChristmasTreeAndGamification() {
+      const completedCount = appState.completedDays.length;
+      document.getElementById("starsCount").textContent = completedCount;
+
+      // Aggiorna frase motivazionale
+      const quoteIndex = Math.min(completedCount, MOTIVATIONAL_QUOTES.length - 1);
+      document.getElementById("motivationalQuote").textContent =
+        completedCount === 0
+          ? "«Pronti a partire? Ogni missione accenderà una nuova stella sul nostro albero!»"
+          : MOTIVATIONAL_QUOTES[completedCount - 1];
+
+      // Puntale a stella dorato quando tutte e 14 le missioni sono completate
+      const topStar = document.getElementById("treeTopStar");
+      const topAura = document.getElementById("treeTopAura");
+      if (completedCount >= 14) {
+        topStar.setAttribute("fill", "#FFD54F");
+        topAura.setAttribute("opacity", "1");
+        document.getElementById("openDiplomaHeaderBtn").classList.remove("hidden");
+        document.getElementById("openDiplomaHeaderBtn").classList.add("inline-flex");
+      } else {
+        topStar.setAttribute("fill", completedCount > 0 ? "#FFE082" : "#94A3B8");
+        topAura.setAttribute("opacity", String(0.2 + completedCount * 0.05));
+        document.getElementById("openDiplomaHeaderBtn").classList.add("hidden");
+        document.getElementById("openDiplomaHeaderBtn").classList.remove("inline-flex");
+      }
+
+      // Disegna le 14 decorazioni numerate sull'albero
+      treeOrnamentsGroupEl.innerHTML = "";
+      SCHOOL_DAYS.forEach((day, idx) => {
+        const pos = ORNAMENT_POSITIONS[idx];
+        const isLit = appState.completedDays.includes(day);
+        const colors = ["#FFD54F", "#FF5252", "#40C4FF", "#FFB300"];
+        const litColor = colors[idx % colors.length];
+
+        const g = document.createElementNS("http://www.w3.org/2000/svg", "g");
+        g.setAttribute("transform", `translate(${pos.x}, ${pos.y})`);
+
+        if (isLit) {
+          // Alone luminoso
+          const halo = document.createElementNS("http://www.w3.org/2000/svg", "circle");
+          halo.setAttribute("r", "16");
+          halo.setAttribute("fill", litColor);
+          halo.setAttribute("opacity", "0.35");
+          g.appendChild(halo);
+        }
+
+        const ball = document.createElementNS("http://www.w3.org/2000/svg", "circle");
+        ball.setAttribute("r", "11");
+        ball.setAttribute("fill", isLit ? litColor : "#1E3A2F");
+        ball.setAttribute("stroke", isLit ? "#FFFFFF" : "#4E7A65");
+        ball.setAttribute("stroke-width", "2");
+        g.appendChild(ball);
+
+        const label = document.createElementNS("http://www.w3.org/2000/svg", "text");
+        label.setAttribute("y", "4");
+        label.setAttribute("text-anchor", "middle");
+        label.setAttribute("font-size", "10");
+        label.setAttribute("font-weight", "bold");
+        label.setAttribute("fill", isLit ? "#0B192C" : "#94A3B8");
+        label.textContent = day;
+        g.appendChild(label);
+
+        treeOrnamentsGroupEl.appendChild(g);
+      });
+    }
+
+    /**
+     * 7. APERTURA E GESTIONE DELLA SCHERMATA MISSIONE
+     */
+    function buildInteractiveTools9Dic(container) {
+      // 1) Accoglienza & Emozioni della classe
+      const feelingsCard = document.createElement("div");
+      feelingsCard.className = "bg-amber-50 border-2 border-amber-300 rounded-2xl p-4 sm:p-5 shadow-sm";
+      feelingsCard.innerHTML = `
+        <p class="font-title text-lg sm:text-xl font-bold text-[#B71C1C] mb-1">
+          🏠 Com'è andata a casa? E oggi… come vi sentite?
+        </p>
+        <p class="text-sm sm:text-base text-slate-700 mb-3">
+          Tocca un'emozione per contare quanti bambini della classe si sentono così:
+        </p>
+        <div id="feelingsGrid9Dic" class="flex flex-wrap gap-2.5 justify-center"></div>
+      `;
+      const fGrid = feelingsCard.querySelector("#feelingsGrid9Dic");
+      [["😄", "Felice"], ["🤩", "Emozionato"], ["😌", "Tranquillo"], ["😴", "Stanco"], ["😟", "Preoccupato"]].forEach(([emoji, name]) => {
+        const b = document.createElement("button");
+        b.type = "button";
+        b.className = "bg-white hover:bg-amber-100 border-2 border-amber-300 rounded-2xl px-3.5 py-2 flex flex-col items-center min-w-[92px] shadow-sm transition hover:-translate-y-0.5 cursor-pointer";
+        let count = 0;
+        b.innerHTML = `<span class="text-3xl leading-tight">${emoji}</span><span class="text-sm font-extrabold text-slate-800 mt-1">${name}</span><span class="text-sm font-black text-[#B71C1C] h-5"></span>`;
+        b.addEventListener("click", () => {
+          count++;
+          b.querySelector("span:last-child").textContent = count;
+        });
+        fGrid.appendChild(b);
+      });
+      container.appendChild(feelingsCard);
+
+      // 2) Riquadro Data sul quaderno
+      const dateCard = document.createElement("div");
+      dateCard.className = "bg-white border-2 border-amber-200/80 rounded-2xl p-4 shadow-sm";
+      dateCard.innerHTML = `
+        <p class="font-bold text-slate-800 mb-2">1. Pronti? Si comincia! ✏️ Prendete il quaderno di matematica e scrivete la data, in bella grafia:</p>
+        <div class="notebook-datebox">Mercoledì 9 dicembre 2026</div>
+      `;
+      container.appendChild(dateCard);
+
+      // 3) Problema delle palline + Dettato lento + Soluzione in colonna
+      const probCard = document.createElement("div");
+      probCard.className = "bg-white border-2 border-amber-200/80 rounded-2xl p-4 sm:p-5 shadow-sm space-y-3";
+      probCard.innerHTML = `
+        <p class="font-title text-lg sm:text-2xl font-bold text-[#B71C1C]">2. Il problema delle palline 🔴🟢</p>
+        <div class="bg-[#f2f8f0] border-l-4 border-[#2f7d4a] rounded-r-xl p-3.5 space-y-1.5 text-slate-900">
+          <p>La maestra Emiliana ha preparato un albero di Natale con <b>1256</b> palline colorate;</p>
+          <p>la maestra Laura ne ha preparato uno con <b>2435</b> palline.</p>
+          <p>Quante palline in più ha usato la maestra Laura?</p>
+        </div>
+        <p class="text-base sm:text-xl text-slate-800">
+          💡 Scrivete i <b>dati</b>, la <b>domanda</b> e risolvete con la <b>sottrazione</b> in colonna!
+        </p>
+        <div class="flex flex-wrap gap-2.5 pt-1">
+          <button id="btnDictate9Dic" type="button"
+            class="bg-[#0288D1] hover:bg-[#039BE5] text-white font-bold text-sm sm:text-base px-4 py-2 rounded-xl shadow cursor-pointer transition">
+            🎙️ Ascolta dettato lento
+          </button>
+          <button id="btnToggleSol9Dic" type="button"
+            class="bg-[#2f7d4a] hover:bg-[#25663c] text-white font-bold text-sm sm:text-base px-4 py-2 rounded-xl shadow cursor-pointer transition">
+            ✅ Correggiamo insieme
+          </button>
+        </div>
+        <div id="solBox9Dic" class="hidden bg-[#eef6ff] border-2 border-[#9db7dd] rounded-2xl p-4 text-base sm:text-lg space-y-1.5 text-slate-900">
+          <div><b>Dati:</b> palline maestra Emiliana = 1256 · palline maestra Laura = 2435</div>
+          <div><b>Domanda:</b> quante palline in più ha usato la maestra Laura?</div>
+          <div><b>Operazione:</b> 2435 − 1256 = <b>1179</b></div>
+          <div class="colonna-sottrazione">&nbsp;&nbsp;2435<br>−&nbsp;1256<br><div class="tot">&nbsp;&nbsp;1179</div></div>
+          <div><b>Risposta:</b> la maestra Laura ha usato <b>1179</b> palline in più.</div>
+        </div>
+      `;
+      probCard.querySelector("#btnDictate9Dic").addEventListener("click", () => {
+        dictateProblem9Dic();
+      });
+      const solBox = probCard.querySelector("#solBox9Dic");
+      const btnToggleSol = probCard.querySelector("#btnToggleSol9Dic");
+      btnToggleSol.addEventListener("click", () => {
+        const isHidden = solBox.classList.toggle("hidden");
+        btnToggleSol.textContent = isHidden ? "✅ Correggiamo insieme" : "🙈 Nascondi soluzione";
+      });
+      container.appendChild(probCard);
+
+      // 4) Numeriamo da 9030 a 9100 + Griglia interattiva
+      const numCard = document.createElement("div");
+      numCard.className = "bg-white border-2 border-amber-200/80 rounded-2xl p-4 sm:p-5 shadow-sm space-y-2.5";
+      numCard.innerHTML = `
+        <p class="font-title text-lg sm:text-2xl font-bold text-[#B71C1C]">3. Numeriamo! 🔢</p>
+        <p>Sul quaderno numerate <b>per 1</b>, <b>da 9030 a 9100</b>.</p>
+        <p class="text-base sm:text-lg text-slate-700">Esempio: 9030, 9031, 9032… Attenzione al cambio della decina!</p>
+        <div>
+          <button id="btnToggleNum9Dic" type="button"
+            class="bg-[#2f7d4a] hover:bg-[#25663c] text-white font-bold text-sm sm:text-base px-4 py-2 rounded-xl shadow cursor-pointer transition">
+            ✅ Controlliamo la numerazione
+          </button>
+        </div>
+        <div id="numGrid9Dic" class="numgrid-9dic hidden"></div>
+      `;
+      const numGrid = numCard.querySelector("#numGrid9Dic");
+      for (let n = 9030; n <= 9100; n++) {
+        const cell = document.createElement("div");
+        cell.textContent = n;
+        if (n % 10 === 0) cell.classList.add("ten");
+        numGrid.appendChild(cell);
+      }
+      const btnToggleNum = numCard.querySelector("#btnToggleNum9Dic");
+      btnToggleNum.addEventListener("click", () => {
+        const isHidden = numGrid.classList.toggle("hidden");
+        btnToggleNum.textContent = isHidden ? "✅ Controlliamo la numerazione" : "🙈 Nascondi numerazione";
+      });
+      container.appendChild(numCard);
+
+      // 5) Le moltiplicazioni interattive
+      const moltCard = document.createElement("div");
+      moltCard.className = "bg-white border-2 border-amber-200/80 rounded-2xl p-4 sm:p-5 shadow-sm space-y-3";
+      moltCard.innerHTML = `
+        <p class="font-title text-lg sm:text-2xl font-bold text-[#B71C1C]">4. Le moltiplicazioni ✖️</p>
+        <p>Svolgete sul quaderno queste moltiplicazioni in colonna (tocca una tessera per scoprire il risultato):</p>
+        <div id="moltGrid9Dic" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-2.5"></div>
+        <div class="flex flex-wrap gap-2.5 pt-1">
+          <button id="btnReadMolt9Dic" type="button"
+            class="bg-[#0288D1] hover:bg-[#039BE5] text-white font-bold text-sm sm:text-base px-4 py-2 rounded-xl shadow cursor-pointer transition">
+            🔊 Leggi le moltiplicazioni
+          </button>
+          <button id="btnToggleAllMolt9Dic" type="button"
+            class="bg-[#2f7d4a] hover:bg-[#25663c] text-white font-bold text-sm sm:text-base px-4 py-2 rounded-xl shadow cursor-pointer transition">
+            ✅ Mostra tutti i risultati
+          </button>
+        </div>
+      `;
+      const moltGrid = moltCard.querySelector("#moltGrid9Dic");
+      const toggleSingleMolt = (btn, force) => {
+        const res = btn.querySelector(".res");
+        const q = btn.querySelector(".q");
+        const show = force === undefined ? res.classList.contains("hidden") : force;
+        res.classList.toggle("hidden", !show);
+        q.classList.toggle("hidden", show);
+      };
+
+      MOLTIPLICAZIONI_9_DIC.forEach(([a, b], idx) => {
+        const bEl = document.createElement("button");
+        bEl.type = "button";
+        bEl.setAttribute("data-molt-idx", String(idx));
+        bEl.className = "bg-amber-50 hover:bg-amber-100 border-2 border-amber-300 rounded-2xl py-3 px-2 font-title text-xl sm:text-2xl font-bold text-[#10264b] shadow-sm cursor-pointer transition";
+        bEl.innerHTML = `${a} × ${b} = <span class="res hidden text-[#B71C1C]">${a * b}</span><span class="q text-amber-700">?</span>`;
+        bEl.addEventListener("click", () => toggleSingleMolt(bEl));
+        moltGrid.appendChild(bEl);
+      });
+
+      moltCard.querySelector("#btnReadMolt9Dic").addEventListener("click", () => {
+        readMultiplications9Dic();
+      });
+
+      let allMoltShown = false;
+      const btnToggleAllMolt = moltCard.querySelector("#btnToggleAllMolt9Dic");
+      btnToggleAllMolt.addEventListener("click", () => {
+        allMoltShown = !allMoltShown;
+        moltGrid.querySelectorAll("button").forEach(btn => toggleSingleMolt(btn, allMoltShown));
+        btnToggleAllMolt.textContent = allMoltShown ? "🙈 Nascondi i risultati" : "✅ Mostra tutti i risultati";
+      });
+      container.appendChild(moltCard);
+    }
+
+    function openMissionModal(day) {
+      activeMissionDay = day;
+      const mission = getMissionData(day);
+      const isAlreadyDone = appState.completedDays.includes(day);
+
+      audioEngine.playMagicBells();
+      launchCelebrationParticles(35);
+
+      document.getElementById("missionDateBadge").textContent = `${day} DICEMBRE`;
+      document.getElementById("missionTitle").textContent = mission.title;
+      document.getElementById("missionDuration").textContent = mission.duration || "10-15 minuti";
+      document.getElementById("santaGreetingText").textContent = mission.greeting;
+
+      // Consegne suddivise in passaggi chiari
+      const taskContainer = document.getElementById("missionTaskContent");
+      taskContainer.innerHTML = "";
+
+      if (day === 9 && !appState.customMissions[9]) {
+        buildInteractiveTools9Dic(taskContainer);
+      } else {
+        mission.tasks.forEach(stepText => {
+          const p = document.createElement("div");
+          p.className = "bg-white border-2 border-amber-200/80 rounded-2xl p-4 shadow-sm whitespace-pre-line";
+          p.textContent = stepText;
+          taskContainer.appendChild(p);
+        });
+      }
+
+      // Riquadro grafico opzionale (1° dicembre)
+      const visualBox = document.getElementById("missionVisualBox");
+      const visualContent = document.getElementById("missionVisualContent");
+      if (mission.visualLines && mission.visualLines.length > 0) {
+        visualBox.classList.remove("hidden");
+        visualContent.innerHTML = mission.visualLines
+          .map(line => `<div class="bg-white px-4 py-2 rounded-xl border border-amber-300">${line}</div>`)
+          .join("");
+      } else {
+        visualBox.classList.add("hidden");
+      }
+
+      // Stato completamento
+      const statusBadge = document.getElementById("missionCompletedStatusBadge");
+      const successBanner = document.getElementById("missionSuccessBanner");
+      const finalDiplomaPrompt = document.getElementById("finalDiplomaPrompt");
+
+      if (isAlreadyDone) {
+        statusBadge.classList.remove("hidden");
+        statusBadge.classList.add("inline-flex");
+        successBanner.classList.remove("hidden");
+        const idx = SCHOOL_DAYS.indexOf(day);
+        document.getElementById("missionSuccessQuote").textContent =
+          MOTIVATIONAL_QUOTES[idx >= 0 ? idx : 0];
+        if (day === 22 || appState.completedDays.length >= 14) {
+          finalDiplomaPrompt.classList.remove("hidden");
+        } else {
+          finalDiplomaPrompt.classList.add("hidden");
+        }
+      } else {
+        statusBadge.classList.add("hidden");
+        statusBadge.classList.remove("inline-flex");
+        successBanner.classList.add("hidden");
+        finalDiplomaPrompt.classList.add("hidden");
+      }
+
+      document.getElementById("missionModal").classList.remove("hidden");
+
+      // Lettura vocale automatica in italiano del saluto e della consegna
+      const fullSpeech = `${mission.greeting} Ecco la missione di oggi: ${mission.tasks.join(" ")}`;
+      setTimeout(() => speakItalianText(fullSpeech), 350);
+    }
+
+    function closeMissionModal() {
+      stopSpeaking();
+      document.getElementById("missionModal").classList.add("hidden");
+      activeMissionDay = null;
+    }
+
+    function completeCurrentMission() {
+      if (!activeMissionDay) return;
+      const day = activeMissionDay;
+      const wasNew = !appState.completedDays.includes(day);
+
+      if (wasNew) {
+        appState.completedDays.push(day);
+        saveState();
+      }
+
+      audioEngine.playCelebrationChime();
+      launchCelebrationParticles(90);
+
+      renderCalendar();
+      renderChristmasTreeAndGamification();
+
+      const idx = SCHOOL_DAYS.indexOf(day);
+      const quote = MOTIVATIONAL_QUOTES[idx >= 0 ? idx : 0];
+
+      document.getElementById("missionCompletedStatusBadge").classList.remove("hidden");
+      document.getElementById("missionCompletedStatusBadge").classList.add("inline-flex");
+      document.getElementById("missionSuccessBanner").classList.remove("hidden");
+      document.getElementById("missionSuccessQuote").textContent = quote;
+
+      const isGrandFinale = day === 22 || appState.completedDays.length >= 14;
+      if (isGrandFinale) {
+        document.getElementById("finalDiplomaPrompt").classList.remove("hidden");
+      }
+
+      const praiseText = isGrandFinale
+        ? `Oh, oh, oh! Straordinario! ${quote} Avete conquistato il Diploma dei Piccoli Matematici del Natale!`
+        : `Oh, oh, oh! Bravissimi piccoli matematici! ${quote} Avete acceso una nuova luce sul nostro albero di Natale!`;
+
+      speakItalianText(praiseText);
+    }
+
+    /**
+     * 8. DIPLOMA COLLETTIVO STAMPABILE
+     */
+    function openDiplomaModal() {
+      stopSpeaking();
+      document.getElementById("diplomaClassName").value = appState.className || "Classe 3ª";
+      document.getElementById("diplomaModal").classList.remove("hidden");
+      audioEngine.playCelebrationChime();
+      launchCelebrationParticles(110);
+    }
+
+    document.getElementById("diplomaClassName").addEventListener("input", e => {
+      appState.className = e.target.value;
+      saveState();
+    });
+
+    /**
+     * 9. MODALITÀ INSEGNANTE
+     */
+    function renderTeacherModal() {
+      const selectEl = document.getElementById("simulatedDateSelect");
+      selectEl.innerHTML = `<option value="auto">Data reale italiana (automatica)</option>`;
+      for (let d = 1; d <= 22; d++) {
+        const label = CLOSED_DAYS.includes(d)
+          ? `${d} Dicembre 2026 (Scuola chiusa)`
+          : `${d} Dicembre 2026 (Missione: ${getMissionData(d).title})`;
+        const opt = document.createElement("option");
+        opt.value = String(d);
+        opt.textContent = label;
+        if (String(appState.simulatedDay) === String(d)) {
+          opt.selected = true;
+        }
+        selectEl.appendChild(opt);
+      }
+
+      const listEl = document.getElementById("teacherMissionsList");
+      listEl.innerHTML = "";
+
+      SCHOOL_DAYS.forEach(day => {
+        const m = getMissionData(day);
+        const isDone = appState.completedDays.includes(day);
+
+        const item = document.createElement("div");
+        item.className = "bg-[#0B192C] border-2 border-white/20 rounded-2xl p-4 space-y-3";
+        item.innerHTML = `
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div class="flex items-center gap-2">
+              <span class="bg-[#FFD54F] text-[#0B192C] font-title font-bold px-3 py-1 rounded-xl text-sm">
+                ${day} DICEMBRE
+              </span>
+              <span class="font-bold text-white text-base">${m.title}</span>
+              ${isDone ? '<span class="text-xs bg-emerald-600 text-white px-2 py-0.5 rounded-full font-bold">⭐ Completata</span>' : ""}
+            </div>
+            <button type="button" data-preview-day="${day}"
+              class="bg-[#0288D1] hover:bg-[#039BE5] text-white font-bold text-xs sm:text-sm px-3.5 py-1.5 rounded-xl cursor-pointer">
+              👁️ Apri anteprima missione
+            </button>
+          </div>
+
+          <div class="grid grid-cols-1 gap-2 text-sm">
+            <div>
+              <label class="block text-xs font-bold text-amber-200 mb-1">Titolo missione:</label>
+              <input type="text" data-edit-title="${day}" value="${escapeHtml(m.title)}"
+                class="w-full bg-[#142B4D] text-white px-3 py-1.5 rounded-lg border border-white/20 font-bold" />
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-amber-200 mb-1">Saluto di Babbo Natale:</label>
+              <textarea rows="2" data-edit-greeting="${day}"
+                class="w-full bg-[#142B4D] text-white px-3 py-1.5 rounded-lg border border-white/20">${escapeHtml(m.greeting)}</textarea>
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-amber-200 mb-1">Consegna sul quaderno (separa i passaggi con una riga vuota):</label>
+              <textarea rows="4" data-edit-tasks="${day}"
+                class="w-full bg-[#142B4D] text-white px-3 py-1.5 rounded-lg border border-white/20 font-mono text-xs sm:text-sm">${escapeHtml(m.tasks.join("\n\n"))}</textarea>
+            </div>
+            <div class="flex justify-end">
+              <button type="button" data-save-day="${day}"
+                class="bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs sm:text-sm px-4 py-1.5 rounded-xl cursor-pointer">
+                💾 Salva modifiche giorno ${day}
+              </button>
+            </div>
+          </div>
+        `;
+        listEl.appendChild(item);
+      });
+
+      // Eventi anteprima e salvataggio
+      listEl.querySelectorAll("[data-preview-day]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const d = Number(btn.getAttribute("data-preview-day"));
+          document.getElementById("teacherModal").classList.add("hidden");
+          openMissionModal(d);
+        });
+      });
+
+      listEl.querySelectorAll("[data-save-day]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const d = Number(btn.getAttribute("data-save-day"));
+          const titleVal = listEl.querySelector(`[data-edit-title="${d}"]`).value.trim();
+          const greetingVal = listEl.querySelector(`[data-edit-greeting="${d}"]`).value.trim();
+          const tasksRaw = listEl.querySelector(`[data-edit-tasks="${d}"]`).value.trim();
+          const tasksArr = tasksRaw
+            .split(/\n\s*\n/)
+            .map(s => s.trim())
+            .filter(Boolean);
+
+          appState.customMissions[d] = {
+            title: titleVal || DEFAULT_MISSIONS[d].title,
+            greeting: greetingVal || DEFAULT_MISSIONS[d].greeting,
+            tasks: tasksArr.length > 0 ? tasksArr : DEFAULT_MISSIONS[d].tasks
+          };
+          saveState();
+          renderCalendar();
+          showTeacherFeedback(`✅ Modifiche salvate per il ${d} dicembre!`);
+        });
+      });
+    }
+
+    function showTeacherFeedback(msg) {
+      const el = document.getElementById("teacherFeedbackMsg");
+      el.textContent = msg;
+      setTimeout(() => {
+        if (el.textContent === msg) el.textContent = "";
+      }, 3500);
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function showSantaToast(message) {
+      const toast = document.getElementById("santaToast");
+      document.getElementById("santaToastText").textContent = message;
+      toast.classList.remove("hidden");
+      clearTimeout(toast._timer);
+      toast._timer = setTimeout(() => {
+        toast.classList.add("hidden");
+      }, 4200);
+    }
+
+    /**
+     * 10. ANIMAZIONI CANVAS: FIOCCHI DI NEVE E STELLE CELEBRATIVE
+     */
+    const snowCanvas = document.getElementById("snowCanvas");
+    const snowCtx = snowCanvas.getContext("2d");
+    let snowflakes = [];
+
+    function initSnow() {
+      snowCanvas.width = window.innerWidth;
+      snowCanvas.height = window.innerHeight;
+      const count = Math.min(75, Math.floor(window.innerWidth / 18));
+      snowflakes = Array.from({ length: count }, () => ({
+        x: Math.random() * snowCanvas.width,
+        y: Math.random() * snowCanvas.height,
+        r: 1.5 + Math.random() * 3.5,
+        speedY: 0.4 + Math.random() * 1.1,
+        drift: (Math.random() - 0.5) * 0.6,
+        alpha: 0.45 + Math.random() * 0.5
+      }));
+    }
+
+    function animateSnow() {
+      if (!appState.reduceMotion) {
+        snowCtx.clearRect(0, 0, snowCanvas.width, snowCanvas.height);
+        snowflakes.forEach(f => {
+          f.y += f.speedY;
+          f.x += f.drift;
+          if (f.y > snowCanvas.height) {
+            f.y = -6;
+            f.x = Math.random() * snowCanvas.width;
+          }
+          if (f.x > snowCanvas.width) f.x = 0;
+          if (f.x < 0) f.x = snowCanvas.width;
+
+          snowCtx.beginPath();
+          snowCtx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+          snowCtx.fillStyle = `rgba(255, 255, 255, ${f.alpha})`;
+          snowCtx.fill();
+        });
+      }
+      requestAnimationFrame(animateSnow);
+    }
+
+    // Particelle festive (stelle e coriandoli dorati)
+    const celebCanvas = document.getElementById("celebrationCanvas");
+    const celebCtx = celebCanvas.getContext("2d");
+    let celebParticles = [];
+
+    function launchCelebrationParticles(amount = 60) {
+      if (appState.reduceMotion) return;
+      celebCanvas.width = window.innerWidth;
+      celebCanvas.height = window.innerHeight;
+      const palette = ["#FFD54F", "#FFB300", "#E53935", "#43A047", "#FFFFFF", "#40C4FF"];
+      for (let i = 0; i < amount; i++) {
+        celebParticles.push({
+          x: celebCanvas.width * (0.2 + Math.random() * 0.6),
+          y: celebCanvas.height * (0.25 + Math.random() * 0.35),
+          vx: (Math.random() - 0.5) * 9,
+          vy: -3 - Math.random() * 7,
+          size: 5 + Math.random() * 7,
+          color: palette[Math.floor(Math.random() * palette.length)],
+          life: 1.0
+        });
+      }
+    }
+
+    function animateCelebration() {
+      celebCtx.clearRect(0, 0, celebCanvas.width, celebCanvas.height);
+      if (!appState.reduceMotion && celebParticles.length > 0) {
+        celebParticles.forEach(p => {
+          p.x += p.vx;
+          p.y += p.vy;
+          p.vy += 0.22; // gravità
+          p.life -= 0.015;
+          if (p.life > 0) {
+            celebCtx.save();
+            celebCtx.globalAlpha = p.life;
+            celebCtx.fillStyle = p.color;
+            celebCtx.beginPath();
+            celebCtx.arc(p.x, p.y, p.size * 0.6, 0, Math.PI * 2);
+            celebCtx.fill();
+            celebCtx.restore();
+          }
+        });
+        celebParticles = celebParticles.filter(p => p.life > 0);
+      }
+      requestAnimationFrame(animateCelebration);
+    }
+
+    window.addEventListener("resize", () => {
+      initSnow();
+      celebCanvas.width = window.innerWidth;
+      celebCanvas.height = window.innerHeight;
+    });
+
+    /**
+     * 11. COLLEGAMENTO EVENTI E INIZIALIZZAZIONE
+     */
+    function applyReduceMotionUI() {
+      const btnLabel = document.getElementById("reduceMotionLabel");
+      if (appState.reduceMotion) {
+        document.body.classList.add("reduce-motion");
+        btnLabel.textContent = "Riduci animazioni: ON";
+      } else {
+        document.body.classList.remove("reduce-motion");
+        btnLabel.textContent = "Riduci animazioni: OFF";
+      }
+    }
+
+    window.addEventListener("DOMContentLoaded", () => {
+      loadState();
+      applyReduceMotionUI();
+      renderCalendar();
+      renderChristmasTreeAndGamification();
+      initSnow();
+      animateSnow();
+      animateCelebration();
+
+      // Pulsante Splash Screen "ENTRA NEL MAGICO VILLAGGIO"
+      document.getElementById("enterVillageBtn").addEventListener("click", () => {
+        audioEngine.startMusic();
+        audioEngine.playMagicBells();
+        document.getElementById("splashScreen").classList.add("hidden");
+      });
+
+      // Musica ON/OFF e Volume
+      document.getElementById("toggleMusicBtn").addEventListener("click", () => {
+        const active = audioEngine.toggleMute();
+        document.getElementById("musicIcon").textContent = active ? "🎵" : "🔇";
+        document.getElementById("musicLabel").textContent = active ? "Musica ON" : "Musica OFF";
+      });
+
+      document.getElementById("volumeSlider").addEventListener("input", e => {
+        audioEngine.setVolume(Number(e.target.value) / 100);
+      });
+
+      // Riduci animazioni (BES/DSA)
+      document.getElementById("reduceMotionBtn").addEventListener("click", () => {
+        appState.reduceMotion = !appState.reduceMotion;
+        saveState();
+        applyReduceMotionUI();
+      });
+
+      // Schermo intero LIM
+      document.getElementById("fullscreenBtn").addEventListener("click", () => {
+        if (!document.fullscreenElement) {
+          document.documentElement.requestFullscreen?.().catch(() => {});
+        } else {
+          document.exitFullscreen?.().catch(() => {});
+        }
+      });
+
+      // Pulsanti Schermata Missione
+      document.getElementById("btnListenSanta").addEventListener("click", () => {
+        if (!activeMissionDay) return;
+        const m = getMissionData(activeMissionDay);
+        speakItalianText(`${m.greeting} Ecco la missione di oggi: ${m.tasks.join(" ")}`);
+      });
+
+      document.getElementById("btnRepeatTask").addEventListener("click", () => {
+        if (!activeMissionDay) return;
+        const m = getMissionData(activeMissionDay);
+        speakItalianText(m.tasks.join(" "));
+      });
+
+      document.getElementById("btnCompleteMission").addEventListener("click", () => {
+        completeCurrentMission();
+      });
+
+      document.getElementById("btnBackVillage").addEventListener("click", () => {
+        closeMissionModal();
+      });
+
+      // Pulsanti Diploma Collettivo
+      document.getElementById("openDiplomaHeaderBtn").addEventListener("click", () => {
+        openDiplomaModal();
+      });
+
+      document.getElementById("openDiplomaFromMissionBtn").addEventListener("click", () => {
+        closeMissionModal();
+        openDiplomaModal();
+      });
+
+      document.getElementById("printDiplomaBtn").addEventListener("click", () => {
+        window.print();
+      });
+
+      document.getElementById("closeDiplomaBtn").addEventListener("click", () => {
+        document.getElementById("diplomaModal").classList.add("hidden");
+      });
+
+      // Modalità Insegnante
+      document.getElementById("teacherModeBtn").addEventListener("click", () => {
+        renderTeacherModal();
+        document.getElementById("teacherModal").classList.remove("hidden");
+      });
+
+      document.getElementById("closeTeacherModalBtn").addEventListener("click", () => {
+        document.getElementById("teacherModal").classList.add("hidden");
+      });
+
+      document.getElementById("simulatedDateSelect").addEventListener("change", e => {
+        appState.simulatedDay = e.target.value;
+        saveState();
+        renderCalendar();
+        showTeacherFeedback("✅ Data del calendario aggiornata!");
+      });
+
+      document.getElementById("resetProgressBtn").addEventListener("click", () => {
+        appState.completedDays = [];
+        saveState();
+        renderCalendar();
+        renderChristmasTreeAndGamification();
+        renderTeacherModal();
+        showTeacherFeedback("✅ Progressi azzerati (0/14).");
+      });
+
+      document.getElementById("restoreDefaultMissionsBtn").addEventListener("click", () => {
+        appState.customMissions = {};
+        saveState();
+        renderCalendar();
+        renderTeacherModal();
+        showTeacherFeedback("✅ Testi originali ripristinati.");
+      });
+    });
+  </script>
+</body>
+</html>
