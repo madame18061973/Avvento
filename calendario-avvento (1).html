@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Calendario dell'Avvento – Istituto Comprensivo F. Collecini – Giovanni XXIII</title>
+<style>
+  * { box-sizing: border-box; }
+  html { background: #071a29; }
+  body {
+    margin: 0; min-height: 100vh;
+    padding: clamp(8px, 2vw, 24px);
+    display: flex; flex-direction: column; align-items: center;
+    background: radial-gradient(ellipse at top, #193246 0%, #071a29 65%, #04121d 100%);
+    font-family: Arial, Helvetica, sans-serif;
+  }
+  .sr-only {
+    position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden;
+    clip: rect(0,0,0,0); white-space: nowrap; border: 0;
+  }
+  /* L'albero entra sempre tutto nello schermo (anche sulla LIM), senza scorrere. */
+  .calendar {
+    position: relative;
+    width: min(100%, 864px, calc((100vh - 2 * clamp(8px, 2vw, 24px)) * 0.75));
+    aspect-ratio: 3 / 4;
+    overflow: hidden;
+    border-radius: 6px;
+    box-shadow: 0 18px 60px rgba(0,0,0,.45);
+    background: #102334;
+  }
+  .calendar img { display: block; width: 100%; height: 100%; object-fit: contain; user-select: none; }
+
+  .door {
+    position: absolute; z-index: 2;
+    appearance: none; border: 0; padding: 0; margin: 0;
+    border-radius: 3px;
+    background: rgba(255,255,255,0);
+    cursor: pointer;
+    transition: background .18s ease, box-shadow .18s ease, transform .18s ease;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .door:hover, .door:focus-visible {
+    outline: 0;
+    background: rgba(255,226,154,.13);
+    box-shadow: inset 0 0 0 3px rgba(255,220,133,.92), 0 0 18px rgba(255,213,112,.65);
+  }
+  .door:active { transform: scale(.97); }
+  /* Stellina sui giorni che hanno già il contenuto. */
+  .door.has-content::after {
+    content: "★";
+    position: absolute; left: 50%; top: -2%;
+    transform: translate(-50%, -55%);
+    color: #ffe27a;
+    font-size: clamp(12px, 2.6vw, 24px);
+    text-shadow: 0 0 6px rgba(255,200,80,.9), 0 1px 3px #7b160c;
+    animation: twinkle 1.8s ease-in-out infinite;
+    pointer-events: none;
+  }
+  @keyframes twinkle { 50% { opacity: .55; transform: translate(-50%, -55%) scale(.85); } }
+  /* Lunetta sui giorni di festa (niente scuola). */
+  .door.festa::after {
+    content: "🌙";
+    position: absolute; left: -4%; top: -4%;
+    font-size: clamp(10px, 2vw, 19px);
+    filter: drop-shadow(0 0 4px rgba(255,230,150,.8));
+    opacity: .9;
+    pointer-events: none;
+  }
+  .door.festa.natale::after { content: "🎁"; }
+  .festa-box { text-align: center; padding: 22px 12px 26px; color: #243047; }
+  .festa-box .icon { font-size: 54px; line-height: 1.1; animation: dondola 2.6s ease-in-out infinite; display: inline-block; }
+  @keyframes dondola { 50% { transform: rotate(-8deg) translateY(-4px); } }
+  .festa-box strong { display: block; color: #10264b; font-size: 22px; margin: 10px 0 8px; }
+  .festa-box p { margin: 0 auto; max-width: 440px; font-size: 17px; line-height: 1.5; }
+  .festa-box.natale strong { color: #a51f25; font-size: 26px; }
+
+  dialog {
+    width: min(760px, 94vw);
+    max-height: 92vh;
+    padding: 0;
+    border: 2px solid #d6a844;
+    border-radius: 16px;
+    color: #243047;
+    background: #fffaf0;
+    box-shadow: 0 18px 60px rgba(0,0,0,.5);
+  }
+  dialog::backdrop { background: rgba(5, 12, 28, .78); }
+  .modal-head {
+    display: flex; align-items: center; justify-content: space-between;
+    gap: 12px; padding: 12px 18px;
+    color: #fff; background: #10264b;
+    border-bottom: 3px solid #d6a844;
+  }
+  .modal-head h2 { margin: 0; font-size: 19px; }
+  .close {
+    border: 1px solid rgba(255,255,255,.55);
+    border-radius: 8px; padding: 7px 12px; font-size: 16px;
+    color: #fff; background: transparent; cursor: pointer;
+  }
+  .modal-content { padding: 14px; overflow: auto; max-height: calc(92vh - 60px); }
+  .empty { text-align: center; padding: 24px 10px; color: #536078; }
+  .empty strong { display: block; color: #9b2620; font-size: 20px; margin-bottom: 8px; }
+  .project-frame { display: block; width: 100%; height: 72vh; border: 0; border-radius: 8px; background: #101d36; }
+  .external-link {
+    display: inline-block; margin: 10px 0 0; padding: 9px 14px;
+    border-radius: 8px; background: #a51f25; color: white;
+    text-decoration: none; font-weight: bold; font-size: 14px;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .door, .door.has-content::after, .festa-box .icon { transition: none; animation: none; }
+  }
+</style>
+</head>
+<body>
+<h1 class="sr-only">Calendario dell'Avvento – Istituto Comprensivo F. Collecini – Giovanni XXIII</h1>
+
+<main class="calendar" id="calendar" aria-label="Calendario dell'Avvento con 24 caselle">
+  <img src="calendario_avvento_grafica.jpeg" alt="Calendario dell'Avvento illustrato con un albero di Natale e 24 caselle decorate">
+</main>
+
+<dialog id="projectDialog">
+  <div class="modal-head">
+    <h2 id="dialogTitle">La sorpresa del giorno</h2>
+    <button class="close" id="closeDialog" type="button" aria-label="Chiudi">✕</button>
+  </div>
+  <div class="modal-content" id="dialogContent"></div>
+</dialog>
+
+<script>
+/*
+  ============================================================
+  CONTENUTI DEI 24 GIORNI
+  Modifica SOLO questa sezione.
+
+  scuola: true  → giorno di scuola: la casella apre la sorpresa
+                  (se è ancora vuota, compare "La sorpresa sta arrivando!").
+  scuola: false → giorno di festa: compare il messaggio di riposo
+                  e sulla casella c'è una lunetta 🌙.
+  Per trasformare una festa in giorno di scuola basta cambiare
+  false in true (e viceversa).
+
+  - Per una pagina HTML tua: inserisci il percorso in "url".
+    Esempio: url: "progetti/11-dicembre.html"
+  - Per un sito esterno: inserisci il link completo in "url".
+  - Per un piccolo contenuto HTML direttamente nella finestra:
+    inserisci il codice in "html".
+
+  I file dei progetti stanno nella cartella "progetti/":
+  caricala su GitHub insieme a questa pagina e a
+  "calendario_avvento_grafica.jpeg".
+  ============================================================
+*/
+const PROGETTI = [
+  { giorno: 1,  scuola: false, titolo: "1 dicembre", url: "", html: "" },
+  { giorno: 2,  scuola: false, titolo: "2 dicembre", url: "", html: "" },
+  { giorno: 3,  scuola: false, titolo: "3 dicembre", url: "", html: "" },
+  { giorno: 4,  scuola: false, titolo: "4 dicembre", url: "", html: "" },
+  { giorno: 5,  scuola: false, titolo: "5 dicembre", url: "", html: "" },
+  { giorno: 6,  scuola: false, titolo: "6 dicembre", url: "", html: "" },
+  { giorno: 7,  scuola: false, titolo: "7 dicembre", url: "", html: "" },
+  { giorno: 8,  scuola: false, titolo: "8 dicembre", url: "", html: "" },
+  { giorno: 9,  scuola: true , titolo: "Mercoledì 9 dicembre – Babbo Natale in classe", url: "progetti/09-dicembre.html", html: "" },
+  { giorno: 10, scuola: true , titolo: "Giovedì 10 dicembre – Babbo Natale in classe", url: "progetti/10-dicembre.html", html: "" },
+  { giorno: 11, scuola: true , titolo: "11 dicembre", url: "", html: "" },
+  { giorno: 12, scuola: false, titolo: "12 dicembre", url: "", html: "" },
+  { giorno: 13, scuola: false, titolo: "13 dicembre", url: "", html: "" },
+  { giorno: 14, scuola: true , titolo: "14 dicembre", url: "", html: "" },
+  { giorno: 15, scuola: true , titolo: "15 dicembre", url: "", html: "" },
+  { giorno: 16, scuola: true , titolo: "16 dicembre", url: "", html: "" },
+  { giorno: 17, scuola: true , titolo: "17 dicembre", url: "", html: "" },
+  { giorno: 18, scuola: true , titolo: "18 dicembre", url: "", html: "" },
+  { giorno: 19, scuola: false, titolo: "19 dicembre", url: "", html: "" },
+  { giorno: 20, scuola: false, titolo: "20 dicembre", url: "", html: "" },
+  { giorno: 21, scuola: true , titolo: "21 dicembre", url: "", html: "" },
+  { giorno: 22, scuola: true , titolo: "22 dicembre", url: "", html: "" },
+  { giorno: 23, scuola: false, titolo: "23 dicembre", url: "", html: "" },
+  { giorno: 24, scuola: false, titolo: "24 dicembre", url: "", html: "" }
+];
+
+/* Messaggi dei giorni di festa (puoi cambiarli liberamente). */
+const MESSAGGIO_FESTA = {
+  icona: "😴🎄",
+  titolo: "Oggi la scuola è chiusa e ci riposiamo tutti!",
+  testo: "Babbo Natale, gli elfi e perfino le renne oggi si fanno un bel pisolino. Giocate, riposatevi e state con la vostra famiglia. Ci vediamo al prossimo giorno di scuola!"
+};
+const MESSAGGIO_NATALE = {
+  icona: "🎅🎁",
+  titolo: "Buon Natale, bambini!",
+  testo: "Oh oh oh! Stanotte salgo sulla slitta e passo da tutte le vostre case. Grazie per tutto l'impegno di questi giorni: siete stati bravissimi! Vi auguro un Natale pieno di gioia, abbracci e… tanti biscotti! Buone feste a voi e alle vostre famiglie!"
+};
+
+/* Posizione delle caselle sull'immagine (in %): sinistra, alto, larghezza, altezza.
+   Non serve modificarla. */
+const POSIZIONI = [
+  [44.2130, 23.5243, 11.3426, 8.5069], // 1
+  [37.8472, 32.6389, 11.4583, 8.6806], // 2
+  [50.6944, 32.6389, 11.3426, 8.6806], // 3
+  [31.4815, 42.0139, 11.4583, 8.5069], // 4
+  [43.9815, 42.0139, 11.4583, 8.5069], // 5
+  [56.5972, 42.0139, 11.5741, 8.5069], // 6
+  [25.2315, 51.1285, 11.4583, 8.5069], // 7
+  [37.8472, 51.1285, 11.4583, 8.5069], // 8
+  [50.3472, 51.1285, 11.5741, 8.5069], // 9
+  [63.0787, 51.1285, 11.6898, 8.5069], // 10
+  [18.9815, 60.4167, 11.5741, 8.5938], // 11
+  [31.5972, 60.4167, 11.4583, 8.5938], // 12
+  [44.0972, 60.4167, 11.5741, 8.5938], // 13
+  [56.7130, 60.4167, 11.5741, 8.5938], // 14
+  [69.3287, 60.4167, 11.5741, 8.5938], // 15
+  [12.7315, 69.5312, 11.5741, 8.5938], // 16
+  [25.3472, 69.5312, 11.5741, 8.5938], // 17
+  [37.9630, 69.5312, 11.5741, 8.5938], // 18
+  [50.5787, 69.5312, 11.5741, 8.5938], // 19
+  [63.1944, 69.5312, 11.5741, 8.5938], // 20
+  [75.8102, 69.5312, 11.5741, 8.5938], // 21
+  [30.4398, 78.6458, 12.6157, 8.5938], // 22
+  [44.2130, 78.6458, 12.6157, 8.5938], // 23
+  [57.8704, 78.6458, 13.8889, 8.5938]  // 24
+];
+
+const calendar = document.getElementById("calendar");
+const dialog = document.getElementById("projectDialog");
+const dialogTitle = document.getElementById("dialogTitle");
+const dialogContent = document.getElementById("dialogContent");
+
+PROGETTI.forEach((project, i) => {
+  const [left, top, width, height] = POSIZIONI[i];
+  const button = document.createElement("button");
+  button.type = "button";
+  button.className = "door";
+  button.style.cssText = `left:${left}%;top:${top}%;width:${width}%;height:${height}%`;
+  button.setAttribute("aria-label", `Apri la sorpresa del ${project.giorno} dicembre`);
+  if (!project.scuola) {
+    button.classList.add("festa");
+    if (project.giorno === 24) button.classList.add("natale");
+  } else if ((project.url && project.url.trim()) || (project.html && project.html.trim())) {
+    button.classList.add("has-content");
+  }
+  button.addEventListener("click", () => openProject(project));
+  calendar.appendChild(button);
+});
+
+function openProject(project) {
+  dialogTitle.textContent = project.titolo || `${project.giorno} dicembre`;
+  dialogContent.replaceChildren();
+  const url = (project.url || "").trim();
+  const html = (project.html || "").trim();
+
+  if (!project.scuola) {
+    const m = project.giorno === 24 ? MESSAGGIO_NATALE : MESSAGGIO_FESTA;
+    dialogTitle.textContent = project.giorno === 24 ? "24 dicembre – Vigilia di Natale" : `${project.giorno} dicembre – Giorno di festa`;
+    const box = document.createElement("div");
+    box.className = "festa-box" + (project.giorno === 24 ? " natale" : "");
+    const icon = document.createElement("div"); icon.className = "icon"; icon.textContent = m.icona;
+    const strong = document.createElement("strong"); strong.textContent = m.titolo;
+    const p = document.createElement("p"); p.textContent = m.testo;
+    box.append(icon, strong, p);
+    dialogContent.appendChild(box);
+  } else if (url) {
+    const frame = document.createElement("iframe");
+    frame.className = "project-frame";
+    frame.title = project.titolo || `Progetto del ${project.giorno} dicembre`;
+    frame.allow = "autoplay; fullscreen";
+    frame.src = url;
+    dialogContent.appendChild(frame);
+
+    const link = document.createElement("a");
+    link.className = "external-link";
+    link.href = url;
+    link.target = "_blank";
+    link.rel = "noopener noreferrer";
+    link.textContent = "Apri a schermo intero in una nuova scheda";
+    dialogContent.appendChild(link);
+  } else if (html) {
+    const frame = document.createElement("iframe");
+    frame.className = "project-frame";
+    frame.title = project.titolo || `Progetto del ${project.giorno} dicembre`;
+    frame.setAttribute("sandbox", "allow-scripts allow-forms allow-modals allow-popups");
+    dialogContent.appendChild(frame);
+    frame.srcdoc = html;
+  } else {
+    const empty = document.createElement("div");
+    empty.className = "empty";
+    const strong = document.createElement("strong");
+    strong.textContent = "La sorpresa sta arrivando! ✨";
+    const message = document.createElement("p");
+    message.textContent = "Torna presto!";
+    empty.append(strong, message);
+    dialogContent.appendChild(empty);
+  }
+  dialog.showModal();
+}
+
+function closeDialog() {
+  dialog.close();
+  dialogContent.replaceChildren(); // ferma anche la voce/l'audio della sorpresa
+}
+document.getElementById("closeDialog").addEventListener("click", closeDialog);
+dialog.addEventListener("click", event => { if (event.target === dialog) closeDialog(); });
+dialog.addEventListener("cancel", () => dialogContent.replaceChildren());
+</script>
+</body>
+</html>
